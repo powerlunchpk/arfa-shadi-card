@@ -379,7 +379,7 @@
       calendarEvent: {
         summary: 'Walima Reception - H & J',
         description:
-          'You are cordially invited to the Walima Reception at Chishti Marquee, Quaid-e-Azam Interchange, GT Road, Lahore.\n\nDate: Monday, 1 February 2027\nTiming: 6:00 PM – 9:00 PM\n\nLocation: https://share.google/XNFxVII8fAcUxwnCI\n\nContact: 03014176355',
+          'You are cordially invited to the Walima Reception at Chishti Marquee, Quaid-e-Azam Interchange, GT Road, Lahore.\n\nDate: Monday, 1 February 2027\nTiming: 6:00 PM – 9:00 PM\n\nLocation: https://share.google/XNFxVII8fAcUxwnCI\n\nContact: 03224868128',
         location: 'Chishti Marquee, Quaid-e-Azam Interchange, GT Road, Lahore',
         filename: 'walima-reception.ics',
         uid: 'tanveer-hussain-walima-20270201',
@@ -2811,7 +2811,7 @@
                 const msg = isUr
                   ? `السلام علیکم! ${guestNm ? `${guestNm} کی جانب سے ` : ''}ہم ${rsvpGuestCount} افراد ${evListText} میں شرکت کی خوشی سے تصدیق کرتے ہیں۔${noteTxt ? `\nپیغام: ${noteTxt}` : ''}`
                   : `Assalam-o-Alaikum! ${guestNm ? `${guestNm} — ` : ''}We are delighted to confirm attendance for ${evListText} (${rsvpGuestCount} ${rsvpGuestCount === 1 ? 'Guest' : 'Guests'}).${noteTxt ? `\nNote: ${noteTxt}` : ''}`;
-                const waUrl = `https://wa.me/923014176355?text=${encodeURIComponent(msg)}`;
+                const waUrl = `https://wa.me/923224868128?text=${encodeURIComponent(msg)}`;
                 triggerHaptic(14);
                 rsvpDialog.close();
                 showRoyalToast(isUr ? 'واٹس ایپ کھل رہا ہے ✦' : 'Opening WhatsApp RSVP ✦');
@@ -3904,7 +3904,7 @@
               [el('span', { textContent: isUr ? '↓ .ics کیلنڈر' : '↓ .ics File' })]
             ),
             copyBtn,
-            el('a', { className: 'rsvp-call-link', href: 'tel:+923014176355', dir: 'ltr', 'aria-label': isUr ? 'رابطہ نمبر 03014176355 پر کال کریں' : 'Call 03014176355' }, ['☎ 03014176355'])
+            el('a', { className: 'rsvp-call-link', href: 'tel:+923224868128', dir: 'ltr', 'aria-label': isUr ? 'رابطہ نمبر 03224868128 پر کال کریں' : 'Call 03224868128' }, ['☎ 03224868128'])
           ])
         ])
       );
