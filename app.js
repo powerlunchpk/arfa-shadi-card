@@ -601,7 +601,9 @@
   function svgEl(tag, attrs = {}, children = []) {
     const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
     for (const [k, v] of Object.entries(attrs)) {
-      if (v !== undefined && v !== null) node.setAttribute(k, String(v));
+      if (v !== undefined && v !== null) {
+        node.setAttribute(k === 'className' ? 'class' : k, String(v));
+      }
     }
     for (const child of Array.isArray(children) ? children : [children]) {
       if (child) node.appendChild(child);
@@ -1786,7 +1788,7 @@
     return svgEl(
       'svg',
       {
-        className: 'hero-mehrab-svg',
+        class: 'hero-mehrab-svg',
         viewBox: '0 0 360 660',
         preserveAspectRatio: 'none',
         fill: 'none',
@@ -1801,20 +1803,20 @@
           ])
         ]),
         svgEl('path', {
-          className: 'mehrab-stroke',
+          class: 'mehrab-stroke',
           d: 'M14 646 L14 146 C14 106, 40 84, 70 72 C106 58, 146 38, 180 14 C214 38, 254 58, 290 72 C320 84, 346 106, 346 146 L346 646 Z',
           stroke: 'url(#mehrabGoldGrad)',
           'stroke-width': '1.25'
         }),
         svgEl('path', {
-          className: 'mehrab-stroke inner',
+          class: 'mehrab-stroke inner',
           d: 'M22 638 L22 150 C22 114, 46 93, 76 81 C110 68, 148 48, 180 25 C212 48, 250 68, 284 81 C314 93, 338 114, 338 150 L338 638 Z',
           stroke: 'url(#mehrabGoldGrad)',
           'stroke-width': '0.65',
           'stroke-opacity': '0.58'
         }),
         svgEl('polygon', {
-          className: 'mehrab-star',
+          class: 'mehrab-star',
           points: '180,6 184,12 180,18 176,12',
           fill: '#fff5cf'
         })
@@ -2122,29 +2124,35 @@
       const tapX = hasCoords ? tapEvent.clientX - rect.left : sim.w * 0.5;
       const tapY = hasCoords ? tapEvent.clientY - rect.top : sim.h * 0.47;
 
-      // Stage 1: Soft golden ember ignition + petal swirl (no harsh expanding ring)
+      // Act 1: Tactile wax seal break — twin golden shockwave ripples + radiant ember & petal burst
       if (!prefersReducedMotion()) {
         sim.streamActive = true;
-        for (let i = 0; i < 20; i++) {
-          spawnGoldenParticle(tapX + (Math.random() - 0.5) * 24, tapY + (Math.random() - 0.5) * 24, 1.15, true);
+        const sealX = sim.w * 0.5;
+        const sealY = sim.h * 0.485;
+        spawnRipple(sealX, sealY, Math.max(sim.w, sim.h) * 0.42, 0.92);
+        setTimeout(() => {
+          if (!sim.destroyed) spawnRipple(sealX, sealY, Math.max(sim.w, sim.h) * 0.58, 1.15);
+        }, 140);
+        for (let i = 0; i < 32; i++) {
+          spawnGoldenParticle(sealX + (Math.random() - 0.5) * 32, sealY + (Math.random() - 0.5) * 32, 1.35, true);
         }
         for (let i = 0; i < 24; i++) {
           spawnGoldenParticle(
-            sim.w * 0.5 + (Math.random() - 0.5) * 32,
-            sim.h * (0.16 + Math.random() * 0.68),
+            sim.w * (0.18 + Math.random() * 0.64),
+            sim.h * (0.2 + Math.random() * 0.58),
             0.95,
             true
           );
         }
-        for (let i = 0; i < 5; i++) {
-          spawnPetal(sim.h * (0.18 + Math.random() * 0.36), true);
+        for (let i = 0; i < 8; i++) {
+          spawnPetal(sim.h * (0.2 + Math.random() * 0.34), true);
         }
       }
 
-      // Stage 2 & 3: Single continuous butter-smooth GPU unwrap -> settle
+      // Act 2–4: 3D flap unfold -> physical card rises out of pocket -> gilded arrival bloom
       const reduced = prefersReducedMotion();
-      climaxTimer = setTimeout(triggerClimax, reduced ? 100 : 760);
-      fallbackTimer = setTimeout(completeDoorReveal, reduced ? 320 : 1580);
+      climaxTimer = setTimeout(triggerClimax, reduced ? 100 : 880);
+      fallbackTimer = setTimeout(completeDoorReveal, reduced ? 320 : 1820);
     }
 
     function startLoop() {
@@ -2382,7 +2390,6 @@
 
     let lastTrailTs = 0;
     const onPointerMove = (e) => {
-      if (!state.isRevealed) return;
       const rect = cachedRect || entranceEl.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
@@ -2392,9 +2399,9 @@
 
       if (prefersReducedMotion()) return;
       const now = performance.now();
-      if (now - lastTrailTs > 90 && sim.particles.length < 44) {
+      if (now - lastTrailTs > 110 && sim.particles.length < 44) {
         lastTrailTs = now;
-        spawnGoldenParticle(e.clientX - rect.left, e.clientY - rect.top, 0.45);
+        spawnGoldenParticle(e.clientX - rect.left, e.clientY - rect.top, state.isRevealed ? 0.45 : 0.32);
       }
     };
 
@@ -2980,6 +2987,7 @@
       'div',
       { className: 'palace-doors-3d royal-envelope-3d', id: 'palaceDoors3D', 'aria-hidden': 'true' },
       [
+        el('div', { className: 'env-cavity-glow', 'aria-hidden': 'true' }),
         // Matching royal sapphire-and-gold folded velvet pocket (slides gracefully downward off the real card!)
         el('div', { className: 'env-pocket-body' }, [
           el('div', { className: 'env-pocket-left-panel' }, [
@@ -3014,6 +3022,11 @@
             })
           ]),
           buildEnvelopePocketFiligreeSvg()
+        ]),
+        // Horizontal Braided 24k Gold Silk Sash (parts left & right when seal breaks!)
+        el('div', { className: 'env-ribbon-band', 'aria-hidden': 'true' }, [
+          el('span', { className: 'env-ribbon-half left' }),
+          el('span', { className: 'env-ribbon-half right' })
         ]),
         // 3D Unfolding Top Triangular Matching Silk Flap with Brushed 24k Gold Foil Lining
         el('div', { className: 'env-flap-3d-wrap' }, [
@@ -3053,7 +3066,26 @@
           : 'تقریبِ ولیمہ · ۱ فروری ۲۰۲۷'
         : 'تقریباتِ شادی · ۳۰ جنوری تا ۱ فروری ۲۰۲۷';
 
+    const envCeremonySummary = cfg.events.map((ev) => {
+      const shortLbl = isUr
+        ? ev.key === 'mehndi'
+          ? 'مہندی · ۳۰ جنوری'
+          : ev.key === 'baraat'
+          ? 'بارات · ۳۱ جنوری'
+          : 'ولیمہ · ۱ فروری'
+        : ev.key === 'mehndi'
+        ? '30 Jan · Mehndi'
+        : ev.key === 'baraat'
+        ? '31 Jan · Baraat'
+        : '1 Feb · Walima';
+      return el('span', { className: `env-mini-ev ${ev.key}` }, [
+        el('i', { className: 'env-mini-dot', 'aria-hidden': 'true' }),
+        el('span', { textContent: shortLbl })
+      ]);
+    });
+
     const palaceStage = el('div', { className: 'palace-stage envelope-stage-ui', id: 'palaceStage' }, [
+      el('div', { className: 'env-shimmer-sheen', 'aria-hidden': 'true' }),
       el('div', { className: 'doors-overlay-copy', 'aria-hidden': 'true' }, [
         el('div', { className: 'doors-header-block' }, [
           el('p', {
@@ -3069,7 +3101,10 @@
             el('span', { className: 'doors-brand-star', textContent: '✦' }),
             el('span', { className: 'doors-brand-line right' })
           ]),
-          el('span', { className: 'doors-brand-sub', textContent: isUr ? doorSubUr : cfg.hero.doorsBrandSub }),
+          el('span', {
+            className: 'doors-brand-sub',
+            textContent: isUr ? 'شاہی دعوت نامہ · ۲۰۲۷' : 'BY PERSONAL INVITATION · 2027'
+          }),
           state.guestName
             ? el('div', { className: 'vip-guest-ribbon' }, [
                 el('span', { className: 'vip-kicker', textContent: isUr ? 'خصوصی دعوت برائے' : 'SPECIALLY PREPARED FOR' }),
@@ -3080,11 +3115,15 @@
         el('div', { className: 'doors-seal-wrap' }, [
           el('span', { className: 'seal-wave w1' }),
           el('span', { className: 'seal-wave w2' }),
+          el('div', { className: 'env-seal-tassels', 'aria-hidden': 'true' }, [
+            el('span', { className: 'tassel-cord left' }),
+            el('span', { className: 'tassel-cord right' })
+          ]),
           el('div', { className: 'doors-seal-medallion wax-sculpted' }, [
             buildWaxScallopSvg(),
             el('span', { className: 'seal-orbit' }),
             el('span', { className: 'seal-orbit-inner' }),
-            el('span', { className: 'seal-monogram' }, [
+            el('span', { className: 'seal-monogram', dir: 'ltr' }, [
               el('span', { className: 'seal-letter', textContent: cfg.hero.seal1 || 'H' }),
               el('span', { className: 'seal-amp', textContent: '&' }),
               el('span', { className: 'seal-letter', textContent: cfg.hero.seal2 || 'J' })
@@ -3093,11 +3132,15 @@
           ])
         ]),
         el('div', { className: 'doors-prompt-box' }, [
-          el('div', { className: 'doors-prompt-orn' }, [el('span'), el('i'), el('span')]),
-          el('p', {
-            className: 'doors-prompt-line',
-            textContent: isUr ? 'محبت اور دعاؤں بھرا دعوت نامہ آپ کا منتظر ہے' : cfg.hero.doorsPromptLine
-          }),
+          el('div', { className: 'env-address-cartouche' }, [
+            el('span', { className: 'env-addr-kicker', textContent: isUr ? 'دعوتِ شرکت از' : 'HOSTED BY' }),
+            el('p', {
+              className: 'env-addr-family',
+              textContent: isUr ? 'اہلِ خانہ حافظ تنویر حسین' : 'Hafiz Tanveer Hussain Family'
+            }),
+            el('div', { className: 'env-addr-events' }, envCeremonySummary),
+            el('span', { className: 'env-addr-city', textContent: isUr ? 'لاہور · پاکستان' : 'LAHORE · PAKISTAN' })
+          ]),
           el('span', { className: 'doors-prompt-cta' }, [
             el('span', { className: 'cta-star', textContent: '✦' }),
             el('span', { textContent: isUr ? 'مہر کھولیں اور دیکھیں' : cfg.hero.doorsPromptCta }),
@@ -3182,6 +3225,96 @@
       ]
     );
 
+    const heroCalIconSvg = () =>
+      svgEl(
+        'svg',
+        {
+          class: 'hero-plaque-icon',
+          viewBox: '0 0 24 24',
+          fill: 'none',
+          stroke: 'currentColor',
+          'stroke-width': 1.8,
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          'aria-hidden': 'true'
+        },
+        [
+          svgEl('rect', { x: 3, y: 4, width: 18, height: 18, rx: 2 }),
+          svgEl('line', { x1: 16, y1: 2, x2: 16, y2: 6 }),
+          svgEl('line', { x1: 8, y1: 2, x2: 8, y2: 6 }),
+          svgEl('line', { x1: 3, y1: 10, x2: 21, y2: 10 })
+        ]
+      );
+
+    const heroPinIconSvg = () =>
+      svgEl(
+        'svg',
+        {
+          class: 'hero-plaque-icon',
+          viewBox: '0 0 24 24',
+          fill: 'none',
+          stroke: 'currentColor',
+          'stroke-width': 1.8,
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          'aria-hidden': 'true'
+        },
+        [
+          svgEl('path', { d: 'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z' }),
+          svgEl('circle', { cx: 12, cy: 10, r: 3 })
+        ]
+      );
+
+    const heroCeremonyStrip = el(
+      'div',
+      { className: 'hero-ceremony-strip h-item', role: 'group', 'aria-label': isUr ? 'تقریبات پر جائیں' : 'Jump to ceremony' },
+      cfg.events.map((ev, idx) => {
+        const dayLbl = isUr
+          ? ev.key === 'mehndi'
+            ? '۳۰ جنوری'
+            : ev.key === 'baraat'
+            ? '۳۱ جنوری'
+            : '۱ فروری'
+          : ev.key === 'mehndi'
+          ? '30 Jan'
+          : ev.key === 'baraat'
+          ? '31 Jan'
+          : '1 Feb';
+        const nameLbl = isUr
+          ? ev.key === 'mehndi'
+            ? 'مہندی'
+            : ev.key === 'baraat'
+            ? 'بارات'
+            : 'ولیمہ'
+          : ev.key === 'mehndi'
+          ? 'Mehndi'
+          : ev.key === 'baraat'
+          ? 'Baraat'
+          : 'Walima';
+        return el(
+          'button',
+          {
+            type: 'button',
+            className: `hero-ceremony-pill ${ev.key}`,
+            onClick: () => {
+              if (typeof selectEveningTab === 'function') selectEveningTab(idx, false);
+              const evSec = document.getElementById('sec-evenings');
+              if (evSec && viewportEl) {
+                evSec.querySelectorAll('.fade-in-up').forEach((n) => n.classList.add('visible'));
+                viewportEl.scrollTo({ top: Math.max(0, getSecTop(evSec) - 6), behavior: 'smooth' });
+                setTimeout(revealVisibleFadeNodes, 260);
+              }
+            }
+          },
+          [
+            el('span', { className: 'hcp-dot', 'aria-hidden': 'true' }),
+            el('span', { className: 'hcp-day', textContent: dayLbl }),
+            el('span', { className: 'hcp-name', textContent: nameLbl })
+          ]
+        );
+      })
+    );
+
     const entranceEl = el(
       'section',
       {
@@ -3200,55 +3333,90 @@
             decoding: 'async',
             fetchpriority: 'high'
           }),
+          el('div', { className: 'hero-hanging-lanterns', 'aria-hidden': 'true' }, [
+            el('span', { className: 'hero-lantern-wrap left' }, [
+              el('span', { className: 'hero-lantern-aura' }),
+              el('img', { src: ASSETS.hanging, alt: '', loading: 'eager', decoding: 'async' })
+            ]),
+            el('span', { className: 'hero-lantern-wrap right' }, [
+              el('span', { className: 'hero-lantern-aura' }),
+              el('img', { src: ASSETS.hanging, alt: '', loading: 'eager', decoding: 'async' })
+            ])
+          ]),
+          buildHeroMehrabSvg(),
           buildHeroLightingLayer(),
           el('div', { className: 'hero-vignette', 'aria-hidden': 'true' }),
           el('div', { className: 'hero' }, [
-            el('p', {
-              className: 'hero-bismillah h-item',
-              lang: 'ar',
-              dir: 'rtl',
-              textContent: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ'
-            }),
+            el('div', { className: 'hero-sacred-header h-item' }, [
+              el('p', {
+                className: 'hero-bismillah',
+                lang: 'ar',
+                dir: 'rtl',
+                textContent: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ'
+              }),
+              el('p', {
+                className: 'hero-bismillah-sub',
+                textContent: isUr
+                  ? 'شروع اللہ کے نام سے جو بڑا مہربان نہایت رحم والا ہے'
+                  : 'In the name of Allah, the Most Gracious, the Most Merciful'
+              })
+            ]),
             el('div', { className: 'hero-crest-wrap h-item' }, [buildHeroCrestSvg()]),
             el('div', { className: 'hero-eyebrow-pill h-item' }, [
               el('span', { className: 'pill-star', textContent: '✦', 'aria-hidden': 'true' }),
-              el('p', { className: 'hero-subtitle eyebrow', textContent: isUr ? 'تقریباتِ شادی' : cfg.hero.subtitle }),
+              el('p', {
+                className: 'hero-subtitle eyebrow',
+                textContent: isUr ? 'شاہی دعوتِ شادی' : 'Royal Wedding Invitation'
+              }),
               el('span', { className: 'pill-star', textContent: '✦', 'aria-hidden': 'true' })
             ]),
             el('div', { className: 'hero-royal-title family-proclamation' }, [
               el('span', {
                 className: 'hero-family-kicker h-item',
-                textContent: isUr ? 'اہلِ خانہ مسٹر اینڈ مسز' : 'MR & MRS.'
+                textContent: isUr ? 'مسٹر اینڈ مسز' : 'MR & MRS.'
               }),
               el('h1', {
                 className: 'hero-royal-name family-name first h-item',
                 textContent: isUr ? 'حافظ تنویر حسین' : 'Hafiz Tanveer Hussain'
               }),
-              el('div', { className: 'hero-weds-wrap h-item' }, [
-                el('span', { className: 'weds-wing', 'aria-hidden': 'true' }),
-                el('span', { className: 'hero-weds-medallion' }, [
-                  el('span', { className: 'hero-weds', textContent: cfg.hero.weds })
-                ]),
-                el('span', { className: 'weds-wing right', 'aria-hidden': 'true' })
-              ]),
-              el('span', {
-                className: 'hero-family-kicker second-k h-item',
-                textContent: isUr ? 'اہلِ خانہ جناب' : 'FAMILY OF MR.'
+              el('p', {
+                className: 'hero-invite-bridge h-item',
+                textContent: isUr
+                  ? 'آپ کو اپنی عزیزہ کی شادی کی پُرمسرت تقریبات میں شرکت کی پُرخلوص دعوت دیتے ہیں'
+                  : 'request the honour of your presence at the wedding of their beloved'
               }),
+              el('div', { className: 'hero-union-ribbon h-item' }, [
+                el('span', { className: 'union-side-txt', textContent: isUr ? 'دخترِ عزیز' : 'Daughter' }),
+                el('span', { className: 'hero-weds-medallion' }, [
+                  el('span', { className: 'hero-weds', textContent: isUr ? 'ہمراہ' : 'weds' })
+                ]),
+                el('span', { className: 'union-side-txt', textContent: isUr ? 'فرزندِ جناب' : 'Son of Mr.' })
+              ]),
               el('p', {
                 className: 'hero-royal-name family-name second h-item',
                 textContent: isUr ? 'محمد جاوید' : 'Muhammad Javed'
               })
             ]),
             el('div', { className: 'hero-details-plaque h-item' }, [
-              el('p', { className: 'hero-date date' }, dateLines),
+              el('span', { className: 'plaque-rivet tl', 'aria-hidden': 'true' }),
+              el('span', { className: 'plaque-rivet tr', 'aria-hidden': 'true' }),
+              el('span', { className: 'plaque-rivet bl', 'aria-hidden': 'true' }),
+              el('span', { className: 'plaque-rivet br', 'aria-hidden': 'true' }),
+              el('div', { className: 'hero-plaque-row' }, [
+                heroCalIconSvg(),
+                el('p', { className: 'hero-date date' }, dateLines)
+              ]),
               el('div', { className: 'hero-plaque-sep', 'aria-hidden': 'true' }, [
                 el('span'),
                 el('i'),
                 el('span')
               ]),
-              el('p', { className: 'hero-city place', textContent: isUr ? heroCityUr : cfg.hero.city })
+              el('div', { className: 'hero-plaque-row' }, [
+                heroPinIconSvg(),
+                el('p', { className: 'hero-city place', textContent: isUr ? heroCityUr : cfg.hero.city })
+              ])
             ]),
+            heroCeremonyStrip,
             scrollCueBtn
           ])
         ]),
@@ -4745,7 +4913,19 @@
           textContent: isUr ? 'شیئر کریں' : 'Share Link',
           onClick: () => shareInvitation(cfg, isUr)
         }),
-        atelierAudioBtn
+        atelierAudioBtn,
+        el('button', {
+          type: 'button',
+          className: 'atelier-util-btn',
+          textContent: isUr ? '↺ لفافہ دوبارہ کھولیں' : '↺ Replay Seal',
+          onClick: () => {
+            state.isOpening = false;
+            state.isAwake = false;
+            state.doorsOpen = false;
+            state.isRevealed = false;
+            renderCardContent();
+          }
+        })
       ])
     ]);
 
