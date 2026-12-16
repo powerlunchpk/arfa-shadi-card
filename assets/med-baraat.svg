@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <radialGradient id="rbBg" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#8b1e34"/>
+      <stop offset="58%" stop-color="#4e0c1b"/>
+      <stop offset="100%" stop-color="#22040b"/>
+    </radialGradient>
+    <linearGradient id="rbGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff9dc"/>
+      <stop offset="48%" stop-color="#e8bf64"/>
+      <stop offset="100%" stop-color="#9a6b1b"/>
+    </linearGradient>
+    <radialGradient id="rbJewel" cx="42%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#ffd4db"/>
+      <stop offset="46%" stop-color="#b62441"/>
+      <stop offset="100%" stop-color="#4b0917"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="url(#rbBg)" stroke="url(#rbGold)" stroke-width="4"/>
+  <circle cx="100" cy="100" r="85" stroke="url(#rbGold)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <!-- Royal Mughal Arch & Crown Motif -->
+  <path d="M52 142 V92 C52 72, 66 60, 82 52 C92 47, 97 40, 100 32 C103 40, 108 47, 118 52 C134 60, 148 72, 148 92 V142 Z" fill="rgba(255,240,196,0.08)" stroke="url(#rbGold)" stroke-width="2"/>
+  <path d="M64 134 V95 C64 79, 74 70, 88 63 C94 60, 98 54, 100 48 C102 54, 106 60, 112 63 C126 70, 136 79, 136 95 V134 Z" stroke="rgba(248,224,158,0.65)" stroke-width="1.1"/>
+  <!-- Hanging Chandelier Jewel inside Arch -->
+  <line x1="100" y1="50" x2="100" y2="74" stroke="url(#rbGold)" stroke-width="1.5"/>
+  <path d="M78 88 C86 78, 114 78, 122 88 C114 96, 86 96, 78 88 Z" fill="url(#rbGold)"/>
+  <circle cx="100" cy="106" r="19" fill="url(#rbJewel)" stroke="url(#rbGold)" stroke-width="2"/>
+  <polygon points="100,93 108,106 100,119 92,106" fill="#fff5d2" fill-opacity="0.88"/>
+  <!-- Crown Diamonds -->
+  <polygon points="100,18 105,25 100,32 95,25" fill="#fff5d0"/>
+  <circle cx="72" cy="154" r="2.6" fill="#f3d485"/>
+  <circle cx="100" cy="158" r="3.4" fill="#fff5d0"/>
+  <circle cx="128" cy="154" r="2.6" fill="#f3d485"/>
+</svg>

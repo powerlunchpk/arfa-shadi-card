@@ -8,15 +8,17 @@
   const assetUrl = (relPath) => `${ASSET_BASE}${relPath.replace(/^\/+/, '')}`;
 
   const ASSETS = {
-    night: assetUrl('assets/hero-badshahi.webp'),
-    nightSoft: assetUrl('assets/haveli-night-soft.webp'),
-    duaBg: assetUrl('assets/dua-quran.webp'),
-    highArtDoors: assetUrl('assets/royal-highart-doors.jpg'),
-    countdownLanterns: assetUrl('assets/countdown-lanterns.svg'),
-    hanging: assetUrl('assets/haveli-hanging.webp'),
-    divider: assetUrl('assets/haveli-divider.svg'),
-    medNikah: assetUrl('assets/haveli-med-nikah.webp'),
-    medWalima: assetUrl('assets/haveli-med-walima.webp'),
+    night: assetUrl('assets/royal-sapphire-arch.webp'),
+    silk: assetUrl('assets/royal-sapphire-silk.webp'),
+    nightSoft: assetUrl('assets/royal-sapphire-arch.webp'),
+    duaBg: assetUrl('assets/royal-sapphire-arch.webp'),
+    highArtDoors: assetUrl('assets/royal-sapphire-arch.webp'),
+    countdownLanterns: assetUrl('assets/royal-divider.svg'),
+    hanging: assetUrl('assets/royal-lantern-ornament.svg'),
+    divider: assetUrl('assets/royal-divider.svg'),
+    medMehndi: assetUrl('assets/med-mehndi.svg'),
+    medNikah: assetUrl('assets/med-baraat.svg'),
+    medWalima: assetUrl('assets/med-walima.svg'),
     mockup: assetUrl('assets/iphone-mockup.webp'),
     audio: assetUrl('assets/track.mp3')
   };
@@ -146,11 +148,11 @@
       ]
     },
     royal: {
-      embers: ['#FFF7DC', '#F5DFA2', '#E4CE9E', '#D5A956'],
+      embers: ['#FFFFFF', '#F7E7BE', '#B8D4FF', '#E2BC68'],
       petals: [
-        { fill: '#F4A938', edge: '#FFD882' },
-        { fill: '#E88A24', edge: '#F7C25D' },
-        { fill: '#FFF4DC', edge: '#F0DCB0' }
+        { fill: '#F7E7C4', edge: '#FFFFFF' },
+        { fill: '#C8DCFF', edge: '#F4F8FF' },
+        { fill: '#E8C26E', edge: '#FFF6DC' }
       ]
     }
   };
@@ -267,34 +269,34 @@
       dayNum: 30,
       dayFooter: 'SATURDAY, THE THIRTIETH',
       countdownUntil: 'UNTIL MEHNDI · JANUARY 30, 2027',
-      isoStart: '2027-01-30T19:00:00+05:00',
-      timing: '7:00 PM – 10:00 PM',
+      isoStart: '2027-01-30T18:00:00+05:00',
+      timing: '6:00 PM – 9:00 PM',
       venueName: 'Crystal Marriage Hall',
       venueShort: 'Crystal Marriage Hall, Lahore',
       venueAddr: 'Naya Pul, Canal Rd, Tajpura, Lahore',
       mapUrl: 'https://maps.google.com/?q=Crystal+Marriage+Hall,+Naya+Pul,+Canal+Rd,+Tajpura,+Lahore',
       tagline: 'An evening of henna, music, and joyful Mehndi celebrations',
       dressNote: '',
-      medallion: ASSETS.medNikah,
+      medallion: ASSETS.medMehndi,
       itinerary: [
-        { time: '7:00 PM', title: 'Arrival of Guests', detail: 'Warm welcome with festive music and refreshments' },
-        { time: '8:00 PM', title: 'Rasm-e-Heena', detail: 'Traditional Mehndi ceremony & heartfelt blessings' },
-        { time: '9:00 PM', title: 'Dinner & Festivities', detail: 'Celebratory banquet with family and friends' }
+        { time: '6:00 PM', title: 'Arrival of Guests', detail: 'Warm welcome with festive music and refreshments' },
+        { time: '7:00 PM', title: 'Rasm-e-Heena', detail: 'Traditional Mehndi ceremony & heartfelt blessings' },
+        { time: '8:00 PM', title: 'Dinner & Festivities', detail: 'Celebratory banquet with family and friends' }
       ],
       schedule: [
-        { time: '7:00 PM', label: 'Arrival of Guests' },
-        { time: '8:00 PM', label: 'Rasm-e-Heena' },
-        { time: '9:00 PM', label: 'Dinner & Festivities' }
+        { time: '6:00 PM', label: 'Arrival of Guests' },
+        { time: '7:00 PM', label: 'Rasm-e-Heena' },
+        { time: '8:00 PM', label: 'Dinner & Festivities' }
       ],
       calendarEvent: {
         summary: 'Mehndi Ceremony - H & J',
         description:
-          'Mr & Mrs. Hafiz Tanveer Hussain invite you to the Mehndi Ceremony of their beloved Daughter weds Son of Mr. Muhammad Javed at Crystal Marriage Hall, Lahore.\n\nDate: Saturday, 30 January 2027\nTiming: 7:00 PM – 10:00 PM\n\nVenue: Crystal Marriage Hall, Naya Pul, Canal Rd, Tajpura, Lahore',
+          'Mr & Mrs. Hafiz Tanveer Hussain invite you to the Mehndi Ceremony of their beloved Daughter weds Son of Mr. Muhammad Javed at Crystal Marriage Hall, Lahore.\n\nDate: Saturday, 30 January 2027\nTiming: 6:00 PM – 9:00 PM\n\nVenue: Crystal Marriage Hall, Naya Pul, Canal Rd, Tajpura, Lahore',
         location: 'Crystal Marriage Hall, Naya Pul, Canal Rd, Tajpura, Lahore',
         filename: 'mehndi-ceremony.ics',
         uid: 'tanveer-hussain-mehndi-20270130',
-        dtstart: '20270130T140000Z',
-        dtend: '20270130T170000Z'
+        dtstart: '20270130T130000Z',
+        dtend: '20270130T160000Z'
       }
     },
     baraat: {
@@ -311,8 +313,8 @@
       dayNum: 31,
       dayFooter: 'SUNDAY, THE THIRTY-FIRST',
       countdownUntil: 'UNTIL BARAAT · JANUARY 31, 2027',
-      isoStart: '2027-01-31T19:00:00+05:00',
-      timing: '7:00 PM – 10:00 PM',
+      isoStart: '2027-01-31T18:00:00+05:00',
+      timing: '6:00 PM – 9:00 PM',
       venueName: 'Rehmat Banquet Hall',
       venueShort: 'Rehmat Banquet Hall, Lahore',
       venueAddr: 'Service, 324 Grand Trunk Rd, Shalamar Town, Lahore',
@@ -321,24 +323,24 @@
       dressNote: '',
       medallion: ASSETS.medNikah,
       itinerary: [
-        { time: '7:00 PM', title: 'Arrival of Baraat', detail: 'Grand royal welcome of the groom & family' },
-        { time: '8:00 PM', title: 'Welcome & Blessings', detail: 'Heartfelt prayers & joyful celebrations' },
-        { time: '9:00 PM', title: 'Dinner & Rukhsati', detail: 'Royal banquet followed by warm farewell' }
+        { time: '6:00 PM', title: 'Arrival of Baraat', detail: 'Grand royal welcome of the groom & family' },
+        { time: '7:00 PM', title: 'Welcome & Blessings', detail: 'Heartfelt prayers & joyful celebrations' },
+        { time: '8:00 PM', title: 'Dinner & Rukhsati', detail: 'Royal banquet followed by warm farewell' }
       ],
       schedule: [
-        { time: '7:00 PM', label: 'Arrival of Baraat' },
-        { time: '8:00 PM', label: 'Welcome & Blessings' },
-        { time: '9:00 PM', label: 'Dinner & Rukhsati' }
+        { time: '6:00 PM', label: 'Arrival of Baraat' },
+        { time: '7:00 PM', label: 'Welcome & Blessings' },
+        { time: '8:00 PM', label: 'Dinner & Rukhsati' }
       ],
       calendarEvent: {
         summary: 'Baraat Ceremony - H & J',
         description:
-          'Mr & Mrs. Hafiz Tanveer Hussain invite you to the Baraat Ceremony of their beloved Daughter weds Son of Mr. Muhammad Javed at Rehmat Banquet Hall, Lahore.\n\nDate: Sunday, 31 January 2027\nTiming: 7:00 PM – 10:00 PM\n\nVenue: Rehmat Banquet Hall, Service, 324 Grand Trunk Rd, Shalamar Town, Lahore',
+          'Mr & Mrs. Hafiz Tanveer Hussain invite you to the Baraat Ceremony of their beloved Daughter weds Son of Mr. Muhammad Javed at Rehmat Banquet Hall, Lahore.\n\nDate: Sunday, 31 January 2027\nTiming: 6:00 PM – 9:00 PM\n\nVenue: Rehmat Banquet Hall, Service, 324 Grand Trunk Rd, Shalamar Town, Lahore',
         location: 'Rehmat Banquet Hall, Service, 324 Grand Trunk Rd, Shalamar Town, Lahore',
         filename: 'baraat-ceremony.ics',
         uid: 'tanveer-hussain-baraat-20270131',
-        dtstart: '20270131T140000Z',
-        dtend: '20270131T170000Z'
+        dtstart: '20270131T130000Z',
+        dtend: '20270131T160000Z'
       }
     },
     walima: {
@@ -355,8 +357,8 @@
       dayNum: 1,
       dayFooter: 'MONDAY, THE FIRST',
       countdownUntil: 'UNTIL WALIMA · FEBRUARY 1, 2027',
-      isoStart: '2027-02-01T19:00:00+05:00',
-      timing: '7:00 PM – 10:00 PM',
+      isoStart: '2027-02-01T18:00:00+05:00',
+      timing: '6:00 PM – 9:00 PM',
       venueName: 'Chishti Marquee',
       venueShort: 'Chishti Marquee, Lahore',
       venueAddr: 'Quaid-e-Azam Interchange, GT Road, Lahore',
@@ -365,24 +367,24 @@
       dressNote: '',
       medallion: ASSETS.medWalima,
       itinerary: [
-        { time: '7:00 PM', title: 'Reception & Welcome', detail: 'Warm welcome & family portraits' },
-        { time: '8:00 PM', title: 'Grand Couple Entry', detail: 'Welcoming the newlyweds' },
-        { time: '9:00 PM', title: 'Walima Dinner', detail: 'Celebratory feast served with family & friends' }
+        { time: '6:00 PM', title: 'Reception & Welcome', detail: 'Warm welcome & family portraits' },
+        { time: '7:00 PM', title: 'Grand Couple Entry', detail: 'Welcoming the newlyweds' },
+        { time: '8:00 PM', title: 'Walima Dinner', detail: 'Celebratory feast served with family & friends' }
       ],
       schedule: [
-        { time: '7:00 PM', label: 'Reception & Welcome' },
-        { time: '8:00 PM', label: 'Grand Couple Entry' },
-        { time: '9:00 PM', label: 'Walima Dinner' }
+        { time: '6:00 PM', label: 'Reception & Welcome' },
+        { time: '7:00 PM', label: 'Grand Couple Entry' },
+        { time: '8:00 PM', label: 'Walima Dinner' }
       ],
       calendarEvent: {
         summary: 'Walima Reception - H & J',
         description:
-          'You are cordially invited to the Walima Reception at Chishti Marquee, Quaid-e-Azam Interchange, GT Road, Lahore.\n\nDate: Monday, 1 February 2027\nTiming: 7:00 PM – 10:00 PM\n\nLocation: https://share.google/XNFxVII8fAcUxwnCI\n\nContact: 03014176355',
+          'You are cordially invited to the Walima Reception at Chishti Marquee, Quaid-e-Azam Interchange, GT Road, Lahore.\n\nDate: Monday, 1 February 2027\nTiming: 6:00 PM – 9:00 PM\n\nLocation: https://share.google/XNFxVII8fAcUxwnCI\n\nContact: 03014176355',
         location: 'Chishti Marquee, Quaid-e-Azam Interchange, GT Road, Lahore',
         filename: 'walima-reception.ics',
         uid: 'tanveer-hussain-walima-20270201',
-        dtstart: '20270201T140000Z',
-        dtend: '20270201T170000Z'
+        dtstart: '20270201T130000Z',
+        dtend: '20270201T160000Z'
       }
     }
   };
@@ -395,16 +397,23 @@
     mb8q: ['mehndi', 'baraat'],
     bw5v: ['baraat', 'walima'],
     mw3t: ['mehndi', 'walima'],
-    f9x4: ['mehndi', 'baraat', 'walima']
+    f9x4: ['mehndi', 'baraat', 'walima'],
+    mehndi: ['mehndi'],
+    baraat: ['baraat'],
+    walima: ['walima'],
+    all: ['mehndi', 'baraat', 'walima'],
+    full: ['mehndi', 'baraat', 'walima']
   };
 
   function detectInviteCode() {
     try {
       const url = new URL(window.location.href);
       const pathMatch = url.pathname.match(/\/i\/([a-z0-9_-]+)\/?$/i);
+      const directMatch = url.pathname.match(/^\/(mehndi|baraat|walima|all|full)\/?$/i);
       const hashMatch = url.hash.match(/(?:i=|\/i\/)([a-z0-9_-]+)/i);
       const raw = (
         (pathMatch && pathMatch[1]) ||
+        (directMatch && directMatch[1]) ||
         url.searchParams.get('i') ||
         url.searchParams.get('code') ||
         (hashMatch && hashMatch[1]) ||
@@ -412,9 +421,10 @@
       )
         .trim()
         .toLowerCase();
-      return raw && Object.prototype.hasOwnProperty.call(PRIVATE_INVITES, raw) ? raw : null;
+      if (!raw) return 'f9x4';
+      return Object.prototype.hasOwnProperty.call(PRIVATE_INVITES, raw) ? raw : null;
     } catch {
-      return null;
+      return 'f9x4';
     }
   }
 
@@ -502,8 +512,8 @@
         seal1: 'H',
         seal2: 'J',
         doorsBrandSub: doorSub,
-        doorsPromptLine: 'A royal celebration awaits behind these doors',
-        doorsPromptCta: 'Tap the Doors to Enter'
+        doorsPromptLine: 'A royal invitation awaits inside',
+        doorsPromptCta: 'Break Seal & Open'
       },
       countdownBanner: {
         eyebrow: 'IN LAHORE,\nWITH YOU AT THE HEART OF IT',
@@ -794,6 +804,82 @@
       location: calEvent.location
     });
     return `https://calendar.google.com/calendar/render?${params.toString()}`;
+  }
+
+  function escapeIcsText(str) {
+    return String(str || '')
+      .replace(/\\/g, '\\\\')
+      .replace(/\n/g, '\\n')
+      .replace(/,/g, '\\,')
+      .replace(/;/g, '\\;');
+  }
+
+  function downloadIcsFile(calEvents, filename = 'wedding-invitation.ics', toastText) {
+    const list = Array.isArray(calEvents) ? calEvents : [calEvents];
+    const nowStamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+    const vevents = list.map((ev) =>
+      [
+        'BEGIN:VEVENT',
+        `UID:${ev.uid}@hafiz-tanveer-hussain-wedding`,
+        `DTSTAMP:${nowStamp}`,
+        `DTSTART:${ev.dtstart}`,
+        `DTEND:${ev.dtend}`,
+        `SUMMARY:${escapeIcsText(ev.summary)}`,
+        `DESCRIPTION:${escapeIcsText(ev.description)}`,
+        `LOCATION:${escapeIcsText(ev.location)}`,
+        'END:VEVENT'
+      ].join('\r\n')
+    );
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Hafiz Tanveer Hussain Family//Wedding Invitation//EN',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      ...vevents,
+      'END:VCALENDAR'
+    ].join('\r\n');
+    try {
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showRoyalToast(toastText || 'Calendar file downloaded ✦');
+    } catch {
+      showRoyalToast('Unable to download calendar file');
+    }
+  }
+
+  async function shareInvitation(cfg, isUr) {
+    const shareUrl = window.location.href;
+    const shareTitle = isUr
+      ? 'دعوتِ ولیمہ و شادی — اہلِ خانہ حافظ تنویر حسین'
+      : 'Hafiz Tanveer Hussain Family — Royal Wedding Invitation';
+    const shareText = isUr
+      ? 'مسٹر اینڈ مسز حافظ تنویر حسین کی جانب سے شادی کی پُرمسرت تقریبات میں شرکت کی پُرخلوص دعوت (۳۰ جنوری تا ۱ فروری ۲۰۲۷، لاہور)۔'
+      : `You are cordially invited to the ${cfg.hintLabel} of the family of Mr & Mrs. Hafiz Tanveer Hussain · 30 Jan – 1 Feb 2027, Lahore.`;
+    triggerHaptic(12);
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(shareUrl);
+        showRoyalToast(isUr ? 'دعوت نامے کا لنک کاپی ہو گیا ✦' : 'Invitation link copied to share ✦');
+        return;
+      }
+    } catch {}
+    showRoyalToast(isUr ? 'لنک شیئر کرنے کے لیے تیار ہے ✦' : 'Ready to share invitation link ✦');
   }
 
   let toastTimer = null;
@@ -1098,11 +1184,31 @@
   function updateControlsUI() {
     if (!controlsRefs) return;
     const { wrapper, audioBtn } = controlsRefs;
+    const isUr = state.lang === 'ur';
     const isActivelyPlaying = state.isPlaying && !pausedByBackground;
-    wrapper.className = `floating-controls ${state.isRevealed ? 'revealed-active' : ''}`;
+    wrapper.className = `floating-controls ${state.isRevealed ? 'revealed-active' : 'sealed-lang-only'}`;
     audioBtn.className = `audio-btn ${isActivelyPlaying ? 'playing' : ''}`;
-    audioBtn.setAttribute('aria-label', isActivelyPlaying ? 'Mute music (fade out)' : 'Play music (fade in)');
-    audioBtn.title = isActivelyPlaying ? 'Mute music' : 'Play music';
+    audioBtn.setAttribute(
+      'aria-label',
+      isUr
+        ? isActivelyPlaying
+          ? 'موسیقی بند کریں'
+          : 'موسیقی چلائیں'
+        : isActivelyPlaying
+        ? 'Mute music'
+        : 'Play music'
+    );
+    audioBtn.removeAttribute('aria-pressed');
+    audioBtn.title = isUr ? (isActivelyPlaying ? 'موسیقی بند کریں' : 'موسیقی چلائیں') : isActivelyPlaying ? 'Mute music' : 'Play music';
+    if (controlsRefs.atelierAudioBtn) {
+      controlsRefs.atelierAudioBtn.textContent = isUr
+        ? isActivelyPlaying
+          ? '♪ موسیقی جاری ہے'
+          : '♪ موسیقی بند ہے'
+        : isActivelyPlaying
+        ? '♪ Sound On'
+        : '♪ Sound Off';
+    }
     audioBtn.innerHTML = '';
     if (isActivelyPlaying) {
       audioBtn.appendChild(
@@ -1131,6 +1237,17 @@
     }
   }
 
+  function revealVisibleFadeNodes() {
+    if (!viewportEl || !state.isRevealed) return;
+    const vpRect = viewportEl.getBoundingClientRect();
+    viewportEl.querySelectorAll('.fade-in-up:not(.visible)').forEach((node) => {
+      const rect = node.getBoundingClientRect();
+      if (rect.top <= vpRect.bottom + 180 && rect.bottom >= vpRect.top - 180) {
+        node.classList.add('visible');
+      }
+    });
+  }
+
   function setupScrollObserver() {
     if (observer) observer.disconnect();
     if (!viewportEl) return;
@@ -1140,16 +1257,13 @@
           if (entry.isIntersecting) entry.target.classList.add('visible');
         });
       },
-      { root: viewportEl, rootMargin: '0px 0px -40px 0px', threshold: 0.1 }
+      { root: viewportEl, rootMargin: '80px 0px 80px 0px', threshold: 0.01 }
     );
     viewportEl.querySelectorAll('.fade-in-up').forEach((node) => {
-      if (state.isRevealed) {
-        const rect = node.getBoundingClientRect();
-        const vpRect = viewportEl.getBoundingClientRect();
-        if (rect.top < vpRect.bottom) node.classList.add('visible');
-      }
       observer.observe(node);
     });
+    revealVisibleFadeNodes();
+    setTimeout(revealVisibleFadeNodes, 180);
   }
 
   let flipController = null;
@@ -1257,49 +1371,135 @@
     );
   }
 
-  function buildCoutureCalPlaque(monthData, weekdays, invitedEvents, calFooter) {
-    const [monthWord, yearWord] = String(monthData.monthYear || 'JANUARY 2027').split(' ');
-    const niceMonth = monthWord ? monthWord.charAt(0).toUpperCase() + monthWord.slice(1).toLowerCase() : 'January';
+  function buildCoutureCalPlaque(monthData, weekdays, invitedEvents, calFooter, onSelectEvent) {
+    const isUr = state.lang === 'ur';
+    const list = Array.isArray(invitedEvents) ? invitedEvents : [];
+    const hasJan = list.some((e) => e.key === 'mehndi' || e.key === 'baraat');
+    const hasFeb = list.some((e) => e.key === 'walima');
+    const niceMonth = isUr
+      ? hasJan && hasFeb
+        ? 'جنوری – فروری'
+        : hasFeb
+        ? 'فروری'
+        : 'جنوری'
+      : hasJan && hasFeb
+      ? 'Jan – Feb'
+      : hasFeb
+      ? 'February'
+      : 'January';
 
     const formatCalShortName = (ev) => {
+      if (isUr) {
+        if (ev.key === 'mehndi') return 'تقریبِ\nمہندی';
+        if (ev.key === 'baraat') return 'تقریبِ\nبارات';
+        if (ev.key === 'walima') return 'تقریبِ\nولیمہ';
+        return ev.label;
+      }
       if (ev.key === 'mehndi') return 'Mehndi\nCeremony';
       if (ev.key === 'baraat') return 'Baraat\nCeremony';
-      if (ev.key === 'walima') return 'Combined\nWalima';
+      if (ev.key === 'walima') return 'Walima\nReception';
       return ev.label;
     };
 
     const getDayShort = (ev) => {
-      const m = String(ev.shortDate || ev.eyebrow || '').match(/^(MON|TUE|WED|THU|FRI|SAT|SUN)/i);
-      return m ? m[1].toUpperCase() : 'EVE';
+      if (isUr) {
+        if (ev.key === 'mehndi') return 'ہفتہ · جنوری';
+        if (ev.key === 'baraat') return 'اتوار · جنوری';
+        return 'پیر · فروری';
+      }
+      if (ev.key === 'mehndi') return 'SAT · JAN';
+      if (ev.key === 'baraat') return 'SUN · JAN';
+      return 'MON · FEB';
     };
 
-    const list = Array.isArray(invitedEvents) ? invitedEvents : [];
     const triptych = el(
       'div',
-      { className: 'date-triptych', 'data-count': String(list.length) },
+      { className: 'date-ribbons-stack', 'data-count': String(list.length) },
       list.map((ev, idx) => {
         const isCenterCrown = list.length === 3 && idx === 1;
+        const evTitle = isUr
+          ? ev.key === 'mehndi'
+            ? 'تقریبِ مہندی'
+            : ev.key === 'baraat'
+            ? 'تقریبِ بارات'
+            : 'تقریبِ ولیمہ'
+          : ev.title;
+        const evVenue = isUr
+          ? ev.key === 'mehndi'
+            ? 'کرسٹل میرج ہال، لاہور'
+            : ev.key === 'baraat'
+            ? 'رحمت بینکوئٹ ہال، لاہور'
+            : 'چشتی مارکی، لاہور'
+          : ev.venueName;
+        const evMonth = isUr
+          ? ev.key === 'walima'
+            ? 'فروری'
+            : 'جنوری'
+          : ev.key === 'walima'
+          ? 'FEB'
+          : 'JAN';
+        const evDayName = isUr
+          ? ev.key === 'mehndi'
+            ? 'ہفتہ'
+            : ev.key === 'baraat'
+            ? 'اتوار'
+            : 'پیر'
+          : ev.key === 'mehndi'
+          ? 'SAT'
+          : ev.key === 'baraat'
+          ? 'SUN'
+          : 'MON';
+
         return el(
-          'a',
+          'div',
           {
-            className: `date-arch-pillar${isCenterCrown ? ' is-crown' : ''}`,
+            className: `date-pass-ribbon${isCenterCrown ? ' is-crown' : ''}`,
             'data-fn-theme': ev.key,
-            style: { '--day-idx': String(idx) },
-            href: buildGoogleCalendarUrl(ev.calendarEvent),
-            target: '_blank',
-            rel: 'noopener noreferrer',
-            title: `Add ${ev.title} to Calendar`,
-            onClick: () => {
-              showRoyalToast(`Opening Calendar for ${ev.title} ✦`);
-            }
+            style: { '--day-idx': String(idx) }
           },
           [
-            el('span', { className: 'pillar-gem', 'aria-hidden': 'true' }),
-            el('span', { className: 'pillar-weekday', textContent: getDayShort(ev) }),
-            el('span', { className: 'pillar-day', textContent: String(ev.dayNum) }),
-            el('span', { className: 'pillar-rule', 'aria-hidden': 'true' }),
-            el('span', { className: 'pillar-title', textContent: formatCalShortName(ev) }),
-            el('span', { className: 'pillar-save', textContent: '+ Save' })
+            el(
+              'button',
+              {
+                type: 'button',
+                className: 'pass-main-btn',
+                onClick: () => {
+                  if (typeof onSelectEvent === 'function') onSelectEvent(idx);
+                }
+              },
+              [
+                el('span', { className: 'pass-date-badge', 'aria-hidden': 'true' }, [
+                  el('span', { className: 'pass-weekday', textContent: evDayName }),
+                  el('span', { className: 'pass-day-num', textContent: String(ev.dayNum).padStart(2, '0') }),
+                  el('span', { className: 'pass-month', textContent: evMonth })
+                ]),
+                el('span', { className: 'pass-info' }, [
+                  el('span', { className: 'pass-title-row' }, [
+                    el('span', { className: 'pillar-gem', 'aria-hidden': 'true' }),
+                    el('span', { className: 'pass-title', textContent: evTitle }),
+                    isCenterCrown
+                      ? el('span', { className: 'pass-crown-tag', textContent: isUr ? 'مرکزی' : 'Main' })
+                      : null
+                  ]),
+                  el('span', { className: 'pass-venue', textContent: `⌖ ${evVenue}` }),
+                  el('span', { className: 'pass-time', textContent: isUr ? 'شام ۶:۰۰ تا ۹:۰۰ بجے' : ev.timing })
+                ])
+              ]
+            ),
+            el('div', { className: 'pass-actions' }, [
+              el('a', {
+                className: 'pillar-save',
+                href: buildGoogleCalendarUrl(ev.calendarEvent),
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                'aria-label': isUr ? `${evTitle} کیلنڈر میں محفوظ کریں` : `Save ${ev.title} to Google Calendar`,
+                textContent: isUr ? '+ محفوظ' : '+ Save',
+                onClick: () => {
+                  showRoyalToast(isUr ? `${evTitle} کے لیے کیلنڈر کھل رہا ہے ✦` : `Opening Calendar for ${ev.title} ✦`);
+                }
+              }),
+              el('span', { className: 'pass-arrow', 'aria-hidden': 'true', textContent: isUr ? '‹' : '›' })
+            ])
           ]
         );
       })
@@ -1310,7 +1510,7 @@
       el('div', { className: 'royal-cal-month-display', textContent: niceMonth }),
       el('div', { className: 'royal-cal-year-row' }, [
         el('span', { className: 'royal-cal-line' }),
-        el('span', { className: 'royal-cal-year', textContent: yearWord || '2027' }),
+        el('span', { className: 'royal-cal-year', textContent: isUr ? '۲۰۲۷' : '2027' }),
         el('span', { className: 'royal-cal-line right' })
       ])
     ]);
@@ -1322,7 +1522,47 @@
       el('span', { className: 'ec-corner br', 'aria-hidden': 'true' }),
       header,
       triptych,
-      el('p', { className: 'cal-tap-hint', textContent: 'Tap any evening above to save to your calendar' })
+      el('p', {
+        className: 'cal-tap-hint',
+        textContent: isUr
+          ? 'تفصیلات کے لیے تقریب منتخب کریں · کیلنڈر میں محفوظ کریں'
+          : 'Tap any ceremony to view details · + Save to calendar'
+      }),
+      list.length > 1
+        ? el(
+            'button',
+            {
+              type: 'button',
+              className: 'cal-download-all-btn',
+              onClick: () =>
+                downloadIcsFile(
+                  list.map((e) => e.calendarEvent),
+                  'hafiz-tanveer-hussain-wedding.ics',
+                  isUr ? 'تمام تقریبات کیلنڈر فائل میں محفوظ ہو گئیں ✦' : 'All ceremonies saved (.ics) ✦'
+                )
+            },
+            [
+              svgEl(
+                'svg',
+                {
+                  viewBox: '0 0 24 24',
+                  fill: 'none',
+                  stroke: 'currentColor',
+                  'stroke-width': 2,
+                  'stroke-linecap': 'round',
+                  'stroke-linejoin': 'round',
+                  'aria-hidden': 'true'
+                },
+                [
+                  svgEl('path', { d: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4' }),
+                  svgEl('polyline', { points: '7 10 12 15 17 10' }),
+                  svgEl('line', { x1: 12, y1: 15, x2: 12, y2: 3 })
+                ]
+              ),
+              el('span', { textContent: isUr ? 'تمام تاریخیں کیلنڈر میں محفوظ کریں (.ics)' : 'Download All Dates (.ics)' })
+            ]
+          )
+        : null
     ]);
   }
 
@@ -1335,7 +1575,8 @@
     weekdays,
     invitedEvents,
     calFooter,
-    initialTheme
+    initialTheme,
+    onSelectEvent
   ) {
     if (flipController) flipController.destroy();
 
@@ -1453,16 +1694,16 @@
 
     const targetMonth = FLIP_MONTHS[FLIP_MONTHS.length - 1];
     deckEl.innerHTML = '';
-    deckEl.appendChild(buildCoutureCalPlaque(targetMonth, weekdays, invitedEvents, calFooter));
+    deckEl.appendChild(buildCoutureCalPlaque(targetMonth, weekdays, invitedEvents, calFooter, onSelectEvent));
+    stageEl.classList.add('landed');
+    sectionEl.classList.add('revealed-date');
 
     const triggerReveal = () => {
       const tid = setTimeout(() => {
         if (destroyed) return;
         measureFx();
-        stageEl.classList.add('landed');
-        sectionEl.classList.add('revealed-date');
         spawnParticles();
-      }, 220);
+      }, 160);
       timers.push(tid);
     };
 
@@ -1515,27 +1756,70 @@
     };
   }
 
-  function buildCalArchSeam() {
-    return el('div', { className: 'cal-arch-seam', 'aria-hidden': 'true' }, [
+  function buildCalArchSeam(topFill = 'var(--theme-cal-deep, #071226)', bottomFill = '#faf4e8') {
+    return el('div', { className: 'cal-arch-seam', style: { background: topFill }, 'aria-hidden': 'true' }, [
       svgEl(
         'svg',
         {
-          viewBox: '0 0 1000 34',
+          viewBox: '0 0 1000 44',
           preserveAspectRatio: 'none'
         },
         [
-          svgEl('rect', { class: 'seam-top-fill', x: 0, y: 0, width: 1000, height: 34, fill: 'var(--theme-cal-deep, #2a050b)' }),
-          svgEl('path', { d: 'M-5,34 Q500,-10 1005,34 L1005,35 L-5,35 Z', fill: '#faf4ea' }),
+          svgEl('rect', { class: 'seam-top-fill', x: 0, y: 0, width: 1000, height: 44, fill: topFill }),
           svgEl('path', {
-            d: 'M-5,33 Q500,-9 1005,33',
+            d: 'M-5,44 L-5,34 Q180,32 320,20 Q435,8 500,2 Q565,8 680,20 Q820,32 1005,34 L1005,45 Z',
+            fill: bottomFill
+          }),
+          svgEl('path', {
+            d: 'M-5,33 Q180,31 320,19 Q435,7 500,1 Q565,7 680,19 Q820,31 1005,33',
             fill: 'none',
-            stroke: '#d8b15d',
+            stroke: '#d8b464',
             'stroke-width': '1.6',
-            opacity: '0.82'
+            opacity: '0.88'
           })
         ]
       )
     ]);
+  }
+
+  function buildHeroMehrabSvg() {
+    return svgEl(
+      'svg',
+      {
+        className: 'hero-mehrab-svg',
+        viewBox: '0 0 360 660',
+        preserveAspectRatio: 'none',
+        fill: 'none',
+        'aria-hidden': 'true'
+      },
+      [
+        svgEl('defs', {}, [
+          svgEl('linearGradient', { id: 'mehrabGoldGrad', x1: '0%', y1: '0%', x2: '100%', y2: '100%' }, [
+            svgEl('stop', { offset: '0%', 'stop-color': '#fff6d4', 'stop-opacity': '0.92' }),
+            svgEl('stop', { offset: '50%', 'stop-color': '#d8b15d', 'stop-opacity': '0.68' }),
+            svgEl('stop', { offset: '100%', 'stop-color': '#f7e5b4', 'stop-opacity': '0.88' })
+          ])
+        ]),
+        svgEl('path', {
+          className: 'mehrab-stroke',
+          d: 'M14 646 L14 146 C14 106, 40 84, 70 72 C106 58, 146 38, 180 14 C214 38, 254 58, 290 72 C320 84, 346 106, 346 146 L346 646 Z',
+          stroke: 'url(#mehrabGoldGrad)',
+          'stroke-width': '1.25'
+        }),
+        svgEl('path', {
+          className: 'mehrab-stroke inner',
+          d: 'M22 638 L22 150 C22 114, 46 93, 76 81 C110 68, 148 48, 180 25 C212 48, 250 68, 284 81 C314 93, 338 114, 338 150 L338 638 Z',
+          stroke: 'url(#mehrabGoldGrad)',
+          'stroke-width': '0.65',
+          'stroke-opacity': '0.58'
+        }),
+        svgEl('polygon', {
+          className: 'mehrab-star',
+          points: '180,6 184,12 180,18 176,12',
+          fill: '#fff5cf'
+        })
+      ]
+    );
   }
 
   function buildHeroCrestSvg() {
@@ -1795,9 +2079,14 @@
       entranceEl.classList.remove('climax');
       entranceEl.classList.add('awake', 'doors-open', 'revealed');
       document.querySelector('.card')?.classList.add('revealed');
+      document.querySelectorAll('.card [data-locked-until-reveal]').forEach((node) => {
+        node.removeAttribute('inert');
+      });
       if (viewportEl) viewportEl.style.overflowY = 'auto';
       triggerIgniteAudio();
       updateControlsUI();
+      revealVisibleFadeNodes();
+      requestAnimationFrame(revealVisibleFadeNodes);
 
       if (!prefersReducedMotion()) {
         for (let i = 0; i < 34; i++) {
@@ -1833,10 +2122,8 @@
       const tapX = hasCoords ? tapEvent.clientX - rect.left : sim.w * 0.5;
       const tapY = hasCoords ? tapEvent.clientY - rect.top : sim.h * 0.47;
 
-      // Stage 1: Tap shockwaves + golden seam ignition + petal swirl
+      // Stage 1: Soft golden ember ignition + petal swirl (no harsh expanding ring)
       if (!prefersReducedMotion()) {
-        spawnRipple(tapX, tapY, 120, 0.85);
-
         sim.streamActive = true;
         for (let i = 0; i < 20; i++) {
           spawnGoldenParticle(tapX + (Math.random() - 0.5) * 24, tapY + (Math.random() - 0.5) * 24, 1.15, true);
@@ -1854,10 +2141,10 @@
         }
       }
 
-      // Stage 2 & 3: Majestic, weighted 60-120fps GPU 3D split-door swing -> golden bloom climax -> reveal
+      // Stage 2 & 3: Single continuous butter-smooth GPU unwrap -> settle
       const reduced = prefersReducedMotion();
-      climaxTimer = setTimeout(triggerClimax, reduced ? 160 : 1300);
-      fallbackTimer = setTimeout(completeDoorReveal, reduced ? 480 : 2150);
+      climaxTimer = setTimeout(triggerClimax, reduced ? 100 : 760);
+      fallbackTimer = setTimeout(completeDoorReveal, reduced ? 320 : 1580);
     }
 
     function startLoop() {
@@ -2274,17 +2561,7 @@
 
     const stage = el('div', { className: 'demo-stage' }, [
       el('div', { className: 'demo-device' }, [
-        el('div', { className: 'demo-screen', id: 'screen' }, [viewportEl]),
-        isDesktopViewport()
-          ? el('img', {
-              className: 'demo-frame',
-              loading: 'eager',
-              decoding: 'sync',
-              src: ASSETS.mockup,
-              alt: '',
-              'aria-hidden': 'true'
-            })
-          : null
+        el('div', { className: 'demo-screen', id: 'screen' }, [viewportEl])
       ]),
       el('p', { className: 'demo-hint' }, [
         el('span', { className: 'hint-star', textContent: '✦', 'aria-hidden': 'true' }),
@@ -2305,6 +2582,7 @@
     const cfg = getEventConfig(state.inviteCode);
     const isUr = state.lang === 'ur';
     document.documentElement.lang = isUr ? 'ur' : 'en';
+    document.documentElement.dir = isUr ? 'rtl' : 'ltr';
 
     if (!cfg) {
       renderPrivateGate(root);
@@ -2325,14 +2603,94 @@
         'aria-label': isUr ? 'Switch to English' : 'Switch to Urdu',
         onClick: () => {
           triggerHaptic(10);
-          state.lang = state.lang === 'ur' ? 'en' : 'ur';
+          const getSecScrollTop = (sec) => {
+            if (!sec || !viewportEl) return 0;
+            return sec.getBoundingClientRect().top - viewportEl.getBoundingClientRect().top + viewportEl.scrollTop;
+          };
           const savedScroll = viewportEl ? viewportEl.scrollTop : 0;
+          const oldMaxScroll = viewportEl ? Math.max(0, viewportEl.scrollHeight - viewportEl.clientHeight) : 0;
+          const activeDockBefore = document.querySelector('.journey-dock-btn.active')?.getAttribute('data-target');
+          const wasAtBottom =
+            activeDockBefore === 'sec-dua' ||
+            (viewportEl && oldMaxScroll > 40 && savedScroll >= oldMaxScroll - 64);
+          let anchorId = null;
+          let anchorOffset = 0;
+          if (viewportEl && savedScroll > 40) {
+            const secIds = ['sec-dates', 'sec-letter', 'sec-evenings', 'sec-dua'];
+            const probeY = savedScroll + viewportEl.clientHeight * 0.4;
+            for (let i = 0; i < secIds.length; i++) {
+              const sec = document.getElementById(secIds[i]);
+              if (sec) {
+                const secTop = getSecScrollTop(sec);
+                if (probeY >= secTop) {
+                  anchorId = secIds[i];
+                  anchorOffset = savedScroll - secTop;
+                }
+              }
+            }
+          }
+          state.lang = state.lang === 'ur' ? 'en' : 'ur';
           renderCardContent();
-          if (viewportEl && savedScroll > 0) viewportEl.scrollTop = savedScroll;
+          const restoreScrollAndReveal = () => {
+            if (!viewportEl) return;
+            if (savedScroll > 0) {
+              const targetSec = anchorId ? document.getElementById(anchorId) : null;
+              const maxScroll = Math.max(0, viewportEl.scrollHeight - viewportEl.clientHeight);
+              const nextTop = wasAtBottom
+                ? maxScroll
+                : targetSec
+                ? Math.max(0, Math.min(maxScroll, getSecScrollTop(targetSec) + anchorOffset))
+                : Math.min(maxScroll, savedScroll);
+              viewportEl.scrollTo({ top: nextTop, behavior: 'instant' });
+            }
+            if (state.isRevealed) {
+              viewportEl.querySelectorAll('.fade-in-up').forEach((n) => n.classList.add('visible'));
+            }
+            viewportEl.dispatchEvent(new Event('scroll'));
+          };
+          restoreScrollAndReveal();
+          requestAnimationFrame(restoreScrollAndReveal);
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => requestAnimationFrame(restoreScrollAndReveal)).catch(() => {});
+          }
           showRoyalToast(state.lang === 'ur' ? 'اردو میں دعوت نامہ ✦' : 'Switched to English ✦');
         }
       },
       [el('span', { className: 'lang-text', textContent: isUr ? 'EN' : 'اردو' })]
+    );
+
+    const shareIconSvg = () =>
+      svgEl(
+        'svg',
+        {
+          viewBox: '0 0 24 24',
+          fill: 'none',
+          stroke: 'currentColor',
+          'stroke-width': 2,
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          class: 'share-icon',
+          'aria-hidden': 'true'
+        },
+        [
+          svgEl('circle', { cx: 18, cy: 5, r: 3 }),
+          svgEl('circle', { cx: 6, cy: 12, r: 3 }),
+          svgEl('circle', { cx: 18, cy: 19, r: 3 }),
+          svgEl('line', { x1: 8.59, y1: 13.51, x2: 15.42, y2: 17.49 }),
+          svgEl('line', { x1: 15.41, y1: 6.51, x2: 8.59, y2: 10.49 })
+        ]
+      );
+
+    const shareBtn = el(
+      'button',
+      {
+        type: 'button',
+        className: 'share-ctrl-btn',
+        'aria-label': isUr ? 'دعوت نامہ شیئر کریں' : 'Share invitation',
+        title: isUr ? 'دعوت نامہ شیئر کریں' : 'Share invitation',
+        onClick: () => shareInvitation(cfg, isUr)
+      },
+      [shareIconSvg()]
     );
 
     const audioBtn = el('button', {
@@ -2342,51 +2700,376 @@
         toggleAudio();
       }
     });
-    const floatingControls = el('div', { className: 'floating-controls' }, [langBtn, audioBtn]);
-    controlsRefs = { wrapper: floatingControls, audioBtn };
+    const floatingControls = el('div', { className: 'floating-controls' }, [langBtn, shareBtn, audioBtn]);
+    controlsRefs = { wrapper: floatingControls, audioBtn, atelierAudioBtn: null };
     updateControlsUI();
 
-    // 1. Entrance Section (Bespoke High-Art Illustrated Palace Doors + 3D Split-Door Reveal)
-    const buildHighArtLeaf = (side) =>
-      el('div', { className: `palace-door-leaf ${side} highart-leaf` }, [
-        el('img', {
-          className: 'palace-door-highart-img',
-          src: ASSETS.highArtDoors,
-          alt: '',
-          loading: 'eager',
-          decoding: 'sync',
-          fetchpriority: 'high',
-          draggable: 'false'
-        }),
-        el('span', { className: 'palace-door-edge', 'aria-hidden': 'true' }),
-        el('span', { className: 'palace-door-shade', 'aria-hidden': 'true' })
-      ]);
+    // Native <dialog closedby="any"> Royal RSVP Composer Modal
+    let rsvpGuestCount = 2;
+    let rsvpSelectedKeys = new Set(cfg.events.map((ev) => ev.key));
+    const rsvpNameInput = el('input', {
+      type: 'text',
+      id: 'rsvp-guest-name',
+      className: 'rsvp-input',
+      value: state.guestName || '',
+      autocomplete: 'name',
+      placeholder: isUr ? 'اپنا نام یا خاندان کا نام لکھیں' : 'e.g. Mr & Mrs. Ahmed Khan',
+      maxlength: '80'
+    });
+    const rsvpNoteInput = el('textarea', {
+      id: 'rsvp-guest-note',
+      className: 'rsvp-input rsvp-textarea',
+      rows: '2',
+      placeholder: isUr ? 'کوئی پیغام یا دعا (اختیاری)' : 'Add a warm note or dua (optional)',
+      maxlength: '220'
+    });
+    const rsvpCountDisplay = el('span', { className: 'rsvp-count-val', textContent: String(rsvpGuestCount) });
+    const updateGuestCount = (delta) => {
+      rsvpGuestCount = Math.max(1, Math.min(10, rsvpGuestCount + delta));
+      rsvpCountDisplay.textContent = String(rsvpGuestCount);
+    };
+
+    const rsvpCheckboxes = cfg.events.map((ev) => {
+      const cbId = `rsvp-ev-${ev.key}`;
+      const evLbl = isUr
+        ? ev.key === 'mehndi'
+          ? 'مہندی · ۳۰ جنوری'
+          : ev.key === 'baraat'
+          ? 'بارات · ۳۱ جنوری'
+          : 'ولیمہ · ۱ فروری'
+        : ev.label;
+      const input = el('input', {
+        type: 'checkbox',
+        id: cbId,
+        checked: true,
+        onChange: () => {
+          if (input.checked) rsvpSelectedKeys.add(ev.key);
+          else rsvpSelectedKeys.delete(ev.key);
+        }
+      });
+      return {
+        key: ev.key,
+        input,
+        node: el('label', { className: 'rsvp-ev-chip', for: cbId, 'data-fn-theme': ev.key }, [
+          input,
+          el('span', { className: 'rsvp-ev-dot', 'aria-hidden': 'true' }),
+          el('span', { textContent: evLbl })
+        ])
+      };
+    });
+
+    const rsvpDialog = el(
+      'dialog',
+      {
+        className: 'rsvp-dialog',
+        closedby: 'any',
+        'aria-labelledby': 'rsvp-dialog-title',
+        dir: isUr ? 'rtl' : 'ltr'
+      },
+      [
+        el('div', { className: 'rsvp-dialog-card' }, [
+          el('div', { className: 'rsvp-dialog-head' }, [
+            el('div', {}, [
+              el('p', {
+                className: 'rsvp-dialog-kicker',
+                textContent: isUr ? '✦ شرکت کی تصدیق ✦' : '✦ ROYAL RSVP ✦'
+              }),
+              el('h2', {
+                id: 'rsvp-dialog-title',
+                className: 'rsvp-dialog-title',
+                textContent: isUr ? 'اپنی شرکت کی تصدیق فرمائیں' : 'Confirm Your Attendance'
+              })
+            ]),
+            el('button', {
+              type: 'button',
+              className: 'rsvp-dialog-close',
+              'aria-label': isUr ? 'بند کریں' : 'Close RSVP dialog',
+              textContent: '×',
+              onClick: () => rsvpDialog.close()
+            })
+          ]),
+          el(
+            'form',
+            {
+              className: 'rsvp-form',
+              onSubmit: (e) => {
+                e.preventDefault();
+                const chosen = cfg.events.filter((ev) => rsvpSelectedKeys.has(ev.key));
+                const evListText =
+                  chosen.length > 0
+                    ? chosen.map((ev) => ev.title).join(', ')
+                    : cfg.events[state.eveningTab]?.title || 'Wedding Celebrations';
+                const guestNm = rsvpNameInput.value.trim();
+                const noteTxt = rsvpNoteInput.value.trim();
+                const msg = isUr
+                  ? `السلام علیکم! ${guestNm ? `${guestNm} کی جانب سے ` : ''}ہم ${rsvpGuestCount} افراد ${evListText} میں شرکت کی خوشی سے تصدیق کرتے ہیں۔${noteTxt ? `\nپیغام: ${noteTxt}` : ''}`
+                  : `Assalam-o-Alaikum! ${guestNm ? `${guestNm} — ` : ''}We are delighted to confirm attendance for ${evListText} (${rsvpGuestCount} ${rsvpGuestCount === 1 ? 'Guest' : 'Guests'}).${noteTxt ? `\nNote: ${noteTxt}` : ''}`;
+                const waUrl = `https://wa.me/923014176355?text=${encodeURIComponent(msg)}`;
+                triggerHaptic(14);
+                rsvpDialog.close();
+                showRoyalToast(isUr ? 'واٹس ایپ کھل رہا ہے ✦' : 'Opening WhatsApp RSVP ✦');
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+              }
+            },
+            [
+              el('div', { className: 'rsvp-field' }, [
+                el('label', { className: 'rsvp-label', for: 'rsvp-guest-name', textContent: isUr ? 'آپ کا نام' : 'Your Name / Family' }),
+                rsvpNameInput
+              ]),
+              cfg.events.length > 1
+                ? el('fieldset', { className: 'rsvp-fieldset' }, [
+                    el('legend', { className: 'rsvp-label', textContent: isUr ? 'جن تقریبات میں شرکت کریں گے' : 'Ceremonies Attending' }),
+                    el('div', { className: 'rsvp-ev-grid' }, rsvpCheckboxes.map((c) => c.node))
+                  ])
+                : null,
+              el('div', { className: 'rsvp-field rsvp-stepper-row' }, [
+                el('span', { className: 'rsvp-label', id: 'rsvp-count-lbl', textContent: isUr ? 'مہمانوں کی تعداد' : 'Number of Guests' }),
+                el('div', { className: 'rsvp-stepper', role: 'group', 'aria-labelledby': 'rsvp-count-lbl' }, [
+                  el('button', {
+                    type: 'button',
+                    className: 'rsvp-step-btn',
+                    'aria-label': isUr ? 'تعداد کم کریں' : 'Decrease guest count',
+                    textContent: '−',
+                    onClick: () => updateGuestCount(-1)
+                  }),
+                  rsvpCountDisplay,
+                  el('button', {
+                    type: 'button',
+                    className: 'rsvp-step-btn',
+                    'aria-label': isUr ? 'تعداد بڑھائیں' : 'Increase guest count',
+                    textContent: '+',
+                    onClick: () => updateGuestCount(1)
+                  })
+                ])
+              ]),
+              el('div', { className: 'rsvp-field' }, [
+                el('label', { className: 'rsvp-label', for: 'rsvp-guest-note', textContent: isUr ? 'دعا یا پیغام (اختیاری)' : 'Warm Note or Dua (Optional)' }),
+                rsvpNoteInput
+              ]),
+              el('button', { type: 'submit', className: 'rsvp-submit-wa' }, [
+                el('span', { textContent: isUr ? 'واٹس ایپ پر تصدیق بھیجیں ✦' : 'Send Confirmation via WhatsApp ✦' })
+              ])
+            ]
+          )
+        ])
+      ]
+    );
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      rsvpDialog.addEventListener('click', (event) => {
+        if (event.target !== rsvpDialog) return;
+        const rect = rsvpDialog.getBoundingClientRect();
+        const isInside =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width;
+        if (!isInside) rsvpDialog.close();
+      });
+    }
+
+    const openRsvpModal = (focusEventKey = null) => {
+      if (focusEventKey && cfg.events.length > 1) {
+        rsvpSelectedKeys = new Set(cfg.events.map((e) => e.key));
+        rsvpCheckboxes.forEach((c) => {
+          c.input.checked = true;
+        });
+      }
+      try {
+        if (typeof rsvpDialog.showModal === 'function') rsvpDialog.showModal();
+      } catch {}
+    };
+
+    // 1. Entrance Section (Ultra-Detailed 3D High-Art Royal Silk & 24k Gold Filigree Envelope)
+    const buildEnvelopePocketFiligreeSvg = () =>
+      svgEl(
+        'svg',
+        {
+          class: 'env-pocket-filigree-svg',
+          viewBox: '0 0 360 660',
+          preserveAspectRatio: 'none',
+          fill: 'none',
+          'aria-hidden': 'true'
+        },
+        [
+          svgEl('defs', {}, [
+            svgEl('linearGradient', { id: 'envGoldStroke', x1: '0%', y1: '0%', x2: '100%', y2: '100%' }, [
+              svgEl('stop', { offset: '0%', 'stop-color': '#fff8dc' }),
+              svgEl('stop', { offset: '42%', 'stop-color': '#e7c16a' }),
+              svgEl('stop', { offset: '75%', 'stop-color': '#b9872d' }),
+              svgEl('stop', { offset: '100%', 'stop-color': '#fff2c4' })
+            ])
+          ]),
+          // Outer gilded couture frame
+          svgEl('rect', { x: 10, y: 10, width: 340, height: 640, rx: 14, stroke: 'url(#envGoldStroke)', 'stroke-width': 1.4, 'stroke-opacity': 0.72 }),
+          svgEl('rect', { x: 16, y: 16, width: 328, height: 628, rx: 10, stroke: 'url(#envGoldStroke)', 'stroke-width': 0.65, 'stroke-opacity': 0.48, 'stroke-dasharray': '4 3' }),
+          // Diagonal envelope lower pocket fold lines (classic royal V-pocket)
+          svgEl('path', { d: 'M0 640 L180 318 L360 640', stroke: 'url(#envGoldStroke)', 'stroke-width': 2.1, 'stroke-opacity': 0.85 }),
+          svgEl('path', { d: 'M12 644 L180 330 L348 644', stroke: 'url(#envGoldStroke)', 'stroke-width': 0.85, 'stroke-opacity': 0.65, 'stroke-dasharray': '3 4' }),
+          // Side wings gold edging
+          svgEl('path', { d: 'M0 14 L180 318 L360 14', stroke: 'url(#envGoldStroke)', 'stroke-width': 1.1, 'stroke-opacity': 0.35 }),
+          // Ornamental bottom crest flourish on lower pocket
+          svgEl('path', { d: 'M116 492 C142 478, 162 468, 180 456 C198 468, 218 478, 244 492', stroke: 'url(#envGoldStroke)', 'stroke-width': 1.25, 'stroke-opacity': 0.76 }),
+          svgEl('path', { d: 'M136 502 C154 492, 167 484, 180 476 C193 484, 206 492, 224 502', stroke: 'url(#envGoldStroke)', 'stroke-width': 0.75, 'stroke-opacity': 0.55 }),
+          svgEl('polygon', { points: '180,446 186,455 180,464 174,455', fill: '#fae5ab', stroke: '#fff7db', 'stroke-width': 0.7 }),
+          svgEl('circle', { cx: 146, cy: 480, r: 2, fill: '#f3d78c' }),
+          svgEl('circle', { cx: 214, cy: 480, r: 2, fill: '#f3d78c' })
+        ]
+      );
+
+    const buildEnvelopeFlapFiligreeSvg = () =>
+      svgEl(
+        'svg',
+        {
+          class: 'env-flap-filigree-svg',
+          viewBox: '0 0 360 330',
+          preserveAspectRatio: 'none',
+          fill: 'none',
+          'aria-hidden': 'true'
+        },
+        [
+          svgEl('defs', {}, [
+            svgEl('linearGradient', { id: 'flapGold', x1: '0%', y1: '0%', x2: '100%', y2: '100%' }, [
+              svgEl('stop', { offset: '0%', 'stop-color': '#fff9df' }),
+              svgEl('stop', { offset: '48%', 'stop-color': '#ecc872' }),
+              svgEl('stop', { offset: '100%', 'stop-color': '#b07e26' })
+            ])
+          ]),
+          // Rich braided gold V-edge border tracing the exact sculpted triangular flap
+          svgEl('path', { d: 'M2 4 L180 322 L358 4', stroke: 'url(#flapGold)', 'stroke-width': 3.2 }),
+          svgEl('path', { d: 'M16 10 L180 304 L344 10', stroke: 'url(#flapGold)', 'stroke-width': 1.15, 'stroke-opacity': 0.85 }),
+          svgEl('path', { d: 'M27 14 L180 286 L333 14', stroke: 'url(#flapGold)', 'stroke-width': 0.8, 'stroke-opacity': 0.65, 'stroke-dasharray': '3 4' }),
+          // Intricate gold Mughal scalloped floral accent above the seal apex
+          svgEl('path', { d: 'M146 254 C158 264, 170 278, 180 292 C190 278, 202 264, 214 254', stroke: 'url(#flapGold)', 'stroke-width': 1.3 }),
+          svgEl('circle', { cx: 94, cy: 158, r: 2.5, fill: '#fff3c6' }),
+          svgEl('circle', { cx: 266, cy: 158, r: 2.5, fill: '#fff3c6' }),
+          svgEl('circle', { cx: 132, cy: 226, r: 2.2, fill: '#f3d484' }),
+          svgEl('circle', { cx: 228, cy: 226, r: 2.2, fill: '#f3d484' }),
+          svgEl('polygon', { points: '180,298 186,308 180,318 174,308', fill: '#fff5ce' })
+        ]
+      );
+
+    const buildWaxScallopSvg = () =>
+      svgEl(
+        'svg',
+        {
+          class: 'wax-scallop-svg',
+          viewBox: '0 0 120 120',
+          fill: 'none',
+          'aria-hidden': 'true'
+        },
+        [
+          svgEl('defs', {}, [
+            svgEl('radialGradient', { id: 'waxRimGrad', cx: '34%', cy: '28%', r: '72%' }, [
+              svgEl('stop', { offset: '0%', 'stop-color': '#fff4c8' }),
+              svgEl('stop', { offset: '42%', 'stop-color': '#dfb04b' }),
+              svgEl('stop', { offset: '78%', 'stop-color': '#9f6e1b' }),
+              svgEl('stop', { offset: '100%', 'stop-color': '#5d3c09' })
+            ])
+          ]),
+          svgEl('path', {
+            d: 'M60 4 C68 4, 72 9, 79 11 C86 13, 93 11, 98 17 C103 23, 102 30, 106 37 C110 43, 116 48, 116 56 C116 64, 110 69, 107 76 C104 83, 106 91, 100 97 C94 103, 86 101, 79 105 C72 109, 68 116, 60 116 C52 116, 48 109, 41 105 C34 101, 26 103, 20 97 C14 91, 16 83, 13 76 C10 69, 4 64, 4 56 C4 48, 10 43, 14 37 C18 30, 17 23, 22 17 C27 11, 34 13, 41 11 C48 9, 52 4, 60 4 Z',
+            fill: 'url(#waxRimGrad)',
+            stroke: 'rgba(255,248,220,0.68)',
+            'stroke-width': 1.2
+          })
+        ]
+      );
 
     const doors3dEl = el(
       'div',
-      { className: 'palace-doors-3d highart-doors', id: 'palaceDoors3D', 'aria-hidden': 'true' },
-      [buildHighArtLeaf('left'), buildHighArtLeaf('right')]
+      { className: 'palace-doors-3d royal-envelope-3d', id: 'palaceDoors3D', 'aria-hidden': 'true' },
+      [
+        // Matching royal sapphire-and-gold folded velvet pocket (slides gracefully downward off the real card!)
+        el('div', { className: 'env-pocket-body' }, [
+          el('div', { className: 'env-pocket-left-panel' }, [
+            el('img', {
+              className: 'env-silk-tex pocket-left',
+              src: ASSETS.silk,
+              alt: '',
+              loading: 'eager',
+              decoding: 'sync',
+              fetchpriority: 'high',
+              draggable: 'false'
+            })
+          ]),
+          el('div', { className: 'env-pocket-right-panel' }, [
+            el('img', {
+              className: 'env-silk-tex pocket-right',
+              src: ASSETS.silk,
+              alt: '',
+              loading: 'eager',
+              decoding: 'sync',
+              draggable: 'false'
+            })
+          ]),
+          el('div', { className: 'env-pocket-bottom-panel' }, [
+            el('img', {
+              className: 'env-silk-tex pocket-bottom',
+              src: ASSETS.silk,
+              alt: '',
+              loading: 'eager',
+              decoding: 'sync',
+              draggable: 'false'
+            })
+          ]),
+          buildEnvelopePocketFiligreeSvg()
+        ]),
+        // 3D Unfolding Top Triangular Matching Silk Flap with Brushed 24k Gold Foil Lining
+        el('div', { className: 'env-flap-3d-wrap' }, [
+          el('div', { className: 'env-flap-3d' }, [
+            el('div', { className: 'env-flap-front' }, [
+              el('img', {
+                className: 'env-silk-tex flap-art',
+                src: ASSETS.silk,
+                alt: '',
+                loading: 'eager',
+                decoding: 'sync',
+                fetchpriority: 'high',
+                draggable: 'false'
+              }),
+              buildEnvelopeFlapFiligreeSvg()
+            ]),
+            el('div', { className: 'env-flap-back' })
+          ]),
+          el('div', { className: 'env-flap-light-leak', 'aria-hidden': 'true' })
+        ])
+      ]
     );
 
     const triggerBtn = el('button', {
       className: 'palace-doors-trigger',
       id: 'palaceDoors',
       type: 'button',
-      'aria-label': 'Tap the royal palace doors to open the wedding invitation'
+      'aria-label': isUr ? 'شاہی مہر کھولیں اور دعوت نامہ دیکھیں' : 'Break the royal wax seal and open the wedding envelope'
     });
 
-    const palaceStage = el('div', { className: 'palace-stage', id: 'palaceStage' }, [
-      el('div', { className: 'doors-seam-glow', 'aria-hidden': 'true' }),
+    const doorSubUr =
+      cfg.events.length === 1
+        ? cfg.events[0].key === 'mehndi'
+          ? 'تقریبِ مہندی · ۳۰ جنوری ۲۰۲۷'
+          : cfg.events[0].key === 'baraat'
+          ? 'تقریبِ بارات · ۳۱ جنوری ۲۰۲۷'
+          : 'تقریبِ ولیمہ · ۱ فروری ۲۰۲۷'
+        : 'تقریباتِ شادی · ۳۰ جنوری تا ۱ فروری ۲۰۲۷';
+
+    const palaceStage = el('div', { className: 'palace-stage envelope-stage-ui', id: 'palaceStage' }, [
       el('div', { className: 'doors-overlay-copy', 'aria-hidden': 'true' }, [
         el('div', { className: 'doors-header-block' }, [
-          el('div', { className: 'doors-brand-row' }, [
+          el('p', {
+            className: 'doors-bismillah',
+            lang: 'ar',
+            dir: 'rtl',
+            textContent: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ'
+          }),
+          el('div', { className: 'doors-brand-row', dir: 'ltr' }, [
             el('span', { className: 'doors-brand-line' }),
             el('span', { className: 'doors-brand-star', textContent: '✦' }),
             el('div', { className: 'doors-brand-top', textContent: cfg.hero.doorsBrand }),
             el('span', { className: 'doors-brand-star', textContent: '✦' }),
             el('span', { className: 'doors-brand-line right' })
           ]),
-          el('span', { className: 'doors-brand-sub', textContent: cfg.hero.doorsBrandSub }),
+          el('span', { className: 'doors-brand-sub', textContent: isUr ? doorSubUr : cfg.hero.doorsBrandSub }),
           state.guestName
             ? el('div', { className: 'vip-guest-ribbon' }, [
                 el('span', { className: 'vip-kicker', textContent: isUr ? 'خصوصی دعوت برائے' : 'SPECIALLY PREPARED FOR' }),
@@ -2397,25 +3080,33 @@
         el('div', { className: 'doors-seal-wrap' }, [
           el('span', { className: 'seal-wave w1' }),
           el('span', { className: 'seal-wave w2' }),
-          el('div', { className: 'doors-seal-medallion' }, [
+          el('div', { className: 'doors-seal-medallion wax-sculpted' }, [
+            buildWaxScallopSvg(),
             el('span', { className: 'seal-orbit' }),
             el('span', { className: 'seal-orbit-inner' }),
             el('span', { className: 'seal-monogram' }, [
-              el('span', { className: 'seal-letter', textContent: cfg.hero.seal1 || 'T' }),
+              el('span', { className: 'seal-letter', textContent: cfg.hero.seal1 || 'H' }),
               el('span', { className: 'seal-amp', textContent: '&' }),
-              el('span', { className: 'seal-letter', textContent: cfg.hero.seal2 || 'H' })
+              el('span', { className: 'seal-letter', textContent: cfg.hero.seal2 || 'J' })
             ]),
-            el('span', { className: 'seal-caption', textContent: 'OPEN' })
+            el('span', { className: 'seal-caption', textContent: isUr ? 'کھولیں' : 'OPEN' })
           ])
         ]),
         el('div', { className: 'doors-prompt-box' }, [
           el('div', { className: 'doors-prompt-orn' }, [el('span'), el('i'), el('span')]),
-          el('p', { className: 'doors-prompt-line', textContent: cfg.hero.doorsPromptLine }),
+          el('p', {
+            className: 'doors-prompt-line',
+            textContent: isUr ? 'محبت اور دعاؤں بھرا دعوت نامہ آپ کا منتظر ہے' : cfg.hero.doorsPromptLine
+          }),
           el('span', { className: 'doors-prompt-cta' }, [
             el('span', { className: 'cta-star', textContent: '✦' }),
-            el('span', { textContent: cfg.hero.doorsPromptCta }),
+            el('span', { textContent: isUr ? 'مہر کھولیں اور دیکھیں' : cfg.hero.doorsPromptCta }),
             el('span', { className: 'cta-star', textContent: '✦' })
-          ])
+          ]),
+          el('span', {
+            className: 'doors-sound-hint',
+            textContent: isUr ? '♪ بہتر تجربے کے لیے آواز آن رکھیں' : '♪ Tap anywhere · Best with sound'
+          })
         ])
       ]),
       triggerBtn
@@ -2440,25 +3131,47 @@
       ]);
     };
 
-    const dateLines = String(cfg.hero.date).includes('\n')
-      ? cfg.hero.date.split('\n').map((line) => el('span', { className: 'hero-date-line', textContent: line }))
-      : [cfg.hero.date];
+    const heroDateUr =
+      cfg.events.length === 1
+        ? cfg.events[0].key === 'mehndi'
+          ? 'ہفتہ · ۳۰ جنوری ۲۰۲۷'
+          : cfg.events[0].key === 'baraat'
+          ? 'اتوار · ۳۱ جنوری ۲۰۲۷'
+          : 'پیر · ۱ فروری ۲۰۲۷'
+        : '۳۰ و ۳۱ جنوری · ۱ فروری ۲۰۲۷';
+
+    const heroCityUr =
+      cfg.events.length === 1
+        ? `شام ۶:۰۰ تا ۹:۰۰ بجے · ${
+            cfg.events[0].key === 'mehndi'
+              ? 'کرسٹل میرج ہال، لاہور'
+              : cfg.events[0].key === 'baraat'
+              ? 'رحمت بینکوئٹ ہال، لاہور'
+              : 'چشتی مارکی، لاہور'
+          }`
+        : 'شام ۶:۰۰ تا ۹:۰۰ بجے · لاہور';
+
+    const dateText = isUr ? heroDateUr : cfg.hero.date;
+    const dateLines = String(dateText).includes('\n')
+      ? dateText.split('\n').map((line) => el('span', { className: 'hero-date-line', textContent: line }))
+      : [dateText];
 
     const scrollCueBtn = el(
       'button',
       {
         type: 'button',
         className: 'scrollcue',
-        'aria-label': 'Scroll down to save the date and countdown',
+        'aria-label': isUr ? 'تاریخوں اور تفصیلات کی طرف جائیں' : 'Scroll to wedding dates',
         onClick: () => {
           const nextSection = document.querySelector('.save-date-section');
           if (nextSection && viewportEl) {
             viewportEl.scrollTo({ top: nextSection.offsetTop, behavior: 'smooth' });
+            setTimeout(revealVisibleFadeNodes, 220);
           }
         }
       },
       [
-        el('span', { className: 'scrollcue-label', textContent: cfg.hero.scroll }),
+        el('span', { className: 'scrollcue-label', textContent: isUr ? 'نیچے دیکھیں' : cfg.hero.scroll }),
         el('span', { className: 'scrollcue-track', 'aria-hidden': 'true' }, [
           el('i', { className: 'scrollcue-drop' })
         ]),
@@ -2476,68 +3189,75 @@
         id: 'entrance'
       },
       [
-        el('img', {
-          className: 'night',
-          src: ASSETS.night,
-          alt: 'Badshahi Mosque, Lahore',
-          draggable: 'false',
-          loading: 'eager',
-          decoding: 'async',
-          fetchpriority: 'high'
-        }),
-        buildHeroLightingLayer(),
-        el('div', { className: 'hero-vignette', 'aria-hidden': 'true' }),
+        // Single unified physical invitation card nestled inside the envelope pocket!
+        el('div', { className: 'hero-physical-card' }, [
+          el('img', {
+            className: 'night hero-arch-canvas',
+            src: ASSETS.night,
+            alt: 'Illuminated Royal Mughal Sapphire Archway',
+            draggable: 'false',
+            loading: 'eager',
+            decoding: 'async',
+            fetchpriority: 'high'
+          }),
+          buildHeroLightingLayer(),
+          el('div', { className: 'hero-vignette', 'aria-hidden': 'true' }),
+          el('div', { className: 'hero' }, [
+            el('p', {
+              className: 'hero-bismillah h-item',
+              lang: 'ar',
+              dir: 'rtl',
+              textContent: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ'
+            }),
+            el('div', { className: 'hero-crest-wrap h-item' }, [buildHeroCrestSvg()]),
+            el('div', { className: 'hero-eyebrow-pill h-item' }, [
+              el('span', { className: 'pill-star', textContent: '✦', 'aria-hidden': 'true' }),
+              el('p', { className: 'hero-subtitle eyebrow', textContent: isUr ? 'تقریباتِ شادی' : cfg.hero.subtitle }),
+              el('span', { className: 'pill-star', textContent: '✦', 'aria-hidden': 'true' })
+            ]),
+            el('div', { className: 'hero-royal-title family-proclamation' }, [
+              el('span', {
+                className: 'hero-family-kicker h-item',
+                textContent: isUr ? 'اہلِ خانہ مسٹر اینڈ مسز' : 'MR & MRS.'
+              }),
+              el('h1', {
+                className: 'hero-royal-name family-name first h-item',
+                textContent: isUr ? 'حافظ تنویر حسین' : 'Hafiz Tanveer Hussain'
+              }),
+              el('div', { className: 'hero-weds-wrap h-item' }, [
+                el('span', { className: 'weds-wing', 'aria-hidden': 'true' }),
+                el('span', { className: 'hero-weds-medallion' }, [
+                  el('span', { className: 'hero-weds', textContent: cfg.hero.weds })
+                ]),
+                el('span', { className: 'weds-wing right', 'aria-hidden': 'true' })
+              ]),
+              el('span', {
+                className: 'hero-family-kicker second-k h-item',
+                textContent: isUr ? 'اہلِ خانہ جناب' : 'FAMILY OF MR.'
+              }),
+              el('p', {
+                className: 'hero-royal-name family-name second h-item',
+                textContent: isUr ? 'محمد جاوید' : 'Muhammad Javed'
+              })
+            ]),
+            el('div', { className: 'hero-details-plaque h-item' }, [
+              el('p', { className: 'hero-date date' }, dateLines),
+              el('div', { className: 'hero-plaque-sep', 'aria-hidden': 'true' }, [
+                el('span'),
+                el('i'),
+                el('span')
+              ]),
+              el('p', { className: 'hero-city place', textContent: isUr ? heroCityUr : cfg.hero.city })
+            ]),
+            scrollCueBtn
+          ])
+        ]),
         doors3dEl,
         el('div', { className: 'palace-video-scrim', 'aria-hidden': 'true' }),
         el('div', { className: 'palace-light-wash', 'aria-hidden': 'true' }),
         el('div', { className: 'palace-bloom-flash', 'aria-hidden': 'true' }),
         palaceStage,
-        fxCanvas,
-        el('div', { className: 'hero-royal-frame', 'aria-hidden': 'true' }, [
-          el('span', { className: 'hf-corner tl' }),
-          el('span', { className: 'hf-corner tr' }),
-          el('span', { className: 'hf-corner bl' }),
-          el('span', { className: 'hf-corner br' })
-        ]),
-        el('div', { className: 'hero' }, [
-          el('div', { className: 'hero-crest-wrap h-item' }, [buildHeroCrestSvg()]),
-          el('div', { className: 'hero-eyebrow-pill h-item' }, [
-            el('span', { className: 'pill-star', textContent: '✦', 'aria-hidden': 'true' }),
-            el('p', { className: 'hero-subtitle eyebrow', textContent: cfg.hero.subtitle }),
-            el('span', { className: 'pill-star', textContent: '✦', 'aria-hidden': 'true' })
-          ]),
-          isDualCouple
-            ? el('div', { className: 'hero-royal-title dual' }, [
-                buildCoupleLine(cfg.hero.name1, 'first'),
-                el('div', { className: 'hero-weds-wrap dual h-item', 'aria-hidden': 'true' }, [
-                  el('span', { className: 'weds-wing' }),
-                  el('span', { className: 'hero-and', textContent: 'and' }),
-                  el('span', { className: 'weds-wing right' })
-                ]),
-                buildCoupleLine(cfg.hero.name2, 'second')
-              ])
-            : el('div', { className: 'hero-royal-title' }, [
-                el('h1', { className: 'hero-royal-name first h-item', textContent: cfg.hero.name1 }),
-                el('div', { className: 'hero-weds-wrap h-item' }, [
-                  el('span', { className: 'weds-wing', 'aria-hidden': 'true' }),
-                  el('span', { className: 'hero-weds-medallion' }, [
-                    el('span', { className: 'hero-weds', textContent: cfg.hero.weds })
-                  ]),
-                  el('span', { className: 'weds-wing right', 'aria-hidden': 'true' })
-                ]),
-                el('h1', { className: 'hero-royal-name second h-item', textContent: cfg.hero.name2 })
-              ]),
-          el('div', { className: 'hero-details-plaque h-item' }, [
-            el('p', { className: 'hero-date date' }, dateLines),
-            el('div', { className: 'hero-plaque-sep', 'aria-hidden': 'true' }, [
-              el('span'),
-              el('i'),
-              el('span')
-            ]),
-            el('p', { className: 'hero-city place', textContent: cfg.hero.city })
-          ])
-        ]),
-        scrollCueBtn
+        fxCanvas
       ]
     );
 
@@ -2602,17 +3322,35 @@
 
     const buildEdSep = () => el('span', { className: 'ed-cd-sep', textContent: '✦', 'aria-hidden': 'true' });
 
+    const buildAstrolabeHaloSvg = () =>
+      svgEl(
+        'svg',
+        {
+          class: 'horo-astrolabe-svg',
+          viewBox: '0 0 220 220',
+          fill: 'none',
+          'aria-hidden': 'true'
+        },
+        [
+          svgEl('circle', { cx: 110, cy: 110, r: 98, stroke: 'rgba(242,221,176,0.22)', 'stroke-width': 0.8, 'stroke-dasharray': '3 6' }),
+          svgEl('circle', { cx: 110, cy: 110, r: 78, stroke: 'rgba(242,221,176,0.16)', 'stroke-width': 0.8 }),
+          svgEl('polygon', { points: '110,14 134,86 206,110 134,134 110,206 86,134 14,110 86,86', stroke: 'rgba(242,221,176,0.14)', 'stroke-width': 0.75 })
+        ]
+      );
+
+    const firstEv = cfg.events[0];
     const countdownIntegratedPanel = el('div', { className: 'countdown-lanterns-section cal-integrated-countdown' }, [
+      buildAstrolabeHaloSvg(),
       el('div', { className: 'ed-cd-stage fade-in-up fade-delay-1' }, [
         el('p', {
           className: 'ed-cd-eyebrow',
-          textContent: isUr ? '✦ پہلی تقریب تک ✦' : '✦ UNTIL THE FIRST BARAAT ✦'
+          textContent: isUr ? '✦ پہلی تقریب تک ✦' : `✦ ${cb.until} ✦`
         }),
         el('h2', {
           className: 'countdown-script-title',
           textContent: isUr ? 'لمحوں کا انتظار' : 'Counting Down'
         }),
-        el('div', { className: 'ed-cd-band' }, [
+        el('div', { className: 'ed-cd-band', dir: 'ltr' }, [
           buildEdCol(numDays, isUr ? 'دن' : 'DAYS'),
           buildEdSep(),
           buildEdCol(numHours, isUr ? 'گھنٹے' : 'HRS'),
@@ -2623,7 +3361,9 @@
         ]),
         el('p', {
           className: 'ed-cd-note',
-          textContent: isUr ? 'لاہور · ۳۰ جنوری ۲۰۲۷ · شام ۷ بجے' : 'Lahore · 30 January 2027 · 7:00 PM'
+          textContent: isUr
+            ? 'لاہور · ۳۰ جنوری ۲۰۲۷ · شام ۶ بجے'
+            : `Lahore · ${firstEv ? firstEv.bigDayDate.replace(/([A-Z]+)/g, (w) => w.charAt(0) + w.slice(1).toLowerCase()) : '30 January 2027'} · 6:00 PM`
         })
       ])
     ]);
@@ -2643,12 +3383,15 @@
       ? 'عزیز اہلِ خانہ اور دوست احباب'
       : df.title;
     const dearBodyP1 = isUr
-      ? 'اللہ تعالیٰ کے فضل و کرم سے طارق حمید اور فرزانہ طارق آپ کو اور آپ کے اہلِ خانہ کو اپنے عزیز فرزندوں کی شادی کی پُرمسرت تقریبات میں شرکت کی پُرخلوص دعوت دیتے ہیں'
+      ? 'اللہ تعالیٰ کے فضل و کرم سے مسٹر اینڈ مسز حافظ تنویر حسین آپ کو اور آپ کے اہلِ خانہ کو اپنی عزیزہ کی شادی کی پُرمسرت تقریبات میں شرکت کی پُرخلوص دعوت دیتے ہیں'
       : df.p1;
+    const dearHighlight = isUr
+      ? 'دخترِ مسٹر اینڈ مسز حافظ تنویر حسین ہمراہ فرزندِ جناب محمد جاوید'
+      : df.coupleHighlight;
     const dearBodyP2 = isUr
       ? 'اس نئے سفر کے آغاز پر آپ کی تشریف آوری، محبت اور پُرخلوص دعائیں ہمارے لیے سب سے قیمتی تحفہ ہیں۔'
       : df.p2;
-    const dearFamilyEl = el('section', { className: 'dear-family-section' }, [
+    const dearFamilyEl = el('section', { className: 'dear-family-section ivory-couture-letter', id: 'sec-letter' }, [
       el('div', { className: 'hanging-ornaments', 'aria-hidden': 'true' }, [
         el('img', { src: ASSETS.hanging, alt: '', loading: 'lazy', decoding: 'async' }),
         el('img', { src: ASSETS.hanging, alt: '', loading: 'lazy', decoding: 'async', style: { transform: 'scaleX(-1)' } })
@@ -2671,16 +3414,31 @@
         el('span', { className: 'ec-corner tr', 'aria-hidden': 'true' }),
         el('span', { className: 'ec-corner bl', 'aria-hidden': 'true' }),
         el('span', { className: 'ec-corner br', 'aria-hidden': 'true' }),
-        el('p', { className: 'dear-bismillah', dir: 'rtl', textContent: df.bismillah }),
+        el('p', { className: 'dear-bismillah', lang: 'ar', dir: 'rtl', textContent: df.bismillah }),
         el('div', { className: 'body-text' }, [
           el('p', { textContent: dearBodyP1 }),
-          el('div', { className: 'dear-couple-flourish', dir: 'ltr' }, [
+          el('div', { className: 'dear-couple-flourish', dir: isUr ? 'rtl' : 'ltr' }, [
             el('span', { className: 'dear-flourish-line', 'aria-hidden': 'true' }),
-            el('span', { className: 'dear-couple-names', textContent: df.coupleHighlight }),
+            el('span', { className: 'dear-couple-names', textContent: dearHighlight }),
             el('span', { className: 'dear-flourish-line right', 'aria-hidden': 'true' })
           ]),
           dearBodyP2 ? el('p', { className: 'dear-p2', textContent: dearBodyP2 }) : null
-        ])
+        ]),
+        el(
+          'button',
+          {
+            type: 'button',
+            className: 'letter-wax-seal-ribbon letter-wax-btn',
+            'aria-label': isUr ? 'دعوت نامہ شیئر کریں' : 'Share this wedding invitation',
+            onClick: () => shareInvitation(cfg, isUr)
+          },
+          [
+            el('span', { className: 'wax-tail left', 'aria-hidden': 'true' }),
+            el('span', { className: 'wax-tail right', 'aria-hidden': 'true' }),
+            el('span', { className: 'letter-wax-stamp' }, [el('span', { textContent: 'H & J' })]),
+            el('span', { className: 'wax-share-hint', textContent: isUr ? 'شیئر کرنے کے لیے مہر دبائیں' : 'Tap seal to share invite' })
+          ]
+        )
       ])
     ]);
 
@@ -2688,7 +3446,16 @@
     const te = cfg.threeEvenings;
     if (state.eveningTab >= te.events.length) state.eveningTab = 0;
     const eveningCardInner = el('div', { className: 'evening-card-inner' });
-    const eveningCardWrap = el('div', { className: 'evening-royal-card fade-in-up fade-delay-2' }, [eveningCardInner]);
+    const eveningCardWrap = el(
+      'div',
+      {
+        className: 'evening-royal-card fade-in-up fade-delay-2',
+        role: 'tabpanel',
+        id: 'evening-tabpanel',
+        'aria-labelledby': `tab-${te.events[state.eveningTab].key}`
+      },
+      [eveningCardInner]
+    );
 
     const clockIconSvg = () =>
       svgEl(
@@ -2730,45 +3497,48 @@
 
     const URDU_EVENTS = {
       mehndi: {
-        pillLabel: '۱۵ جنوری · بارات',
-        eyebrow: 'جمعہ · ۱۵ جنوری ۲۰۲۷',
-        title: 'بارات · خضر اور مشال',
-        tagline: 'محمد خضر اور مشال کی پُرمسرت تقریبِ بارات',
-        timing: 'شام ۷:۰۰ تا ۱۰:۰۰ بجے',
-        venueShort: 'نواب پیلس مارکی، لاہور',
+        pillLabel: '۳۰ جنوری · مہندی',
+        eyebrow: 'ہفتہ · ۳۰ جنوری ۲۰۲۷',
+        title: 'تقریبِ مہندی',
+        tagline: 'رسمِ حنا، موسیقی اور خوشیوں بھری پُرمسرت شام',
+        timing: 'شام ۶:۰۰ تا ۹:۰۰ بجے',
+        venueShort: 'کرسٹل میرج ہال، لاہور',
+        venueAddr: 'نیا پل، کینال روڈ، تاجپورہ، لاہور',
         saveLabel: 'محفوظ کریں',
         itinerary: [
-          { time: '۷:۰۰ بجے', title: 'آمدِ بارات', detail: 'محمد خضر اور اہلِ خانہ کا شاہی استقبال' },
-          { time: '۸:۰۰ بجے', title: 'خوش آمدید اور دعائیں', detail: 'پُرخلوص دعائیں اور خوشیوں بھری محفل' },
-          { time: '۹:۰۰ بجے', title: 'عشائیہ اور رخصتی', detail: 'پُرتکلف ضیافت اور پُرمسرت رخصتی' }
+          { time: '۶:۰۰ بجے', title: 'استقبالِ مہمانان', detail: 'خوش آمدید اور پُرمسرت آغاز' },
+          { time: '۷:۰۰ بجے', title: 'رسمِ حنا', detail: 'روایتی مہندی کی تقریب اور پُرخلوص دعائیں' },
+          { time: '۸:۰۰ بجے', title: 'عشائیہ اور محفل', detail: 'عزیز و اقارب کے ساتھ پُرتکلف ضیافت' }
         ]
       },
       baraat: {
-        pillLabel: '۱۶ جنوری · بارات',
-        eyebrow: 'ہفتہ · ۱۶ جنوری ۲۰۲۷',
-        title: 'بارات · معظم اور انشراح',
+        pillLabel: '۳۱ جنوری · بارات',
+        eyebrow: 'اتوار · ۳۱ جنوری ۲۰۲۷',
+        title: 'تقریبِ بارات',
         tagline: 'محبت، دعاؤں اور لازوال خوشیوں کی شاندار شام',
-        timing: 'شام ۷:۰۰ تا ۱۰:۰۰ بجے',
-        venueShort: 'کیسٹیلو بائے ٹوپاز، لاہور',
+        timing: 'شام ۶:۰۰ تا ۹:۰۰ بجے',
+        venueShort: 'رحمت بینکوئٹ ہال، لاہور',
+        venueAddr: 'سروس روڈ، ۳۲۴ گرینڈ ٹرنک روڈ، شالامار ٹاؤن، لاہور',
         saveLabel: 'محفوظ کریں',
         itinerary: [
-          { time: '۷:۰۰ بجے', title: 'آمدِ بارات', detail: 'دولہا اور اہلِ خانہ کا پُرتپاک استقبال' },
-          { time: '۸:۰۰ بجے', title: 'خوش آمدید اور دعائیں', detail: 'پُرخلوص دعائیں اور خوشیوں بھری محفل' },
-          { time: '۹:۰۰ بجے', title: 'عشائیہ اور رخصتی', detail: 'پُرتکلف ضیافت اور پُرمسرت رخصتی' }
+          { time: '۶:۰۰ بجے', title: 'آمدِ بارات', detail: 'دولہا اور اہلِ خانہ کا پُرتپاک استقبال' },
+          { time: '۷:۰۰ بجے', title: 'نکاح اور دعائیں', detail: 'پُرخلوص دعائیں اور خوشیوں بھری محفل' },
+          { time: '۸:۰۰ بجے', title: 'عشائیہ اور رخصتی', detail: 'پُرتکلف ضیافت اور پُرمسرت رخصتی' }
         ]
       },
       walima: {
-        pillLabel: '۱۷ جنوری · ولیمہ',
-        eyebrow: 'اتوار · ۱۷ جنوری ۲۰۲۷',
-        title: 'مشترکہ تقریبِ ولیمہ',
-        tagline: 'خضر و مشال اور معظم و انشراح کا مشترکہ ولیمہ',
-        timing: 'شام ۷:۰۰ تا ۱۰:۰۰ بجے',
-        venueShort: 'مزمل گرینڈ مارکی، لاہور',
+        pillLabel: '۱ فروری · ولیمہ',
+        eyebrow: 'پیر · ۱ فروری ۲۰۲۷',
+        title: 'تقریبِ ولیمہ',
+        tagline: 'نئے جوڑے کی خوشی میں پُرتکلف تقریبِ ولیمہ',
+        timing: 'شام ۶:۰۰ تا ۹:۰۰ بجے',
+        venueShort: 'چشتی مارکی، لاہور',
+        venueAddr: 'قائداعظم انٹرچینج، جی ٹی روڈ، لاہور',
         saveLabel: 'محفوظ کریں',
         itinerary: [
-          { time: '۷:۰۰ بجے', title: 'استقبالِ مہمانان', detail: 'خوش آمدید اور خاندانی ملاقات' },
-          { time: '۸:۰۰ بجے', title: 'جوڑوں کی آمد', detail: 'دونوں نئے جوڑوں کا پُروقار استقبال' },
-          { time: '۹:۰۰ بجے', title: 'عشائیہِ ولیمہ', detail: 'پُرتکلف ضیافت اور دعائیں' }
+          { time: '۶:۰۰ بجے', title: 'استقبالِ مہمانان', detail: 'خوش آمدید اور خاندانی ملاقات' },
+          { time: '۷:۰۰ بجے', title: 'نئے جوڑے کی آمد', detail: 'نئے جوڑے کا پُروقار استقبال' },
+          { time: '۸:۰۰ بجے', title: 'عشائیہِ ولیمہ', detail: 'پُرتکلف ضیافت اور دعائیں' }
         ]
       }
     };
@@ -2776,6 +3546,7 @@
     const renderEveningCard = (evItem, fromUserClick = false) => {
       const uEv = isUr ? URDU_EVENTS[evItem.key] : null;
       eveningCardWrap.setAttribute('data-fn-theme', evItem.themeKey || evItem.key);
+      eveningCardWrap.setAttribute('aria-labelledby', `tab-${evItem.key}`);
       dearFamilyEl.setAttribute('data-fn-theme', evItem.themeKey || evItem.key);
       if (storyBandWrap) storyBandWrap.setAttribute('data-band-theme', evItem.key);
       if (momentsBandWrap) momentsBandWrap.setAttribute('data-band-theme', evItem.key);
@@ -2823,7 +3594,10 @@
               pinIconSvg(),
               el('span', { className: 'evening-meta-lbl', textContent: isUr ? 'مقام' : 'VENUE' })
             ]),
-            el('span', { className: 'evening-meta-val', textContent: uEv ? uEv.venueShort : evItem.venueShort })
+            el('div', { className: 'evening-venue-stack' }, [
+              el('span', { className: 'evening-meta-val', textContent: uEv ? uEv.venueShort : evItem.venueName }),
+              el('span', { className: 'evening-meta-addr', textContent: uEv ? uEv.venueAddr : evItem.venueAddr })
+            ])
           ])
         ])
       );
@@ -2877,7 +3651,7 @@
                   svgEl('line', { x1: 3, y1: 10, x2: 21, y2: 10 })
                 ]
               ),
-              el('span', { textContent: uEv ? uEv.saveLabel : `Save ${evItem.label}` })
+              el('span', { textContent: uEv ? uEv.saveLabel : 'Save Date' })
             ]
           ),
           el(
@@ -2892,22 +3666,39 @@
           )
         ])
       );
-      const guestSuffix = state.guestName ? ` (${state.guestName})` : '';
-      const waMsg = encodeURIComponent(
-        `Assalam-o-Alaikum! We are delighted to confirm our attendance for ${evItem.title} on ${evItem.eyebrow}${guestSuffix}.`
+      const copyBtn = el(
+        'button',
+        {
+          type: 'button',
+          className: 'evening-copy-btn',
+          onClick: () => {
+            const fullAddr = `${evItem.venueName}, ${evItem.venueAddr}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(fullAddr).catch(() => {});
+            }
+            const labelSpan = copyBtn.querySelector('span');
+            if (labelSpan) labelSpan.textContent = isUr ? '✓ کاپی ہو گیا' : '✓ Copied';
+            copyBtn.classList.add('is-copied');
+            showRoyalToast(isUr ? 'مقام کا پتہ کاپی ہو گیا ✦' : 'Venue address copied ✦');
+            setTimeout(() => {
+              if (labelSpan) labelSpan.textContent = isUr ? '⧉ پتہ کاپی کریں' : '⧉ Copy Address';
+              copyBtn.classList.remove('is-copied');
+            }, 2200);
+          }
+        },
+        [el('span', { textContent: isUr ? '⧉ پتہ کاپی کریں' : '⧉ Copy Address' })]
       );
+
       eveningCardInner.appendChild(
         el('div', { className: 'rsvp-couture-bar' }, [
           el(
-            'a',
+            'button',
             {
+              type: 'button',
               className: 'rsvp-wa-btn',
-              href: `https://wa.me/923464586920?text=${waMsg}`,
-              target: '_blank',
-              rel: 'noopener noreferrer',
               onClick: () => {
                 triggerHaptic(14);
-                showRoyalToast('Opening WhatsApp RSVP ✦');
+                openRsvpModal(evItem.key);
               }
             },
             [
@@ -2926,11 +3717,26 @@
                   svgEl('path', { d: 'M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z' })
                 ]
               ),
-              el('span', { textContent: isUr ? 'واٹس ایپ پر شرکت کی تصدیق کریں' : 'RSVP on WhatsApp' })
+              el('span', { textContent: isUr ? 'شرکت کی تصدیق کریں (RSVP)' : 'Confirm Attendance (RSVP)' })
             ]
           ),
           el('div', { className: 'rsvp-call-row' }, [
-            el('a', { className: 'rsvp-call-link', href: 'tel:+923014176355' }, ['☎ 03014176355'])
+            el(
+              'button',
+              {
+                type: 'button',
+                className: 'evening-ics-btn',
+                onClick: () =>
+                  downloadIcsFile(
+                    evItem.calendarEvent,
+                    evItem.calendarEvent.filename,
+                    isUr ? `${uEv ? uEv.title : evItem.title} کیلنڈر میں محفوظ ہو گئی ✦` : `${evItem.title} saved (.ics) ✦`
+                  )
+              },
+              [el('span', { textContent: isUr ? '↓ .ics کیلنڈر' : '↓ .ics File' })]
+            ),
+            copyBtn,
+            el('a', { className: 'rsvp-call-link', href: 'tel:+923014176355', dir: 'ltr', 'aria-label': isUr ? 'رابطہ نمبر 03014176355 پر کال کریں' : 'Call 03014176355' }, ['☎ 03014176355'])
           ])
         ])
       );
@@ -2942,25 +3748,27 @@
 
     const formatLaymanTab = (evItem) => {
       if (isUr) {
-        if (evItem.key === 'mehndi') return { top: '۱۵ جنوری', sub: 'خضر کی بارات' };
-        if (evItem.key === 'baraat') return { top: '۱۶ جنوری', sub: 'معظم کی بارات' };
-        return { top: '۱۷ جنوری', sub: 'ولیمہ' };
+        if (evItem.key === 'mehndi') return { top: '۳۰ جنوری', sub: 'مہندی' };
+        if (evItem.key === 'baraat') return { top: '۳۱ جنوری', sub: 'بارات' };
+        return { top: '۱ فروری', sub: 'ولیمہ' };
       }
       if (evItem.key === 'mehndi') return { top: '30 JAN', sub: 'Mehndi' };
       if (evItem.key === 'baraat') return { top: '31 JAN', sub: 'Baraat' };
       return { top: '1 FEB', sub: 'Walima' };
     };
 
+    let selectEveningTab = null;
+
     const eveningTabsNode =
       te.events.length > 1
         ? el('div', { className: 'evening-tabs-wrap fade-in-up fade-delay-1' }, [
             el('p', {
               className: 'evening-tabs-hint',
-              textContent: isUr ? 'تفصیلات دیکھنے کے لیے تقریب منتخب کریں' : 'Tap an event below to view details'
+              textContent: isUr ? 'تفصیلات دیکھنے کے لیے تقریب منتخب کریں' : 'Tap an event below to explore details'
             }),
             el(
               'div',
-              { className: 'evening-tabs', role: 'tablist', 'aria-label': 'Invited ceremonies' },
+              { className: 'evening-tabs', role: 'tablist', focusgroup: 'tablist nomemory', 'aria-label': 'Invited ceremonies' },
               te.events.map((evItem, idx) => {
                 const lbl = formatLaymanTab(evItem);
                 return el(
@@ -2968,20 +3776,28 @@
                   {
                     type: 'button',
                     role: 'tab',
+                    id: `tab-${evItem.key}`,
                     'data-fn-theme': evItem.key,
                     'aria-selected': String(idx === state.eveningTab),
+                    focusgroupstart: idx === state.eveningTab ? '' : false,
+                    tabindex: idx === state.eveningTab ? '0' : '-1',
                     className: `evening-tab-pill${idx === state.eveningTab ? ' active' : ''}`,
-                    onClick: () => {
-                      if (state.eveningTab === idx) return;
-                      state.eveningTab = idx;
-                      const tabsRow = eveningTabsNode.querySelector('.evening-tabs');
-                      if (tabsRow) {
-                        Array.from(tabsRow.children).forEach((btn, bi) => {
-                          btn.classList.toggle('active', bi === idx);
-                          btn.setAttribute('aria-selected', String(bi === idx));
-                        });
+                    onClick: () => selectEveningTab && selectEveningTab(idx, false),
+                    onKeyDown: (e) => {
+                      const dir = isUr ? -1 : 1;
+                      if (e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        selectEveningTab && selectEveningTab((idx + dir + te.events.length) % te.events.length, true);
+                      } else if (e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        selectEveningTab && selectEveningTab((idx - dir + te.events.length) % te.events.length, true);
+                      } else if (e.key === 'Home') {
+                        e.preventDefault();
+                        selectEveningTab && selectEveningTab(0, true);
+                      } else if (e.key === 'End') {
+                        e.preventDefault();
+                        selectEveningTab && selectEveningTab(te.events.length - 1, true);
                       }
-                      renderEveningCard(te.events[idx], true);
                     }
                   },
                   [
@@ -2996,6 +3812,33 @@
             )
           ])
         : null;
+
+    selectEveningTab = (idx, moveFocus = false) => {
+      if (state.eveningTab === idx) {
+        if (moveFocus) eveningTabsNode?.querySelectorAll('[role="tab"]')[idx]?.focus();
+        return;
+      }
+      const applyTab = () => {
+        state.eveningTab = idx;
+        const tabsRow = eveningTabsNode && eveningTabsNode.querySelector('.evening-tabs');
+        if (tabsRow) {
+          Array.from(tabsRow.children).forEach((btn, bi) => {
+            btn.classList.toggle('active', bi === idx);
+            btn.setAttribute('aria-selected', String(bi === idx));
+            btn.toggleAttribute('focusgroupstart', bi === idx);
+            btn.setAttribute('tabindex', bi === idx ? '0' : '-1');
+          });
+        }
+        renderEveningCard(te.events[idx], true);
+      };
+      if (document.startViewTransition && !prefersReducedMotion()) {
+        const vt = document.startViewTransition(applyTab);
+        if (moveFocus) vt.finished.finally(() => eveningTabsNode?.querySelectorAll('[role="tab"]')[idx]?.focus());
+      } else {
+        applyTab();
+        if (moveFocus) eveningTabsNode?.querySelectorAll('[role="tab"]')[idx]?.focus();
+      }
+    };
 
     const eveningsEl = el('section', { className: 'three-evenings-section', id: 'sec-evenings' }, [
       el('div', { className: 'evenings-hanging-ornaments', 'aria-hidden': 'true' }, [
@@ -3436,43 +4279,82 @@
       lightboxDialog
     ]);
 
-    // 7. Upgraded Signoff / Closing Dua Sanctuary + Interactive Send Blessings
+    // 7. Upgraded Signoff / Closing Dua Sanctuary + Persisted Interactive Blessings & Footer Actions
     const so = cfg.signoff;
     const blessBurstHost = el('div', { className: 'bless-burst-host', 'aria-hidden': 'true' });
     let blessTaps = 0;
-    const blessBtn = el('button', {
-      type: 'button',
-      className: 'bless-btn',
-      onClick: () => {
-        triggerHaptic([12, 30, 12]);
-        blessTaps += 1;
-        blessBtn.classList.add('blessed');
-        blessBtn.textContent =
-          blessTaps === 1
-            ? (isUr ? '♥ محبت بھری دعائیں بھیج دی گئیں ✦' : '♥ Blessings Sent with Love ✦')
-            : (isUr ? `♥ ${blessTaps} پُرخلوص دعائیں بھیج دی گئیں ✦` : `♥ ${blessTaps} Warm Blessings Sent ✦`);
-        showRoyalToast(
-          blessTaps === 1
-            ? (isUr ? 'آپ کی پُرخلوص دعاؤں کا شکریہ ✦' : 'Thank you for your heartfelt prayers ✦')
-            : (isUr ? 'جزاک اللہ خیر، آپ کی دعاؤں کا شکریہ ✦' : 'JazakAllah Khair for your abundant duas ✦')
-        );
-        const symbols = ['✦', '♥', '✧', '♥', '✦', '✧', '♥'];
-        symbols.forEach((sym, idx) => {
-          const spark = el('span', {
-            className: 'bless-float',
-            textContent: sym,
-            style: {
-              left: `${14 + idx * 12 + (Math.random() - 0.5) * 6}%`,
-              animationDelay: `${idx * 65}ms`
-            }
+    try {
+      blessTaps = Math.max(0, parseInt(window.localStorage.getItem('arfa_shadi_blessings_v1') || '0', 10) || 0);
+    } catch {}
+    const formatBlessLabel = (count) => {
+      if (count <= 0) return isUr ? '♥  نئے جوڑے کے لیے پُرخلوص دعائیں بھیجیں ✦' : '♥  Send Warm Blessings ✦';
+      if (count === 1) return isUr ? '♥ محبت بھری دعائیں بھیج دی گئیں ✦' : '♥ Blessings Sent with Love ✦';
+      return isUr ? `♥ ${count} پُرخلوص دعائیں بھیج دی گئیں ✦` : `♥ ${count} Warm Blessings Sent ✦`;
+    };
+    const blessBtn = el(
+      'button',
+      {
+        type: 'button',
+        className: `bless-btn${blessTaps > 0 ? ' blessed' : ''}`,
+        onClick: () => {
+          triggerHaptic([12, 30, 12]);
+          blessTaps += 1;
+          try {
+            window.localStorage.setItem('arfa_shadi_blessings_v1', String(blessTaps));
+          } catch {}
+          blessBtn.classList.add('blessed');
+          blessBtn.textContent = formatBlessLabel(blessTaps);
+          showRoyalToast(
+            blessTaps === 1
+              ? isUr
+                ? 'آپ کی پُرخلوص دعاؤں کا شکریہ ✦'
+                : 'Thank you for your heartfelt prayers ✦'
+              : isUr
+              ? 'جزاک اللہ خیر، آپ کی دعاؤں کا شکریہ ✦'
+              : 'JazakAllah Khair for your abundant duas ✦'
+          );
+          const symbols = ['✦', '♥', '✧', '♥', '✦', '✧', '♥'];
+          symbols.forEach((sym, idx) => {
+            const spark = el('span', {
+              className: 'bless-float',
+              textContent: sym,
+              style: {
+                left: `${14 + idx * 12 + (Math.random() - 0.5) * 6}%`,
+                animationDelay: `${idx * 65}ms`
+              }
+            });
+            blessBurstHost.appendChild(spark);
+            setTimeout(() => spark.remove(), 1450);
           });
-          blessBurstHost.appendChild(spark);
-          setTimeout(() => spark.remove(), 1450);
-        });
-      }
-    }, [isUr ? '♥  خضر و مشال اور معظم و انشراح کے لیے دعائیں بھیجیں ✦' : '♥  Send Warm Blessings ✦']);
+        }
+      },
+      [formatBlessLabel(blessTaps)]
+    );
 
-    const signoffEl = el('section', { className: `signoff-section${isUr ? ' ur-mode' : ''}` }, [
+    const signoffFooterActions = el('div', { className: 'signoff-actions-bar fade-in-up fade-delay-2' }, [
+      el(
+        'button',
+        {
+          type: 'button',
+          className: 'signoff-action-pill',
+          onClick: () => shareInvitation(cfg, isUr)
+        },
+        [shareIconSvg(), el('span', { textContent: isUr ? 'دعوت نامہ شیئر کریں' : 'Share Invite' })]
+      ),
+      el(
+        'button',
+        {
+          type: 'button',
+          className: 'signoff-action-pill',
+          onClick: () => {
+            if (viewportEl) viewportEl.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        },
+        [el('span', { textContent: isUr ? '↑ اوپر جائیں' : '↑ Back to Top' })]
+      )
+    ]);
+
+    const signoffEl = el('section', { className: `signoff-section${isUr ? ' ur-mode' : ''}`, id: 'sec-dua' }, [
       el('img', { className: 'signoff-bg', src: ASSETS.duaBg, alt: '', 'aria-hidden': 'true', loading: 'lazy', decoding: 'async' }),
       el('div', { className: 'signoff-content' }, [
         el('div', { className: 'signoff-sanctuary fade-in-up fade-delay-1' }, [
@@ -3518,20 +4400,19 @@
         el('p', {
           className: 'brand fade-in-up fade-delay-2',
           dir: isUr ? 'rtl' : 'ltr',
-          textContent: isUr ? 'طارق حمید اور فرزانہ طارق کا خاندان' : so.brand
+          textContent: isUr ? 'اہلِ خانہ مسٹر اینڈ مسز حافظ تنویر حسین' : so.brand
         }),
-        el('button', {
-          type: 'button',
-          className: 'back-top-btn fade-in-up fade-delay-3',
-          textContent: isUr ? '↑ اوپر جائیں' : '↑ Back to Top',
-          onClick: () => {
-            if (viewportEl) viewportEl.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        })
+        signoffFooterActions
       ])
     ]);
 
     calendarCountdownEl.id = 'sec-dates';
+    if (!state.isRevealed) {
+      calendarCountdownEl.setAttribute('inert', '');
+      signoffEl.setAttribute('inert', '');
+    }
+    calendarCountdownEl.setAttribute('data-locked-until-reveal', 'true');
+    signoffEl.setAttribute('data-locked-until-reveal', 'true');
 
     if (!audioEl) {
       audioEl = el('audio', {
@@ -3557,13 +4438,15 @@
     storyBandWrap = el(
       'div',
       {
-        className: 'story-evenings-band',
-        'data-band-theme': activeBandTheme
+        className: 'story-evenings-band unified-sapphire-scroll',
+        'data-band-theme': activeBandTheme,
+        'data-locked-until-reveal': 'true',
+        inert: !state.isRevealed
       },
       [
-        buildCoutureSeam('linear-gradient(180deg, var(--theme-cal-deep) 0%, var(--story-band-top) 100%)'),
+        buildCoutureSeam('linear-gradient(180deg, #09152d 0%, #0b1936 100%)'),
         dearFamilyEl,
-        el('div', { className: 'band-deep-sep', 'aria-hidden': 'true' }, [el('span')]),
+        buildCoutureSeam('linear-gradient(180deg, #0b1936 0%, #09152d 100%)'),
         eveningsEl
       ]
     );
@@ -3582,10 +4465,11 @@
     );
 
     const cardEl = el(
-      'div',
+      'main',
       {
         className: `card ${state.isRevealed ? 'revealed' : ''}${isUr ? ' lang-ur' : ''} notranslate`,
         'data-theme': cfg.primaryTheme,
+        dir: isUr ? 'rtl' : 'ltr',
         translate: 'no'
       },
       [
@@ -3597,7 +4481,7 @@
         ]),
         calendarCountdownEl,
         storyBandWrap,
-        buildCoutureSeam('linear-gradient(180deg, var(--story-band-bottom) 0%, var(--dark) 100%)'),
+        buildCoutureSeam('linear-gradient(180deg, #09152d 0%, #081329 100%)'),
         signoffEl
       ]
     );
@@ -3647,6 +4531,17 @@
           svgEl('path', { d: 'M21 16l-5-5-4 4-2-2-5 5' })
         ]);
       }
+      if (type === 'letter') {
+        return svgEl('svg', attrs, [
+          svgEl('rect', { x: 3, y: 5, width: 18, height: 14, rx: 2 }),
+          svgEl('polyline', { points: '3 7 12 13 21 7' })
+        ]);
+      }
+      if (type === 'dua') {
+        return svgEl('svg', attrs, [
+          svgEl('path', { d: 'M12 21s-7-4.4-9-9.2C1.6 8.3 3.8 5 7.2 5c1.9 0 3.6 1 4.8 2.6C13.2 6 14.9 5 16.8 5 20.2 5 22.4 8.3 21 11.8 19 16.6 12 21 12 21Z' })
+        ]);
+      }
       return svgEl('svg', attrs, [
         svgEl('path', { d: 'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z' }),
         svgEl('circle', { cx: 12, cy: 10, r: 3 })
@@ -3655,8 +4550,15 @@
 
     const dockItems = [
       { id: 'sec-dates', label: isUr ? 'تاریخیں' : 'Dates', icon: 'dates' },
-      { id: 'sec-evenings', label: isUr ? 'تقریبات' : te.events.length > 1 ? 'Events' : 'Evening', icon: 'events' }
+      { id: 'sec-letter', label: isUr ? 'دعوت' : 'Invite', icon: 'letter' },
+      { id: 'sec-evenings', label: isUr ? 'تقریبات' : te.events.length > 1 ? 'Events' : 'Evening', icon: 'events' },
+      { id: 'sec-dua', label: isUr ? 'دعا' : 'Dua', icon: 'dua' }
     ];
+
+    const getSecTop = (sec) => {
+      if (!sec || !viewportEl) return 0;
+      return sec.getBoundingClientRect().top - viewportEl.getBoundingClientRect().top + viewportEl.scrollTop;
+    };
 
     const dockBtns = dockItems.map((item) =>
       el(
@@ -3668,20 +4570,184 @@
           onClick: () => {
             const target = document.getElementById(item.id);
             if (target && viewportEl) {
-              viewportEl.scrollTo({ top: target.offsetTop - 6, behavior: 'smooth' });
+              target.querySelectorAll('.fade-in-up').forEach((n) => n.classList.add('visible'));
+              viewportEl.scrollTo({ top: Math.max(0, getSecTop(target) - 6), behavior: 'smooth' });
+              lastActiveDockId = item.id;
+              dockBtns.forEach((b) => {
+                const isAct = b.getAttribute('data-target') === item.id;
+                b.classList.toggle('active', isAct);
+                b.setAttribute('aria-current', isAct ? 'location' : 'false');
+              });
+              setTimeout(revealVisibleFadeNodes, 250);
             }
           }
         },
         [buildDockIcon(item.icon), el('span', { textContent: item.label })]
       )
     );
-    const journeyDock = el('nav', { className: 'journey-dock', 'aria-label': 'Invitation sections' }, dockBtns);
+    const journeyDock = el('nav', { className: 'journey-dock', 'aria-label': isUr ? 'دعوت نامے کے حصے' : 'Invitation sections' }, dockBtns);
     toastEl = el('div', { className: 'royal-toast', role: 'status', 'aria-live': 'polite' });
 
     let scrollRafPending = false;
     let lastDockVisible = false;
     let lastBarVisible = false;
     let lastActiveDockId = '';
+
+    const syncScrollState = () => {
+      if (!viewportEl) return;
+      const st = viewportEl.scrollTop;
+      const maxScroll = Math.max(1, viewportEl.scrollHeight - viewportEl.clientHeight);
+      const ratio = Math.min(1, Math.max(0, st / maxScroll));
+      progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+
+      const showDock = state.isRevealed && st > 180;
+      if (showDock !== lastDockVisible) {
+        lastDockVisible = showDock;
+        journeyDock.classList.toggle('visible', showDock);
+      }
+      const showBar = state.isRevealed && st > 40;
+      if (showBar !== lastBarVisible) {
+        lastBarVisible = showBar;
+        progressBar.classList.toggle('visible', showBar);
+      }
+
+      let activeId = dockItems[0].id;
+      if (st >= maxScroll - 64) {
+        activeId = dockItems[dockItems.length - 1].id;
+      } else {
+        const probeOffset = viewportEl.clientHeight * 0.45;
+        for (let i = 0; i < dockItems.length; i++) {
+          const sec = document.getElementById(dockItems[i].id);
+          if (sec && st + probeOffset >= getSecTop(sec) - 18) {
+            activeId = dockItems[i].id;
+          }
+        }
+      }
+      if (activeId !== lastActiveDockId) {
+        lastActiveDockId = activeId;
+        dockBtns.forEach((b) => {
+          const isAct = b.getAttribute('data-target') === activeId;
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-current', isAct ? 'location' : 'false');
+        });
+        atelierChapterBtns.forEach((b) => {
+          const isAct = b.getAttribute('data-target') === activeId;
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-current', isAct ? 'location' : 'false');
+        });
+      }
+      revealVisibleFadeNodes();
+    };
+
+    // Wide-screen Editorial Couture Atelier Companion Panel (>= 1060px only)
+    const atelierChapters = [
+      { id: 'sec-dates', num: '01', title: isUr ? 'یادگار تاریخیں' : 'Save the Dates', sub: isUr ? '۳۰ جنوری – ۱ فروری ۲۰۲۷' : '30 Jan – 1 Feb 2027' },
+      { id: 'sec-letter', num: '02', title: isUr ? 'دعوت نامہ' : 'The Invitation', sub: isUr ? 'اہلِ خانہ کی جانب سے' : 'From Our Families' },
+      { id: 'sec-evenings', num: '03', title: isUr ? 'تقریبات کی تفصیلات' : 'The Evenings', sub: isUr ? 'مہندی · بارات · ولیمہ' : 'Mehndi · Baraat · Walima' },
+      { id: 'sec-dua', num: '04', title: isUr ? 'دعائے خیر' : 'Closing Dua', sub: isUr ? 'برکتیں اور دعائیں' : 'Quranic Blessing & Duas' }
+    ];
+
+    const atelierChapterBtns = atelierChapters.map((ch) =>
+      el(
+        'button',
+        {
+          type: 'button',
+          className: 'atelier-chapter-btn',
+          'data-target': ch.id,
+          onClick: () => {
+            if (!state.isRevealed) {
+              triggerBtn.click();
+              setTimeout(() => {
+                const target = document.getElementById(ch.id);
+                if (target && viewportEl) {
+                  target.querySelectorAll('.fade-in-up').forEach((n) => n.classList.add('visible'));
+                  viewportEl.scrollTo({ top: Math.max(0, getSecTop(target) - 6), behavior: 'smooth' });
+                }
+              }, 1680);
+              return;
+            }
+            const target = document.getElementById(ch.id);
+            if (target && viewportEl) {
+              target.querySelectorAll('.fade-in-up').forEach((n) => n.classList.add('visible'));
+              viewportEl.scrollTo({ top: Math.max(0, getSecTop(target) - 6), behavior: 'smooth' });
+            }
+          }
+        },
+        [
+          el('span', { className: 'atelier-ch-num', textContent: ch.num }),
+          el('span', { className: 'atelier-ch-copy' }, [
+            el('span', { className: 'atelier-ch-title', textContent: ch.title }),
+            el('span', { className: 'atelier-ch-sub', textContent: ch.sub })
+          ]),
+          el('span', { className: 'atelier-ch-arrow', 'aria-hidden': 'true', textContent: isUr ? '‹' : '›' })
+        ]
+      )
+    );
+
+    const atelierAudioBtn = el('button', {
+      type: 'button',
+      className: 'atelier-util-btn',
+      textContent: isUr ? '♪ موسیقی' : '♪ Sound',
+      onClick: () => {
+        triggerHaptic(10);
+        toggleAudio();
+      }
+    });
+    controlsRefs.atelierAudioBtn = atelierAudioBtn;
+    updateControlsUI();
+
+    const atelierCompanion = el('aside', { className: 'atelier-companion', 'aria-label': isUr ? 'دعوت نامے کا خلاصہ' : 'Invitation companion' }, [
+      el('div', { className: 'atelier-crest-badge', 'aria-hidden': 'true' }, [
+        el('span', { textContent: 'H & J' })
+      ]),
+      el('p', {
+        className: 'atelier-kicker',
+        textContent: isUr ? '✦ شاہی دعوت نامہ · لاہور ✦' : '✦ ROYAL WEDDING SUITE · LAHORE ✦'
+      }),
+      el('h2', {
+        className: 'atelier-heading',
+        textContent: isUr ? 'اہلِ خانہ حافظ تنویر حسین' : 'Hafiz Tanveer Hussain Family'
+      }),
+      el('p', {
+        className: 'atelier-subline',
+        textContent: isUr ? '۳۰ و ۳۱ جنوری · ۱ فروری ۲۰۲۷' : '30 & 31 January · 1 February 2027'
+      }),
+      el('nav', { className: 'atelier-chapters', 'aria-label': isUr ? 'ابواب' : 'Suite chapters' }, atelierChapterBtns),
+      el('div', { className: 'atelier-primary-actions' }, [
+        el('button', {
+          type: 'button',
+          className: 'atelier-cta-gold',
+          textContent: isUr ? '✦ شرکت کی تصدیق (RSVP)' : '✦ Confirm RSVP',
+          onClick: () => openRsvpModal()
+        }),
+        el('button', {
+          type: 'button',
+          className: 'atelier-cta-ghost',
+          textContent: isUr ? '↓ تمام تاریخیں (.ics)' : '↓ Save All (.ics)',
+          onClick: () =>
+            downloadIcsFile(
+              cfg.events.map((e) => e.calendarEvent),
+              'hafiz-tanveer-hussain-wedding.ics',
+              isUr ? 'تمام تقریبات محفوظ ہو گئیں ✦' : 'All ceremonies saved (.ics) ✦'
+            )
+        })
+      ]),
+      el('div', { className: 'atelier-util-row' }, [
+        el('button', {
+          type: 'button',
+          className: 'atelier-util-btn',
+          textContent: isUr ? 'English' : 'اردو میں دیکھیں',
+          onClick: () => langBtn.click()
+        }),
+        el('button', {
+          type: 'button',
+          className: 'atelier-util-btn',
+          textContent: isUr ? 'شیئر کریں' : 'Share Link',
+          onClick: () => shareInvitation(cfg, isUr)
+        }),
+        atelierAudioBtn
+      ])
+    ]);
 
     viewportEl.addEventListener(
       'scroll',
@@ -3690,33 +4756,7 @@
         scrollRafPending = true;
         requestAnimationFrame(() => {
           scrollRafPending = false;
-          const st = viewportEl.scrollTop;
-          const maxScroll = Math.max(1, viewportEl.scrollHeight - viewportEl.clientHeight);
-          const ratio = Math.min(1, Math.max(0, st / maxScroll));
-          progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
-
-          const showDock = state.isRevealed && st > 240;
-          if (showDock !== lastDockVisible) {
-            lastDockVisible = showDock;
-            journeyDock.classList.toggle('visible', showDock);
-          }
-          const showBar = state.isRevealed && st > 40;
-          if (showBar !== lastBarVisible) {
-            lastBarVisible = showBar;
-            progressBar.classList.toggle('visible', showBar);
-          }
-
-          let activeId = dockItems[0].id;
-          for (let i = 0; i < dockItems.length; i++) {
-            const sec = document.getElementById(dockItems[i].id);
-            if (sec && st + viewportEl.clientHeight * 0.35 >= sec.offsetTop) {
-              activeId = dockItems[i].id;
-            }
-          }
-          if (activeId !== lastActiveDockId) {
-            lastActiveDockId = activeId;
-            dockBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-target') === activeId));
-          }
+          syncScrollState();
         });
       },
       { passive: true }
@@ -3724,32 +4764,26 @@
 
     const hintChildren = [
       el('span', { className: 'hint-star', textContent: '✦', 'aria-hidden': 'true' }),
-      el('b', { textContent: 'Tariq Hameed Family' }),
-      ` \u00A0·\u00A0 ${cfg.hintLabel}`,
+      el('b', { textContent: isUr ? 'اہلِ خانہ حافظ تنویر حسین' : 'Hafiz Tanveer Hussain Family' }),
+      isUr ? ' \u00A0·\u00A0 تقریباتِ شادی' : ` \u00A0·\u00A0 ${cfg.hintLabel}`,
       el('span', { className: 'hint-star', textContent: '✦', 'aria-hidden': 'true' })
     ];
 
     const stage = el('div', { className: 'demo-stage', 'data-stage-theme': activeBandTheme }, [
-      el('div', { className: 'demo-device' }, [
-        el('div', { className: 'demo-screen', id: 'screen', 'data-theme': cfg.primaryTheme }, [
-          progressBar,
-          floatingControls,
-          viewportEl,
-          journeyDock,
-          toastEl
-        ]),
-        isDesktopViewport()
-          ? el('img', {
-              className: 'demo-frame',
-              loading: 'eager',
-              decoding: 'sync',
-              src: ASSETS.mockup,
-              alt: '',
-              'aria-hidden': 'true'
-            })
-          : null
+      el('div', { className: 'atelier-shell' }, [
+        atelierCompanion,
+        el('div', { className: 'demo-device' }, [
+          el('div', { className: 'demo-screen', id: 'screen', 'data-theme': cfg.primaryTheme }, [
+            progressBar,
+            floatingControls,
+            viewportEl,
+            journeyDock,
+            toastEl
+          ])
+        ])
       ]),
-      el('p', { className: 'demo-hint' }, hintChildren)
+      el('p', { className: 'demo-hint' }, hintChildren),
+      rsvpDialog
     ]);
     stageEl = stage;
 
@@ -3769,7 +4803,16 @@
       sd.weekdays,
       sd.events,
       sd.dateFooter,
-      cfg.primaryTheme
+      cfg.primaryTheme,
+      (evIdx) => {
+        if (selectEveningTab) selectEveningTab(evIdx, false);
+        const evSec = document.getElementById('sec-evenings');
+        if (evSec && viewportEl) {
+          evSec.querySelectorAll('.fade-in-up').forEach((n) => n.classList.add('visible'));
+          viewportEl.scrollTo({ top: Math.max(0, getSecTop(evSec) - 4), behavior: 'smooth' });
+          setTimeout(revealVisibleFadeNodes, 250);
+        }
+      }
     );
     setTimeout(setupScrollObserver, 80);
   }

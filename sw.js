@@ -1,13 +1,16 @@
-const CACHE_SHELL = 'im-shadi-shell-v34';
-const CACHE_ASSETS = 'im-shadi-assets-v34';
+const CACHE_SHELL = 'noor-shahi-shell-v37';
+const CACHE_ASSETS = 'noor-shahi-assets-v37';
 const VALID_CACHES = [CACHE_SHELL, CACHE_ASSETS];
 
 const CORE_ASSETS = [
   '/',
-  '/styles.css',
-  '/app.js',
-  '/assets/royal-highart-doors.jpg',
-  '/assets/hero-badshahi.webp'
+  '/assets/royal-sapphire-silk.webp',
+  '/assets/royal-sapphire-arch.webp',
+  '/assets/royal-divider.svg',
+  '/assets/royal-lantern-ornament.svg',
+  '/assets/med-mehndi.svg',
+  '/assets/med-baraat.svg',
+  '/assets/med-walima.svg'
 ];
 
 self.addEventListener('install', (event) => {

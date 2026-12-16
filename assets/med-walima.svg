@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <radialGradient id="spBg" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#224a8e"/>
+      <stop offset="58%" stop-color="#10254d"/>
+      <stop offset="100%" stop-color="#061024"/>
+    </radialGradient>
+    <linearGradient id="spGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffaf0"/>
+      <stop offset="48%" stop-color="#ebd08c"/>
+      <stop offset="100%" stop-color="#9e7828"/>
+    </linearGradient>
+    <radialGradient id="spPearl" cx="38%" cy="34%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="52%" stop-color="#dce8fb"/>
+      <stop offset="100%" stop-color="#6c92c9"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="url(#spBg)" stroke="url(#spGold)" stroke-width="4"/>
+  <circle cx="100" cy="100" r="85" stroke="url(#spGold)" stroke-width="1.1" stroke-dasharray="2.5 4.5"/>
+  <!-- Celestial 8-Point Rub-el-Hizb Sapphire Star -->
+  <rect x="52" y="52" width="96" height="96" rx="4" stroke="url(#spGold)" stroke-width="1.6" fill="rgba(148,192,250,0.1)"/>
+  <rect x="52" y="52" width="96" height="96" rx="4" transform="rotate(45 100 100)" stroke="url(#spGold)" stroke-width="1.6" fill="rgba(247,232,196,0.08)"/>
+  <!-- Inner Filigree Lotus -->
+  <circle cx="100" cy="100" r="36" fill="rgba(9,20,44,0.84)" stroke="url(#spGold)" stroke-width="1.6"/>
+  <circle cx="100" cy="100" r="24" fill="url(#spPearl)" stroke="#fff7df" stroke-width="1.8"/>
+  <polygon points="100,82 106,94 118,100 106,106 100,118 94,106 82,100 94,94" fill="#10254d" stroke="#f6e3b0" stroke-width="0.9"/>
+  <circle cx="100" cy="100" r="4" fill="#fffaf0"/>
+  <!-- Celestial Pearl Accent Points -->
+  <g fill="#f7e8c2">
+    <circle cx="100" cy="22" r="3.2"/><circle cx="100" cy="178" r="3.2"/>
+    <circle cx="22" cy="100" r="3.2"/><circle cx="178" cy="100" r="3.2"/>
+  </g>
+</svg>

@@ -1,10 +1,10 @@
 {
-  "name": "Tariq Hameed Family — Wedding Invitation",
-  "short_name": "Tariq Hameed Wedding",
-  "description": "Personal royal wedding invitation from Mr. and Mrs. Tariq Hameed.",
+  "name": "Hafiz Tanveer Hussain Family — Wedding Invitation",
+  "short_name": "H & J Wedding",
+  "description": "Royal wedding invitation from Mr & Mrs. Hafiz Tanveer Hussain for their beloved Daughter weds Son of Mr. Muhammad Javed.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#1a1012",
-  "theme_color": "#1a1012"
+  "background_color": "#060f21",
+  "theme_color": "#060f21"
 }

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 34" fill="none">
+  <defs>
+    <linearGradient id="rdGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c99b3b" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#e5c068" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#fff4cc" stop-opacity="1"/>
+      <stop offset="78%" stop-color="#e5c068" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#c99b3b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rdJewel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff8dc"/>
+      <stop offset="52%" stop-color="#e4bc62"/>
+      <stop offset="100%" stop-color="#9e711f"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 17 H124" stroke="url(#rdGold)" stroke-width="1.2"/>
+  <path d="M196 17 H308" stroke="url(#rdGold)" stroke-width="1.2"/>
+  <path d="M54 17 C74 17, 86 9, 102 10 C112 11, 118 17, 126 17 C118 17, 112 23, 102 24 C86 25, 74 17, 54 17 Z" stroke="url(#rdGold)" stroke-width="0.95" fill="rgba(244,218,146,0.12)"/>
+  <path d="M266 17 C246 17, 234 9, 218 10 C208 11, 202 17, 194 17 C202 17, 208 23, 218 24 C234 25, 246 17, 266 17 Z" stroke="url(#rdGold)" stroke-width="0.95" fill="rgba(244,218,146,0.12)"/>
+  <path d="M160 3 C166 10, 174 13, 184 17 C174 21, 166 24, 160 31 C154 24, 146 21, 136 17 C146 13, 154 10, 160 3 Z" fill="url(#rdJewel)" stroke="#fff6d4" stroke-width="0.8"/>
+  <path d="M160 9 L167 17 L160 25 L153 17 Z" fill="#132952" stroke="#fff2c2" stroke-width="0.75"/>
+  <circle cx="160" cy="17" r="2.2" fill="#fff7d8"/>
+  <circle cx="128" cy="17" r="2" fill="#f2d382"/>
+  <circle cx="192" cy="17" r="2" fill="#f2d382"/>
+  <circle cx="102" cy="17" r="1.4" fill="#fff2c2"/>
+  <circle cx="218" cy="17" r="1.4" fill="#fff2c2"/>
+</svg>

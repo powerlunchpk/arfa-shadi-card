@@ -8,200 +8,18 @@
 .notranslate{-webkit-transform:none}
 .skiptranslate,#goog-gt-tt,.goog-te-balloon-frame,.goog-te-banner-frame{visibility:hidden!important;display:none!important}
 body{top:0!important}
-*,:before,:after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent!important}
-button,a,[role=button],input,select,textarea{outline:none;-webkit-tap-highlight-color:transparent!important;-webkit-touch-callout:none!important}
-button:focus,button:focus-visible,button:active,a:focus,a:focus-visible,a:active,[role=button]:focus,[role=button]:focus-visible,[role=button]:active{-webkit-tap-highlight-color:transparent!important;outline:none!important}
+*,:before,:after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+button,a,[role=button],input,select,textarea{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 html,body{height:100%}
-body{font-family:var(--font-manrope);background:#100608;overflow:hidden}
-.demo-viewport{scroll-behavior:smooth}
-.demo-device{position:fixed;inset:0}
-.demo-screen{background:var(--dark);position:absolute;inset:0;overflow:hidden}
+body{font-family:var(--font-manrope);background:#050c1b;overflow:hidden;overflow-wrap:break-word}
+:where(a,code){overflow-wrap:anywhere}
+img,video{max-inline-size:100%}
+.demo-viewport{scroll-behavior:smooth;scroll-padding-top:68px;scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.demo-stage{position:relative;width:100%;height:100dvh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.demo-device{position:fixed;inset:0;width:100%;height:100%}
+.demo-screen{background:var(--dark);position:absolute;inset:0;overflow:hidden;container:card-frame / size}
 .demo-viewport{background:var(--dark);-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;position:absolute;inset:0;overflow:hidden auto}
 .demo-frame,.demo-hint{display:none}
-@media (width>=760px){
-  :root{--device-h:clamp(600px,84dvh,768px)}
-  html{font-size:14.5px}
-  body{scrollbar-width:thin;scrollbar-color:#b8925a4d #120609;overflow:hidden}
-  body::-webkit-scrollbar{width:6px}
-  body::-webkit-scrollbar-track{background:#120609}
-  body::-webkit-scrollbar-thumb{background:#b8925a59;border-radius:9999px}
-  body::-webkit-scrollbar-thumb:hover{background:#e4ce9eb3}
-  .demo-stage{--stage-aura:rgba(214,162,74,.22);--stage-core:#250911;position:relative;isolation:isolate;background:radial-gradient(62% 58% at 50% 44%,var(--stage-core) 0%,#140609 56%,#090305 100%);flex-direction:column;justify-content:center;align-items:center;gap:14px;height:100dvh;min-height:100dvh;padding:12px 16px;display:flex;overflow:clip;transition:background .8s ease}
-  .demo-stage[data-stage-theme="mehndi"]{--stage-aura:rgba(64,178,122,.22);--stage-core:#0a261c}
-  .demo-stage[data-stage-theme="baraat"]{--stage-aura:rgba(218,158,68,.24);--stage-core:#290912}
-  .demo-stage[data-stage-theme="walima"]{--stage-aura:rgba(122,168,224,.22);--stage-core:#0b192d}
-  .demo-stage:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.48;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e4ce9e' stroke-opacity='.09' stroke-width='.7'%3E%3Cpath d='M36 4 L44 28 L68 36 L44 44 L36 68 L28 44 L4 36 L28 28 Z'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3Cpath d='M0 0 L72 72 M72 0 L0 72' stroke-opacity='.04'/%3E%3C/g%3E%3C/svg%3E");mask-image:radial-gradient(ellipse 68% 68% at 50% 50%,#000 18%,transparent 82%);-webkit-mask-image:radial-gradient(ellipse 68% 68% at 50% 50%,#000 18%,transparent 82%)}
-  .demo-stage:after{content:"";position:absolute;width:min(740px,86vw);height:min(740px,86dvh);top:50%;left:50%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;border-radius:50%;background:radial-gradient(circle,var(--stage-aura) 0%,rgba(228,206,158,.06) 38%,transparent 70%);transition:background .8s ease}
-  .demo-device{aspect-ratio:612/1258;z-index:2;filter:drop-shadow(0 34px 64px rgba(0,0,0,.86)) drop-shadow(0 0 36px rgba(212,162,74,.14));height:var(--device-h);width:auto;position:relative;flex-shrink:0}
-  .demo-frame{pointer-events:none;z-index:10;object-fit:fill;width:100%;height:100%;display:block;position:absolute;inset:0}
-  .demo-screen{background:var(--dark);z-index:1;border-radius:40px;width:86.11%;height:94.59%;position:absolute;top:2.7%;left:7.03%;overflow:hidden;container-type:inline-size}
-  .demo-viewport{background:var(--dark);scrollbar-width:thin;scrollbar-color:#b8925a59 transparent;width:100%;height:100%;position:absolute;inset:0;overflow:hidden auto}
-  .demo-viewport::-webkit-scrollbar{width:4px}
-  .demo-viewport::-webkit-scrollbar-track{background:0 0}
-  .demo-viewport::-webkit-scrollbar-thumb{background:#b8925a59;border-radius:9999px;transition:background .2s}
-  .demo-viewport::-webkit-scrollbar-thumb:hover{background:#e4ce9ebf}
-  .demo-hint{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:rgba(20,7,11,.68);border:1px solid rgba(228,206,158,.24);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,244,210,.1);letter-spacing:.22em;text-transform:uppercase;color:#d6be93;font-size:.6rem}
-  .demo-hint b{color:#fae8bd;letter-spacing:.2em;font-weight:700}
-  .demo-hint .hint-star{color:#e4bd67;font-size:.5rem;opacity:.85}
-  .floating-controls{gap:6px;top:38px;right:14px}
-  .floating-controls button{border:1px solid rgba(228,206,158,.46);min-block-size:28px;height:28px;box-shadow:0 4px 12px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent!important;-webkit-user-select:none!important;user-select:none!important;outline:none!important}
-  .floating-controls button:focus,.floating-controls button:focus-visible,.floating-controls button:active{-webkit-tap-highlight-color:transparent!important;outline:none!important}
-  .floating-controls .audio-btn{width:28px;min-width:28px}
-  .floating-controls .audio-icon{stroke-width:2px;width:13px;height:13px}
-  .equalizer-bars{gap:2px;height:11px}
-  .equalizer-bars .bar{width:2px}
-  .floating-controls .lang-btn{min-width:26px;height:22px;padding:0 5px}
-  .floating-controls .lang-btn.lang-ur{min-width:30px;padding:0 5px}
-  .floating-controls .lang-text{font-size:.46rem}
-  .floating-controls .lang-btn.lang-ur .lang-text{font-size:.54rem;transform:translateY(-2px)}
-  #entrance.entrance{height:calc(var(--device-h) * .9459);min-height:calc(var(--device-h) * .9459)}
-  .entrance .hero{padding:8% 18px 18%}
-  .hero-crest-svg{width:138px}
-  .hero-eyebrow-pill{padding:3px 11px;margin-bottom:.55rem;gap:6px}
-  .entrance .hero-subtitle,.entrance .hero .eyebrow{font-size:.47rem!important;letter-spacing:.3em!important}
-  .entrance .hero-royal-name{font-size:clamp(2.1rem,9.2cqw,2.75rem)!important;letter-spacing:.11em!important}
-  .entrance.revealed .hero-royal-name{letter-spacing:.11em!important}
-  .hero-weds-wrap{margin:4px 0!important;gap:9px!important}
-  .weds-wing{width:34px!important}
-  .hero-weds-medallion{width:28px!important;height:28px!important}
-  .entrance .hero-weds{font-size:1.05rem!important}
-  .hero-details-plaque{margin-top:.85rem!important;padding:8px 14px!important;max-width:254px!important}
-  .entrance .hero-date,.entrance .hero .date{white-space:pre-line;letter-spacing:.15em!important;color:#fff!important;font-size:.58rem!important;line-height:1.45!important}
-  .entrance .hero-city,.entrance .hero .place{color:#f4e2b8f5!important;font-size:.53rem!important;letter-spacing:.2em!important}
-  .entrance .scrollcue{bottom:2.8%!important}
-  .scrollcue-label{font-size:.48rem!important}
-  .diya-glow{width:34px;height:34px}
-  .lantern-glow{width:56px;height:56px}
-  .lantern-glow.l1{width:68px;height:68px}
-  .doors-header-block{top:13.5%!important}
-  .doors-brand-top{font-size:1.32rem!important;line-height:1.15!important;letter-spacing:.1em!important;padding-left:.1em!important;white-space:normal!important;text-align:center!important}
-  .doors-brand-sub{font-size:.42rem!important;letter-spacing:.26em!important}
-  .doors-brand-line{max-width:18px!important}
-  .doors-seal-wrap{top:47.5%!important}
-  .doors-seal-medallion{width:78px!important;height:78px!important}
-  .seal-wave{width:78px!important;height:78px!important}
-  .seal-letter{font-size:1.36rem!important}
-  .seal-amp{font-size:.86rem!important}
-  .seal-caption{font-size:.38rem!important;letter-spacing:.26em!important}
-  .doors-prompt-box{bottom:5.4%!important;padding:0 16px!important;gap:.52rem!important}
-  .doors-prompt-line{font-size:.96rem!important}
-  .doors-prompt-cta{font-size:.46rem!important;padding:8px 16px!important;letter-spacing:.22em!important}
-  .hero-royal-frame{inset:42px 12px 14px!important}
-  .section-title,.dear-family-section .section-title,.save-date-section .section-title,.three-evenings-section .section-title,.venue-section .section-title,.gallery-section .section-title{margin-bottom:4px;font-size:1.22rem!important;font-weight:600!important}
-  .divider,.evenings-divider,.dear-family-section .divider,.save-date-section .divider,.venue-section .divider,.gallery-section .divider{opacity:.9!important;width:140px!important;max-width:140px!important;margin-top:5px!important;display:block!important}
-  .countdown-lanterns-section{padding:6px 14px 30px}
-  .countdown-lanterns-section.cal-integrated-countdown{padding:4px 12px 26px}
-  .ed-cd-eyebrow{font-size:.42rem;letter-spacing:.26em}
-  .countdown-script-title{font-size:1.82rem;margin:3px 0 12px}
-  .ed-cd-band{padding:12px 4px;max-width:264px}
-  .ed-cd-num{font-size:1.78rem}
-  .ed-cd-lbl{font-size:.38rem;letter-spacing:.16em;margin-top:4px}
-  .ed-cd-sep{font-size:.46rem}
-  .ed-cd-note{font-size:.66rem;margin-top:11px}
-  .dear-family-section{padding:26px 14px 30px}
-  .dear-family-section .hanging-ornaments{height:55px}
-  .dear-family-section .hanging-ornaments img{height:48px}
-  .dear-letter-frame{max-width:266px;padding:16px 14px 15px}
-  .dear-bismillah{font-size:.92rem;margin-bottom:6px}
-  .dear-family-section .body-text{max-width:100%}
-  .dear-family-section .body-text p{margin-bottom:8px;font-size:.7rem;line-height:1.52}
-  .dear-couple-names{font-size:1.15rem}
-  .dear-p2{font-size:.65rem!important}
-  .save-date-section,.save-date-section.unified-cal-countdown{box-sizing:border-box;width:100%;max-width:100%;padding:0;overflow:hidden}
-  .cal-upper-stage{padding:26px 12px 14px}
-  .save-date-eyebrow{font-size:.42rem;letter-spacing:.26em;margin-bottom:3px}
-  .save-date-section .section-title{margin-bottom:2px;font-size:1.42rem!important}
-  .save-date-section .divider{opacity:.9!important;width:128px!important;max-width:128px!important;margin:5px auto 14px!important}
-  .royal-calendar-stage{max-width:268px;padding-top:0}
-  .royal-cal-page{padding:16px 10px 14px}
-  .cal-mughal-crown{max-width:190px}
-  .royal-cal-month-display{font-size:1.72rem}
-  .royal-cal-year{font-size:.58rem;letter-spacing:.32em}
-  .date-triptych{gap:6px;margin-top:12px}
-  .date-arch-pillar{padding:12px 4px 9px;border-radius:40px 40px 10px 10px}
-  .pillar-weekday{font-size:.42rem}
-  .pillar-day{font-size:1.58rem}
-  .pillar-title{font-size:.5rem}
-  .pillar-save{font-size:.38rem;padding:2px 6px}
-  .cal-tap-hint{font-size:.44rem;margin-top:10px}
-  .big-day-reveal{margin-top:14px;padding:0 10px}
-  .big-day-kicker{font-size:.44rem}
-  .big-day-date{font-size:1.06rem;letter-spacing:.1em}
-  .big-day-couple-stack{gap:3px;margin-top:3px}
-  .big-day-pair{font-size:.48rem;letter-spacing:.16em}
-  .three-evenings-section{padding:26px 12px 32px}
-  .evenings-hanging-ornaments{height:90px;padding:0 2px}
-  .evenings-hanging-left,.evenings-hanging-right{width:42px}
-  .evenings-header{margin-bottom:12px;padding:0 28px}
-  .evenings-title{font-size:1.58rem;font-weight:600}
-  .evenings-divider{width:136px;margin-top:5px}
-  .evening-tabs-wrap{max-width:274px;margin-bottom:12px}
-  .evening-tabs-hint{font-size:.48rem;margin-bottom:6px}
-  .evening-tabs{gap:4px;padding:4px}
-  .evening-tab-pill{padding:6px 4px}
-  .tab-date-txt{font-size:.44rem}
-  .tab-sub-txt{font-size:.5rem}
-  .evening-royal-card{max-width:268px}
-  .evening-card-inner{padding:18px 14px 16px}
-  .evening-crest-ring{width:54px;height:54px}
-  .evening-date-pill{font-size:.44rem;padding:3px 10px;margin-top:9px}
-  .evening-royal-name{font-size:1.42rem;margin-top:7px}
-  .evening-royal-tagline{font-size:.66rem;margin-top:2px}
-  .evening-meta-list{margin-top:12px;padding:8px 10px;gap:6px}
-  .evening-meta-lbl{font-size:.42rem}
-  .evening-meta-val{font-size:.62rem}
-  .evening-itinerary{margin-top:12px;gap:10px}
-  .evening-step-title{font-size:.82rem}
-  .evening-step-time{font-size:.48rem;padding:2px 7px}
-  .evening-step-detail{font-size:.58rem}
-  .evening-actions-row{margin-top:12px;gap:6px}
-  .evening-cal-btn,.evening-map-link{font-size:.46rem;padding:5px 11px;gap:5px}
-  .evening-cal-btn svg,.evening-map-link svg{width:10px;height:10px}
-  .evening-footer-note{margin-top:11px;padding-top:9px;font-size:.44rem}
-  .venue-section{padding:26px 12px 30px}
-  .venue-section .section-title{font-size:1.68rem}
-  .venue-section .divider{width:110px;margin-bottom:12px}
-  .venue-tabs{gap:5px;margin-bottom:12px}
-  .venue-tab-pill{letter-spacing:.1em;padding:5px 11px;font-size:.48rem}
-  .venue-royal-arch{max-width:266px}
-  .venue-arch-body{padding:10px 14px 16px}
-  .venue-fn-badge{font-size:.44rem;padding:3px 9px}
-  .venue-event-name{margin-bottom:4px;font-size:1.18rem}
-  .venue-event-addr{margin-bottom:9px;font-size:.6rem;line-height:1.38}
-  .venue-schedule{margin-bottom:10px;padding:6px 8px;gap:3px}
-  .venue-schedule-item{font-size:.52rem;gap:5px}
-  .venue-map-btn,.venue-copy-btn{letter-spacing:.09em;padding:6px 11px;font-size:.46rem}
-  .map-pin-icon{width:10px;height:10px}
-  .gallery-section{padding:26px 12px 30px}
-  .gallery-royal-frame{max-width:258px}
-  .gallery-slide{height:295px}
-  .gallery-nav-btn{width:28px;height:28px;font-size:1.1rem}
-  .gallery-caption{font-size:.72rem;margin-top:9px}
-  .signoff-section{min-height:48vh;padding:46px 14px 104px}
-  .signoff-section .signoff-content{padding-bottom:14px}
-  .signoff-sanctuary{padding:18px 14px}
-  .journey-dock{bottom:10px;padding:4px 5px;gap:2px}
-  .journey-dock-btn{font-size:.44rem;padding:6px 8px;letter-spacing:.08em;gap:4px}
-  .dock-icon{width:10px;height:10px}
-  .signoff-section .garland{max-width:100%;margin-bottom:10px}
-  .signoff-section .signoff-verse-arabic{margin-bottom:3px;font-size:1.05rem!important}
-  .signoff-section .signoff-dua-arabic{margin-bottom:3px;line-height:1.6;font-size:.86rem!important}
-  .signoff-section .signoff-trans{max-width:250px;margin-bottom:2px;font-size:.72rem!important}
-  .signoff-section .signoff-ref{font-size:.54rem!important}
-  .signoff-section .signoff-sep{margin:9px auto!important;font-size:.48rem!important}
-  .private-gate-card{max-width:262px;padding:24px 16px 20px}
-  .gate-names{font-size:1.38rem}
-  .gate-msg{font-size:.66rem}
-  .gate-code-input,.gate-submit-btn{font-size:.64rem;padding:8px 12px}
-  .signoff-section .closing-text{margin-top:14px;font-size:.88rem}
-  .signoff-section .brand{margin-top:16px;font-size:.5rem}
-  .card.lang-ur .section-title,.card.lang-ur .dear-family-section .section-title{font-size:1.28rem!important}
-  .card.lang-ur .dear-family-section .body-text p{font-size:.8rem;line-height:1.8}
-  .card.lang-ur .scratch-day-number{font-size:2.1rem}
-  .card.lang-ur .event-name{font-size:1rem}
-  .card.lang-ur .venue-name{font-size:1.05rem}
-  .card.lang-ur .closing-text{font-size:.95rem}
-}
 .card{width:100%;font-family:var(--font-body);color:var(--ink);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;position:relative}
 .entrance{isolation:isolate;-webkit-user-select:none;user-select:none;background:#1b110d;width:100%;height:100dvh;position:relative;overflow:hidden;--px:0;--py:0}
 .entrance:after{content:"";z-index:6;pointer-events:none;opacity:0;height:26%;transition:opacity 1.6s var(--ease-out-quart);background:linear-gradient(to bottom,rgba(24,6,10,0) 0%,rgba(44,10,17,.62) 55%,var(--theme-cal-top) 98%);position:absolute;bottom:0;left:0;right:0}
@@ -743,33 +561,22 @@ body{font-family:var(--font-manrope);background:#100608;overflow:hidden}
 .fade-delay-3{transition-delay:.24s}
 .fade-delay-4{transition-delay:.32s}
 .fade-delay-5{transition-delay:.4s}
-.floating-controls{z-index:50;opacity:0;pointer-events:none;transition:opacity .8s var(--ease-out-quart) .6s, transform .8s var(--ease-out-quart) .6s;align-items:center;gap:8px;display:flex;position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;transform:translateY(-8px)}
+.floating-controls{z-index:50;opacity:0;pointer-events:none;transition:opacity .8s var(--ease-out-quart) .6s, transform .8s var(--ease-out-quart) .6s;align-items:center;gap:8px;display:flex;position:absolute;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:calc(12px + env(safe-area-inset-right,0px));transform:translateY(-8px)}
 .floating-controls.revealed-active{opacity:1;pointer-events:auto;transform:none}
-.floating-controls button{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);height:34px;color:var(--candle);cursor:pointer;background:rgba(20,8,12,.76);border:1px solid rgba(228,206,158,.46);border-radius:9999px;justify-content:center;align-items:center;transition:transform .38s var(--ease-spring-phys),background .22s ease,border-color .22s ease;display:inline-flex;box-shadow:0 4px 14px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent!important;-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important;outline:none!important}
-.floating-controls button:hover{background:#2b1b1ee0;border-color:#e4ce9eb3;transform:translateY(-1px)}
-.floating-controls button:active{transform:scale(.93);-webkit-tap-highlight-color:transparent!important;outline:none!important}
-.floating-controls button:focus,.floating-controls button:focus-visible{-webkit-tap-highlight-color:transparent!important;outline:none!important}
-.floating-controls .lang-btn{min-width:36px;padding:0 10px;font-family:var(--font-manrope);font-size:.54rem;font-weight:700;letter-spacing:.1em;color:var(--candle)}
-.floating-controls .lang-btn.lang-ur{font-family:var(--font-arabic);font-size:.72rem;letter-spacing:0}
-.floating-controls .audio-btn{width:34px;-webkit-tap-highlight-color:transparent!important;outline:none!important}
+.floating-controls button{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);min-block-size:var(--target-size,36px);min-inline-size:var(--target-size,36px);color:var(--candle);cursor:pointer;background:rgba(8,20,44,.86);border:1px solid rgba(242,221,176,.5);border-radius:9999px;justify-content:center;align-items:center;transition:transform .38s var(--ease-spring-phys),background .22s ease,border-color .22s ease;display:inline-flex;box-shadow:0 4px 14px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.floating-controls button:hover{background:rgba(20,46,92,.92);border-color:#f6e4b4;transform:translateY(-1px)}
+.floating-controls button:active{transform:scale(.93)}
+.floating-controls .lang-btn{padding:0 12px;font-family:var(--font-manrope);font-size:.66rem;font-weight:700;letter-spacing:.08em;color:var(--candle)}
+.floating-controls .lang-btn.lang-ur{font-family:var(--font-arabic);font-size:.86rem;letter-spacing:0}
+.floating-controls .audio-btn{padding:0}
 .floating-controls .audio-btn.playing{border-color:#e4ce9ed9;box-shadow:0 0 14px #b8925a73}
-.floating-controls .audio-btn.playing:focus,.floating-controls .audio-btn.playing:focus-visible,.floating-controls .audio-btn.playing:active{box-shadow:0 0 14px #b8925a73;-webkit-tap-highlight-color:transparent!important;outline:none!important}
-.floating-controls .audio-icon{width:15px;height:15px;stroke:var(--candle)}
+.floating-controls .audio-icon{width:16px;height:16px;stroke:var(--candle)}
 .equalizer-bars{align-items:flex-end;gap:2.5px;height:13px;display:flex}
 .equalizer-bars .bar{background:var(--candle);border-radius:2px;width:2.5px;height:100%;transform-origin:bottom;animation:1s ease-in-out infinite alternate eqBounce}
 .equalizer-bars .bar-1{transform:scaleY(.6);animation-delay:.1s}
 .equalizer-bars .bar-2{transform:scaleY(1);animation-delay:.35s}
 .equalizer-bars .bar-3{transform:scaleY(.4);animation-delay:.2s}
 @keyframes eqBounce{0%{transform:scaleY(.25)}to{transform:scaleY(1)}}
-@media (width>=760px){
-  .floating-controls{top:38px;right:14px}
-  .floating-controls button{height:28px}
-  .floating-controls .audio-btn{width:28px;min-width:28px}
-  .floating-controls .audio-icon{width:12px;height:12px}
-  .equalizer-bars{gap:2px;height:10px}
-  .equalizer-bars .bar{width:2px}
-  .royal-toast{top:44px;font-size:.5rem;padding:6px 13px}
-}
 .dear-family-section{contain:layout style}
 .save-date-section{content-visibility:auto;contain-intrinsic-size:auto none auto 740px}
 .three-evenings-section{content-visibility:auto;contain-intrinsic-size:auto none auto 620px}
@@ -780,4 +587,4692 @@ body{font-family:var(--font-manrope);background:#100608;overflow:hidden}
   .awake.entrance .night,.awake .night,.hero-arch-rays,.diya-glow,.lantern-glow,.doors-seam-glow,.doors-knocker-halo,.seal-wave,.doors-seal-medallion,.seal-orbit,.seal-orbit-inner,.doors-prompt-cta,.doors-prompt-cta:after,.entrance.revealed .hero-crest-svg .crest-jewel,.entrance.revealed .hero-royal-name,.royal-calendar-stage.landed .floral-frame-svg,.equalizer-bars .bar,.countdown-sec-num[data-tick="a"],.countdown-sec-num[data-tick="b"],.horo-astrolabe-svg{animation:none!important}
   .doors-seal-medallion,.doors-prompt-cta,.evening-tab-pill,.venue-tab-pill,.evening-cal-btn,.evening-map-link,.journey-dock,.journey-dock-btn{transition-timing-function:ease-out}
   .entrance.opening .palace-door-leaf.left,.entrance.opening .palace-door-leaf.right{transform:none;opacity:0;transition:opacity .45s ease}
+}
+
+
+/* ==========================================================================
+   NOOR-E-SHAHI — COMPLETE CREATIVE THEME, PALETTE & FLOW UPGRADE
+   Celestial Midnight Sapphire · Sunlit Ivory Silk · Liquid 24k Gold
+   ========================================================================== */
+
+:root {
+  --dark: #060f21;
+  --gold: #c9a152;
+  --gold-deep: #8e651e;
+  --gold-light: #f2ddb0;
+  --candle: #f7e6be;
+  --theme-cal-top: #102448;
+  --theme-cal-mid: #0a1834;
+  --theme-cal-deep: #061024;
+  --theme-glow: rgba(84, 142, 224, 0.42);
+  --theme-accent: #f6e4b4;
+  --theme-accent-strong: #d5ab54;
+  --theme-card-top: rgba(21, 48, 92, 0.96);
+  --theme-card-mid: rgba(12, 29, 58, 0.98);
+  --theme-card-deep: rgba(7, 17, 36, 0.99);
+  --theme-btn-bg: linear-gradient(135deg, #173566 0%, #0b1c3a 100%);
+  --theme-pill-bg: rgba(242, 221, 176, 0.14);
+  --theme-badge-text: #0f2447;
+}
+
+body {
+  background: #050c1b;
+}
+
+/* Restore accessible keyboard focus rings without ugly tap highlights */
+button:focus-visible,
+a:focus-visible,
+[role='button']:focus-visible,
+[role='tab']:focus-visible {
+  outline: 2px solid #f6e4b4 !important;
+  outline-offset: 2px !important;
+}
+
+/* 1. Celestial Sapphire Desktop Showcase Stage */
+@media (width >= 760px) {
+  body {
+    scrollbar-color: rgba(213, 171, 84, 0.35) #060f21;
+  }
+  body::-webkit-scrollbar-track {
+    background: #060f21;
+  }
+  .demo-stage {
+    --stage-aura: rgba(102, 162, 240, 0.24);
+    --stage-core: #10264c;
+    background: radial-gradient(66% 62% at 50% 42%, var(--stage-core) 0%, #081329 56%, #040914 100%);
+  }
+  .demo-stage[data-stage-theme='mehndi'] {
+    --stage-aura: rgba(58, 186, 132, 0.24);
+    --stage-core: #0a2a20;
+  }
+  .demo-stage[data-stage-theme='baraat'] {
+    --stage-aura: rgba(214, 114, 132, 0.22);
+    --stage-core: #2e0a16;
+  }
+  .demo-stage[data-stage-theme='walima'] {
+    --stage-aura: rgba(114, 172, 246, 0.26);
+    --stage-core: #0f254b;
+  }
+  .demo-stage:before {
+    opacity: 0.56;
+  }
+  .demo-device {
+    filter: drop-shadow(0 36px 70px rgba(2, 6, 16, 0.9)) drop-shadow(0 0 42px rgba(124, 174, 242, 0.16));
+  }
+  .demo-hint {
+    background: rgba(8, 18, 38, 0.78);
+    border-color: rgba(242, 221, 176, 0.32);
+    color: #dbe5f6;
+  }
+  .demo-hint b {
+    color: #fae7b8;
+  }
+}
+
+/* 2. Moonlit Sapphire & Burnished Gold Palace Doors */
+.entrance {
+  background: #071226;
+}
+.entrance:after {
+  background: linear-gradient(to bottom, rgba(6, 15, 33, 0) 0%, rgba(11, 26, 54, 0.68) 54%, var(--theme-cal-top) 98%);
+}
+.palace-door-leaf {
+  background: #091730;
+}
+.palace-door-highart-img {
+  filter: hue-rotate(194deg) saturate(1.16) brightness(0.92) contrast(1.09);
+}
+.palace-video-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 12, 28, 0.92) 0%,
+    rgba(8, 19, 42, 0.64) 16%,
+    rgba(9, 21, 45, 0.12) 36%,
+    rgba(9, 21, 45, 0.18) 68%,
+    rgba(5, 12, 28, 0.92) 100%
+  );
+}
+.doors-header-block {
+  background: radial-gradient(88% 95% at 50% 50%, rgba(6, 15, 34, 0.78) 0%, rgba(8, 18, 40, 0.36) 58%, transparent 100%);
+  gap: 5px;
+}
+.doors-bismillah {
+  font-family: var(--font-arabic);
+  font-size: clamp(0.95rem, 3.8vw, 1.18rem);
+  color: #f7e6bc;
+  text-shadow: 0 2px 12px rgba(2, 6, 16, 0.92);
+  margin-bottom: 2px;
+  line-height: 1.4;
+}
+.doors-seal-medallion {
+  background: radial-gradient(circle at 32% 26%, rgba(28, 60, 114, 0.96) 0%, rgba(12, 29, 60, 0.98) 58%, rgba(6, 15, 34, 0.99) 100%);
+  border: 1.5px solid rgba(247, 228, 174, 0.9);
+  box-shadow:
+    0 14px 36px rgba(2, 6, 16, 0.82),
+    0 0 36px rgba(122, 176, 244, 0.32),
+    0 0 24px rgba(242, 212, 134, 0.36),
+    inset 0 0 0 4px rgba(244, 218, 146, 0.18),
+    inset 0 2px 12px rgba(255, 246, 218, 0.3);
+}
+.doors-prompt-cta {
+  background: linear-gradient(180deg, rgba(16, 36, 74, 0.92) 0%, rgba(7, 17, 38, 0.95) 100%);
+  border-color: rgba(246, 224, 164, 0.78);
+  box-shadow:
+    0 10px 28px rgba(2, 6, 16, 0.72),
+    0 0 26px rgba(232, 194, 112, 0.24),
+    inset 0 1px 0 rgba(255, 248, 224, 0.32);
+}
+
+/* 3. Moonlit Badshahi Hero + Animated Mughal Mehrab Arch + Balanced Family Proclamation */
+.entrance .night {
+  filter: brightness(0.54) contrast(1.08) saturate(0.86) hue-rotate(-14deg);
+}
+.entrance.opening .night {
+  filter: brightness(0.68) contrast(1.08) saturate(0.95) hue-rotate(-10deg);
+}
+.awake.entrance .night,
+.awake .night {
+  filter: brightness(0.76) contrast(1.08) saturate(1.02) hue-rotate(-8deg);
+}
+.hero-vignette {
+  background:
+    linear-gradient(180deg, rgba(6, 15, 34, 0.68) 0%, rgba(8, 20, 44, 0.34) 38%, rgba(8, 20, 44, 0.44) 72%, rgba(6, 15, 34, 0.82) 100%),
+    radial-gradient(94% 76% at 50% 45%, rgba(6, 15, 34, 0.08) 26%, rgba(4, 10, 24, 0.64) 100%);
+}
+.hero-royal-frame {
+  border-color: rgba(242, 221, 176, 0.14);
+}
+.hero-mehrab-svg {
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  pointer-events: none;
+  filter: drop-shadow(0 0 12px rgba(244, 218, 146, 0.28));
+}
+.hero-mehrab-svg .mehrab-stroke {
+  stroke-dasharray: 2100;
+  stroke-dashoffset: 2100;
+  transition: stroke-dashoffset 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
+}
+.hero-mehrab-svg .mehrab-stroke.inner {
+  transition-delay: 0.48s;
+}
+.entrance.revealed .hero-mehrab-svg .mehrab-stroke {
+  stroke-dashoffset: 0;
+}
+.hero-mehrab-svg .mehrab-star {
+  opacity: 0;
+  transition: opacity 0.9s ease 1.2s;
+}
+.entrance.revealed .hero-mehrab-svg .mehrab-star {
+  opacity: 1;
+}
+.hero-bismillah {
+  font-family: var(--font-arabic);
+  font-size: clamp(0.95rem, 4vw, 1.22rem);
+  color: #f9e9be;
+  text-shadow: 0 2px 12px rgba(3, 8, 20, 0.94);
+  margin-bottom: 0.32rem;
+  line-height: 1.4;
+}
+.hero-eyebrow-pill {
+  background: linear-gradient(180deg, rgba(14, 32, 66, 0.78), rgba(8, 19, 42, 0.68));
+  border-color: rgba(242, 221, 176, 0.46);
+}
+.hero-royal-title.family-proclamation {
+  gap: 0.16rem;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 6px;
+}
+.hero-family-kicker {
+  font-family: var(--font-manrope);
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+  text-transform: uppercase;
+  color: rgba(244, 222, 168, 0.84);
+  text-shadow: 0 1px 8px rgba(4, 10, 24, 0.94);
+}
+.hero-family-kicker.second-k {
+  margin-top: 2px;
+}
+.entrance .hero-royal-name.family-name {
+  font-size: clamp(1.42rem, 6.2vw, 2.02rem) !important;
+  line-height: 1.14;
+  letter-spacing: 0.08em !important;
+  padding-left: 0.08em;
+  text-wrap: balance;
+  max-width: 100%;
+}
+.entrance.revealed .hero-royal-name.family-name {
+  letter-spacing: 0.07em !important;
+}
+.hero-weds-medallion {
+  background: radial-gradient(circle at 35% 30%, rgba(24, 54, 102, 0.9), rgba(8, 20, 44, 0.96));
+  border-color: rgba(246, 224, 164, 0.72);
+}
+.hero-details-plaque {
+  background: linear-gradient(180deg, rgba(12, 28, 60, 0.82) 0%, rgba(6, 16, 36, 0.74) 100%);
+  border-color: rgba(242, 221, 176, 0.48);
+}
+
+@media (width >= 760px) {
+  .doors-bismillah {
+    font-size: 0.84rem;
+  }
+  .hero-bismillah {
+    font-size: 0.86rem;
+    margin-bottom: 0.22rem;
+  }
+  .hero-family-kicker {
+    font-size: 0.42rem;
+  }
+  .entrance .hero-royal-name.family-name {
+    font-size: clamp(1.18rem, 5.4cqw, 1.48rem) !important;
+    letter-spacing: 0.06em !important;
+  }
+}
+
+/* 4. Velvet Imperial Sapphire Dates Triptych & Split-Glass Chronometer */
+.royal-cal-page {
+  background: radial-gradient(circle at 50% 8%, rgba(22, 50, 96, 0.96) 0%, rgba(11, 26, 54, 0.98) 56%, rgba(6, 15, 34, 0.99) 100%);
+  border-color: rgba(242, 221, 176, 0.38);
+}
+.date-arch-pillar {
+  background: linear-gradient(180deg, rgba(18, 42, 82, 0.86) 0%, rgba(8, 20, 44, 0.96) 100%);
+  border-color: rgba(242, 221, 176, 0.34);
+}
+.date-arch-pillar.is-crown {
+  background: linear-gradient(180deg, rgba(28, 62, 118, 0.94) 0%, rgba(11, 28, 58, 0.98) 100%);
+  border-color: rgba(248, 228, 172, 0.78);
+  box-shadow:
+    0 14px 32px rgba(2, 6, 16, 0.62),
+    0 0 24px rgba(132, 184, 248, 0.22),
+    inset 0 1px 0 rgba(255, 248, 224, 0.34);
+}
+.pillar-save {
+  text-decoration: none;
+  display: inline-block;
+}
+.ed-cd-band {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 10px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(16, 38, 76, 0.72) 0%, rgba(7, 17, 38, 0.88) 100%);
+  border: 1px solid rgba(242, 221, 176, 0.32);
+  box-shadow: 0 14px 30px rgba(2, 6, 16, 0.5), inset 0 1px 0 rgba(255, 248, 222, 0.2);
+}
+.ed-cd-col {
+  padding: 6px 2px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(242, 221, 176, 0.14);
+}
+.ed-cd-num {
+  background: linear-gradient(180deg, #fffaf0 0%, #f6df9c 56%, #cb9a3f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.countdown-script-title {
+  color: #f7e6be;
+}
+
+/* 5. THE SHOWSTOPPER: Sunlit Ivory Silk Heirloom Letter Contrast Page */
+.cal-arch-seam svg {
+  height: 32px;
+}
+.dear-family-section.ivory-couture-letter {
+  background:
+    radial-gradient(85% 60% at 50% 42%, rgba(255, 253, 246, 0.9) 0%, rgba(241, 230, 210, 0) 72%),
+    linear-gradient(180deg, #faf4e8 0%, #f5ecdc 54%, #f1e6d2 100%);
+  color: #162442;
+  padding: 36px 18px 42px;
+}
+.dear-family-section.ivory-couture-letter .hanging-ornaments img {
+  opacity: 0.24;
+  filter: sepia(0.6) saturate(0.95) brightness(0.76);
+}
+.dear-family-section.ivory-couture-letter .section-title {
+  color: #0d2042;
+  text-shadow: none;
+}
+.dear-family-section.ivory-couture-letter .divider {
+  filter: sepia(0.75) saturate(1.1) brightness(0.66);
+}
+.dear-family-section.ivory-couture-letter .dear-letter-frame {
+  background: linear-gradient(180deg, #fffefb 0%, #faf3e4 100%);
+  border: 1px solid rgba(168, 126, 48, 0.44);
+  box-shadow:
+    0 18px 42px rgba(13, 30, 62, 0.12),
+    0 3px 10px rgba(13, 30, 62, 0.06),
+    inset 0 0 0 5px rgba(255, 254, 250, 0.8),
+    inset 0 0 0 6px rgba(184, 139, 55, 0.24);
+}
+.dear-family-section.ivory-couture-letter .ec-corner {
+  border-color: rgba(168, 126, 48, 0.72);
+}
+.dear-family-section.ivory-couture-letter .dear-bismillah {
+  color: #8a6018;
+  text-shadow: none;
+}
+.dear-family-section.ivory-couture-letter .body-text {
+  color: #253452;
+  opacity: 1;
+  font-weight: 400;
+}
+.dear-family-section.ivory-couture-letter .dear-flourish-line {
+  background: linear-gradient(90deg, transparent, rgba(168, 126, 48, 0.65));
+}
+.dear-family-section.ivory-couture-letter .dear-flourish-line.right {
+  background: linear-gradient(90deg, rgba(168, 126, 48, 0.65), transparent);
+}
+.dear-family-section.ivory-couture-letter .dear-couple-names {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #0d2042;
+  filter: none;
+  font-weight: 700;
+}
+.dear-family-section.ivory-couture-letter .dear-p2 {
+  color: #465573 !important;
+  opacity: 1;
+}
+.letter-wax-stamp {
+  margin: 16px auto 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 32% 28%, #f6e1a4 0%, #c8973a 58%, #8f6318 100%);
+  border: 1.5px solid rgba(255, 248, 224, 0.72);
+  box-shadow: 0 6px 14px rgba(13, 30, 62, 0.22), inset 0 0 0 3px rgba(72, 46, 8, 0.25);
+}
+.letter-wax-stamp span {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #1f1202;
+}
+
+/* 6. Dynamic Jewel-Tone Evenings Card + Full Address & Copy Pill */
+.evening-tabs {
+  background: rgba(6, 15, 34, 0.64);
+  border-color: rgba(242, 221, 176, 0.28);
+}
+.evening-tab-pill {
+  position: relative;
+  background: rgba(14, 30, 60, 0.45);
+}
+.evening-tab-pill[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset-inline: 18%;
+  inset-block-end: 0;
+  border-block-end: 2.5px solid #16090c;
+}
+.evening-venue-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+  max-width: 72%;
+}
+[dir='rtl'] .evening-venue-stack {
+  align-items: flex-start;
+  text-align: left;
+}
+.evening-meta-addr {
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 300;
+  color: rgba(242, 232, 214, 0.84);
+  line-height: 1.35;
+}
+.evening-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 32px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-family: var(--font-manrope);
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(242, 221, 176, 0.42);
+  color: #f6e4b4;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease-spring-phys), background 0.2s ease, border-color 0.2s ease;
+}
+.evening-copy-btn:hover {
+  background: rgba(242, 221, 176, 0.2);
+  border-color: #fff3cb;
+  transform: translateY(-1px);
+}
+@media (width >= 760px) {
+  .evening-meta-addr {
+    font-size: 0.54rem;
+  }
+  .evening-copy-btn {
+    font-size: 0.44rem;
+    padding: 5px 10px;
+  }
+}
+
+/* 7. Twilight Sapphire Dua Sanctuary + RTL-Safe Floating Dock & Controls */
+.signoff-section {
+  background: #060f21;
+}
+.signoff-section .signoff-bg {
+  opacity: 0.42;
+  filter: brightness(0.76) saturate(0.88) hue-rotate(188deg);
+}
+.signoff-sanctuary {
+  background: linear-gradient(170deg, rgba(13, 30, 62, 0.84) 0%, rgba(6, 15, 34, 0.92) 100%);
+  border-color: rgba(242, 221, 176, 0.44);
+}
+.back-top-btn,
+.floating-controls button,
+.royal-toast {
+  background: rgba(8, 20, 44, 0.86);
+  border-color: rgba(242, 221, 176, 0.46);
+}
+.floating-controls button:hover,
+.back-top-btn:hover {
+  background: rgba(20, 46, 92, 0.92);
+}
+.journey-dock {
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: fit-content;
+  transform: translateY(22px) scale(0.94);
+  background: rgba(7, 17, 38, 0.9);
+  border-color: rgba(242, 221, 176, 0.44);
+}
+.journey-dock.visible {
+  transform: translateY(0) scale(1);
+}
+
+/* Reduced-motion & View Transition safety */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  .hero-mehrab-svg .mehrab-stroke {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+  .hero-mehrab-svg .mehrab-star {
+    opacity: 1 !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .evening-tab-pill[aria-selected='true']::after {
+    border-block-end: 3px solid Highlight;
+  }
+  .dear-letter-frame,
+  .evening-royal-card,
+  .signoff-sanctuary,
+  .journey-dock {
+    border: 1px solid CanvasText;
+  }
+}
+
+
+/* ==========================================================================
+   BESPOKE SECTION-BY-SECTION ARCHITECTURAL LOOK & FEEL UPGRADES
+   ========================================================================== */
+
+/* SECTION 1: Couture Mixed-Case Serif Family Proclamation in Hero */
+.entrance .hero-royal-name.family-name {
+  text-transform: none !important;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 7.6vw, 2.38rem) !important;
+  line-height: 1.1;
+  letter-spacing: 0.02em !important;
+  padding-left: 0 !important;
+}
+.entrance.revealed .hero-royal-name.family-name {
+  letter-spacing: 0.015em !important;
+}
+.hero-details-plaque {
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 16px 36px rgba(2, 6, 16, 0.65),
+    0 0 24px rgba(114, 172, 246, 0.14),
+    inset 0 1px 0 rgba(255, 248, 224, 0.28);
+}
+@media (width >= 760px) {
+  .entrance .hero-royal-name.family-name {
+    font-size: clamp(1.42rem, 6.4cqw, 1.78rem) !important;
+  }
+}
+
+/* SECTION 2A: Sculpted Horizontal Royal Invitation Pass Ribbons */
+.date-ribbons-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 14px;
+  text-align: left;
+}
+[dir='rtl'] .date-ribbons-stack {
+  text-align: right;
+}
+.date-pass-ribbon {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 9px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, rgba(20, 46, 88, 0.88) 0%, rgba(10, 24, 52, 0.96) 100%);
+  border: 1px solid rgba(242, 221, 176, 0.34);
+  box-shadow:
+    0 10px 24px rgba(2, 6, 16, 0.45),
+    inset 0 1px 0 rgba(255, 248, 224, 0.2);
+  cursor: pointer;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    transform 0.45s var(--ease-spring-phys),
+    border-color 0.24s ease,
+    box-shadow 0.24s ease,
+    opacity 0.7s var(--ease-out-expo);
+}
+.date-pass-ribbon::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 16%;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: var(--theme-accent);
+}
+.date-pass-ribbon[data-fn-theme='mehndi']::before {
+  background: #42d99a;
+}
+.date-pass-ribbon[data-fn-theme='baraat']::before {
+  background: #f5cf72;
+}
+.date-pass-ribbon[data-fn-theme='walima']::before {
+  background: #82c0f8;
+}
+.royal-calendar-stage.landed .date-pass-ribbon {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: calc(var(--day-idx, 0) * 110ms);
+}
+.date-pass-ribbon.is-crown {
+  background: linear-gradient(135deg, rgba(32, 68, 128, 0.94) 0%, rgba(12, 30, 62, 0.98) 100%);
+  border-color: rgba(248, 228, 172, 0.72);
+  box-shadow:
+    0 14px 30px rgba(2, 6, 16, 0.58),
+    0 0 22px rgba(242, 214, 140, 0.18),
+    inset 0 1px 0 rgba(255, 248, 224, 0.32);
+}
+.date-pass-ribbon:hover {
+  border-color: #fff2c6;
+  transform: translate3d(0, -2px, 0) !important;
+  transition-delay: 0s !important;
+}
+.pass-date-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 50px;
+  padding: 6px 7px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, rgba(6, 15, 34, 0.78) 0%, rgba(12, 29, 60, 0.92) 100%);
+  border: 1px solid rgba(242, 221, 176, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.22);
+}
+.pass-weekday {
+  font-family: var(--font-manrope);
+  font-size: 0.44rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(244, 222, 168, 0.78);
+  text-transform: uppercase;
+  line-height: 1;
+}
+.pass-day-num {
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-weight: 700;
+  line-height: 1.02;
+  margin: 2px 0 1px;
+  background: linear-gradient(180deg, #fffaf0 0%, #f5da92 56%, #c8943a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.pass-month {
+  font-family: var(--font-manrope);
+  font-size: 0.44rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #f7e6be;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.pass-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.pass-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pass-title-row .pillar-gem {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+.pass-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #fff9ee;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pass-venue {
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  color: rgba(235, 226, 208, 0.88);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pass-time {
+  font-family: var(--font-manrope);
+  font-size: 0.48rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(244, 222, 168, 0.78);
+}
+.pass-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+.pass-actions .pillar-save {
+  margin-top: 0;
+  padding: 4px 8px;
+  font-size: 0.44rem;
+}
+.pass-arrow {
+  font-size: 0.92rem;
+  line-height: 1;
+  color: rgba(244, 222, 168, 0.72);
+  padding-inline-end: 3px;
+}
+
+@media (width >= 760px) {
+  .pass-date-badge {
+    min-width: 44px;
+    padding: 5px 5px;
+  }
+  .pass-day-num {
+    font-size: 1.28rem;
+  }
+  .pass-title {
+    font-size: 0.9rem;
+  }
+  .pass-venue {
+    font-size: 0.56rem;
+  }
+  .pass-time {
+    font-size: 0.42rem;
+  }
+}
+
+/* SECTION 2B: Astrolabe Split-Flap Glass Chronometer */
+.cal-integrated-countdown {
+  position: relative;
+  overflow: hidden;
+}
+.horo-astrolabe-svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240px;
+  height: 240px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.75;
+  z-index: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .horo-astrolabe-svg {
+    animation: astrolabeDrift 42s linear infinite;
+  }
+  @keyframes astrolabeDrift {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+}
+.ed-cd-stage {
+  position: relative;
+  z-index: 2;
+}
+.ed-cd-col {
+  position: relative;
+  overflow: hidden;
+  padding: 9px 2px 8px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(22, 50, 96, 0.72) 0%, rgba(8, 20, 44, 0.92) 50%, rgba(12, 28, 58, 0.96) 100%);
+  border: 1px solid rgba(242, 221, 176, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.24), 0 6px 14px rgba(2, 6, 16, 0.36);
+}
+.ed-cd-col::after {
+  content: '';
+  position: absolute;
+  inset-inline: 6%;
+  top: 48%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(242, 221, 176, 0.22), transparent);
+  pointer-events: none;
+}
+
+/* SECTION 3: Tactile Letterpress Cotton-Linen Stationery + Cartouche + Draped Wax Seal */
+.dear-family-section.ivory-couture-letter {
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(168, 126, 48, 0.028) 0 1px,
+      transparent 1px 9px
+    ),
+    radial-gradient(85% 60% at 50% 42%, rgba(255, 253, 246, 0.92) 0%, rgba(241, 230, 210, 0) 72%),
+    linear-gradient(180deg, #faf4e8 0%, #f5ecdc 54%, #f1e6d2 100%);
+}
+.dear-family-section.ivory-couture-letter .dear-letter-frame {
+  padding-bottom: 32px;
+  margin-bottom: 18px;
+}
+.dear-family-section.ivory-couture-letter .dear-couple-flourish {
+  padding: 10px 12px;
+  margin: 12px auto 14px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(246, 236, 214, 0.62) 0%, rgba(255, 253, 248, 0.9) 100%);
+  border: 1px solid rgba(168, 126, 48, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.letter-wax-seal-ribbon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 14px auto -48px;
+  z-index: 4;
+}
+.wax-tail {
+  position: absolute;
+  top: 24px;
+  width: 14px;
+  height: 30px;
+  background: linear-gradient(180deg, #163264 0%, #0a1a38 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  box-shadow: 0 4px 10px rgba(8, 18, 38, 0.32);
+}
+.wax-tail.left {
+  left: 5px;
+  transform: rotate(14deg);
+}
+.wax-tail.right {
+  right: 5px;
+  transform: rotate(-14deg);
+}
+.letter-wax-seal-ribbon .letter-wax-stamp {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  width: 48px;
+  height: 48px;
+}
+
+/* SECTION 4: Arched Mughal Jewel Pavilion Card + Illuminated Glass Milestone Pills */
+.evening-royal-card {
+  border-radius: 76px 76px 20px 20px;
+  padding: 3.5px;
+}
+.evening-card-inner {
+  border-radius: 72px 72px 17px 17px;
+  padding-top: 28px;
+}
+.evening-card-inner .ec-corner.tl,
+.evening-card-inner .ec-corner.tr {
+  opacity: 0;
+}
+.evening-crest-ring {
+  width: 72px;
+  height: 72px;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.6),
+    0 0 0 4px rgba(242, 221, 176, 0.12),
+    0 0 26px var(--theme-glow);
+}
+.evening-itinerary {
+  gap: 9px;
+}
+.evening-step-body {
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(242, 221, 176, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.12);
+}
+.evening-step-marker {
+  padding-top: 13px;
+}
+.evening-itinerary-rail {
+  top: 18px;
+  bottom: 18px;
+}
+
+/* SECTION 5: Starlit Arched Sapphire Dome Sanctuary */
+.signoff-sanctuary {
+  border-radius: 108px 108px 22px 22px;
+  padding: 34px 20px 24px;
+  box-shadow:
+    0 24px 52px rgba(2, 6, 16, 0.72),
+    0 0 38px rgba(102, 162, 240, 0.18),
+    inset 0 0 0 5px rgba(242, 221, 176, 0.06),
+    inset 0 0 0 6px rgba(242, 221, 176, 0.18);
+}
+.signoff-sanctuary .ec-corner.tl,
+.signoff-sanctuary .ec-corner.tr {
+  opacity: 0;
+}
+.signoff-sanctuary::before {
+  content: '✦';
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #f7e6be;
+  font-size: 0.72rem;
+  text-shadow: 0 0 12px rgba(247, 230, 190, 0.85);
+}
+.signoff-section .brand {
+  opacity: 0.82;
+  letter-spacing: 0.24em;
+}
+
+/* Polish: Hero Plaque fits neatly inside Mughal Mehrab Arch + Urdu Nastaliq generous breathing room */
+.hero-details-plaque {
+  max-width: min(268px, calc(100% - 26px));
+}
+.card.lang-ur .section-title,
+.card.lang-ur .countdown-script-title,
+.card.lang-ur .evenings-title,
+.card.lang-ur .evening-royal-name {
+  line-height: 1.55 !important;
+  padding-block: 4px 6px;
+}
+.card.lang-ur .countdown-lanterns-section.cal-integrated-countdown {
+  padding-bottom: 42px;
+}
+
+/* Final Polish: Unclipped ribbon titles on compact phones + RTL-aligned evening timeline rail */
+.pass-title {
+  font-size: 0.92rem;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+.evening-itinerary[dir='rtl'] .evening-itinerary-rail {
+  left: auto;
+  right: 8.5px;
+}
+.evening-itinerary[dir='rtl'] {
+  padding-left: 0;
+  padding-right: 2px;
+  text-align: right;
+}
+
+
+/* ==========================================================================
+   ULTRA-DETAILED 3D PAINTED ROYAL SILK ENVELOPE GATE & ALL-NEW VISUAL SUITE
+   ========================================================================== */
+
+/* 1. High-Art 3D Royal Silk & 24k Gold Filigree Envelope Gate */
+.royal-envelope-3d {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  perspective: 1450px;
+  perspective-origin: 50% 42%;
+  overflow: hidden;
+  background: #061024;
+  transition: opacity 0.95s var(--ease-out-quart), visibility 0.95s ease;
+}
+
+.env-cavity-back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 245, 212, 0.08) 0 1px,
+      transparent 1px 16px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 245, 212, 0.08) 0 1px,
+      transparent 1px 16px
+    ),
+    radial-gradient(circle at 50% 34%, #d5a94e 0%, #7d5818 46%, #0c1d3e 86%);
+  opacity: 0.95;
+}
+
+/* Rising Embossed Ivory Silk Invitation Folio inside the Envelope */
+.env-rising-folio {
+  position: absolute;
+  inset-inline: 8%;
+  top: 22%;
+  bottom: 14%;
+  z-index: 2;
+  border-radius: 14px;
+  padding: 6px;
+  background: linear-gradient(145deg, #fff9e6 0%, #e6c06a 45%, #fff5d6 100%);
+  box-shadow: 0 16px 40px rgba(2, 6, 16, 0.72);
+  transform: translate3d(0, 14%, 0) scale(0.95);
+  opacity: 0;
+  transition:
+    transform 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.42s,
+    opacity 0.65s ease 0.32s;
+}
+.entrance.opening .env-rising-folio {
+  opacity: 1;
+  transform: translate3d(0, -28%, 0) scale(1.02);
+}
+.env-folio-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fffefb 0%, #f5ecdc 100%);
+  border: 1px solid rgba(168, 126, 48, 0.55);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  gap: 6px;
+}
+.env-folio-bismillah {
+  font-family: var(--font-arabic);
+  font-size: 1rem;
+  color: #8a6018;
+  margin-top: 4px;
+}
+.env-folio-kicker {
+  font-family: var(--font-manrope);
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #7c5819;
+}
+.env-folio-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.24rem;
+  line-height: 1.2;
+  color: #0d2042;
+}
+.env-folio-date {
+  font-family: var(--font-manrope);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #536280;
+}
+
+/* Folded Velvet Silk Pocket (Left, Right, Bottom with Studio Crease Lighting) */
+.env-pocket-body {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  transition: transform 1.25s var(--ease-out-expo) 0.95s, opacity 0.9s ease 1.15s;
+}
+.entrance.opening .env-pocket-body {
+  transform: translate3d(0, 14%, 0);
+  opacity: 0;
+}
+.env-silk-tex {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.env-silk-tex.pocket-left {
+  clip-path: polygon(0 0, 50% 48.2%, 0 97%);
+  object-position: left center;
+  filter: brightness(0.92) contrast(1.06) saturate(1.08);
+}
+.env-silk-tex.pocket-right {
+  clip-path: polygon(100% 0, 50% 48.2%, 100% 97%);
+  object-position: right center;
+  filter: brightness(0.84) contrast(1.08) saturate(1.08);
+}
+.env-pocket-bottom-panel {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 97%, 50% 48.2%, 100% 97%, 100% 100%, 0 100%);
+  filter: drop-shadow(0 -8px 18px rgba(2, 6, 16, 0.72));
+}
+.env-silk-tex.pocket-bottom {
+  object-position: center bottom;
+  filter: brightness(0.98) contrast(1.08) saturate(1.1);
+}
+.env-pocket-filigree-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(2, 6, 16, 0.78));
+}
+
+/* 3D Unfolding Top Triangular Silk Flap with Realistic Cast Shadow & 24k Gold Lining */
+.env-flap-3d-wrap {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 50%;
+  z-index: 4;
+  perspective: 1450px;
+  filter: drop-shadow(0 16px 24px rgba(1, 4, 12, 0.92));
+  transition: opacity 0.85s ease 1.15s;
+}
+.entrance.opening .env-flap-3d-wrap {
+  opacity: 0;
+}
+.env-flap-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 1.25s cubic-bezier(0.32, 0.72, 0, 1) 0.12s;
+}
+.entrance.opening .env-flap-3d {
+  transform: rotateX(174deg);
+}
+.env-flap-front,
+.env-flap-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  clip-path: polygon(0 0, 100% 0, 50% 98%);
+}
+.env-flap-front {
+  background: #0d1f42;
+}
+.env-silk-tex.flap-art {
+  object-position: center top;
+  filter: brightness(1.04) contrast(1.08) saturate(1.12);
+}
+.env-flap-filigree-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(2, 6, 16, 0.75));
+}
+.env-flap-back {
+  transform: rotateX(180deg);
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 250, 232, 0.16) 0 1px,
+      transparent 1px 12px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 250, 232, 0.16) 0 1px,
+      transparent 1px 12px
+    ),
+    linear-gradient(180deg, #f9e6ad 0%, #d4a442 52%, #9a6e1d 100%);
+}
+
+/* Sculpted Organic Scalloped Antique Gold Wax Seal Medallion at V-Flap Apex */
+.doors-seal-wrap {
+  top: 48.5% !important;
+}
+.doors-seal-medallion.wax-sculpted {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.wax-scallop-svg {
+  position: absolute;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  z-index: 0;
+  filter:
+    drop-shadow(0 12px 24px rgba(1, 4, 12, 0.85))
+    drop-shadow(0 0 22px rgba(242, 206, 118, 0.36));
+  pointer-events: none;
+}
+.doors-seal-medallion.wax-sculpted::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, rgba(25, 56, 110, 0.92) 0%, rgba(10, 24, 52, 0.96) 72%, rgba(5, 13, 30, 0.99) 100%);
+  border: 1.5px solid rgba(255, 246, 214, 0.84);
+  box-shadow:
+    inset 0 2px 10px rgba(255, 244, 206, 0.3),
+    0 0 0 2px rgba(154, 108, 24, 0.72);
+  z-index: 1;
+  pointer-events: none;
+}
+.doors-seal-medallion.wax-sculpted .seal-orbit,
+.doors-seal-medallion.wax-sculpted .seal-orbit-inner,
+.doors-seal-medallion.wax-sculpted .seal-monogram,
+.doors-seal-medallion.wax-sculpted .seal-caption {
+  position: relative;
+  z-index: 2;
+}
+.doors-seal-medallion.wax-sculpted .seal-orbit {
+  position: absolute;
+  inset: -16px;
+}
+.doors-seal-medallion.wax-sculpted .seal-orbit-inner {
+  position: absolute;
+  inset: 8px;
+}
+
+/* 2. Bespoke Illuminated Mughal Sapphire & 24k Gold Archway Hero (True Color!) */
+.entrance .night.hero-arch-canvas {
+  object-fit: cover;
+  object-position: center center;
+  filter: brightness(0.86) contrast(1.05) saturate(1.06) !important;
+}
+.entrance.opening .night.hero-arch-canvas {
+  filter: brightness(0.94) contrast(1.05) saturate(1.08) !important;
+}
+.awake.entrance .night.hero-arch-canvas,
+.awake .night.hero-arch-canvas {
+  filter: brightness(0.98) contrast(1.05) saturate(1.08) !important;
+}
+/* Let the hand-painted gold cusped arch of royal-sapphire-arch.webp shine cleanly without double SVG strokes */
+.hero-mehrab-svg {
+  display: none;
+}
+.hero-royal-frame {
+  border-color: transparent;
+}
+.hf-corner {
+  opacity: 0;
+}
+.hero-vignette {
+  background: radial-gradient(66% 58% at 50% 48%, rgba(8, 19, 42, 0.32) 0%, rgba(7, 16, 36, 0.14) 68%, rgba(5, 12, 28, 0.42) 100%);
+}
+.entrance .hero {
+  padding: 12% 34px 20%;
+}
+.entrance .hero:before {
+  background: radial-gradient(68% 48% at 50% 48%, rgba(7, 17, 38, 0.56) 0%, rgba(7, 17, 38, 0.24) 58%, transparent 88%);
+}
+@media (width >= 760px) {
+  .entrance .hero {
+    padding: 13% 28px 20%;
+  }
+}
+
+/* 3. Crisp True-Color New Hanging Lanterns, Divider & Ceremony Medallions */
+.dear-family-section .hanging-ornaments img,
+.evenings-hanging-left,
+.evenings-hanging-right {
+  filter: drop-shadow(0 6px 14px rgba(2, 6, 16, 0.45)) !important;
+  opacity: 0.92 !important;
+}
+.dear-family-section.ivory-couture-letter .hanging-ornaments img {
+  opacity: 0.88 !important;
+  filter: drop-shadow(0 4px 10px rgba(13, 30, 62, 0.22)) !important;
+}
+.divider,
+.evenings-divider {
+  filter: drop-shadow(0 2px 8px rgba(2, 6, 16, 0.42)) !important;
+}
+.dear-family-section.ivory-couture-letter .divider {
+  filter: brightness(0.86) contrast(1.08) !important;
+}
+
+/* 4. Closing Sanctuary Backdrop (True-Color Royal Sapphire Floral Silk) */
+.signoff-section .signoff-bg {
+  opacity: 0.64 !important;
+  filter: brightness(0.84) contrast(1.06) saturate(1.08) !important;
+}
+
+
+/* ==========================================================================
+   SEAMLESS SINGLE-OBJECT ENVELOPE UNWRAP CHOREOGRAPHY (MATCHING SUITE!)
+   ========================================================================== */
+
+/* Transparent envelope container so the REAL Hero Card sits physically inside the pocket */
+.royal-envelope-3d {
+  background: transparent !important;
+  transition: opacity 0.45s ease 0.05s, visibility 0.45s ease 0.05s !important;
+}
+
+/* The REAL Hero Card nestled physically inside the velvet envelope pocket -> glides smoothly to 100% full-bleed! */
+.entrance .night.hero-arch-canvas {
+  transform: scale(0.86) translate3d(0, 6%, 0) !important;
+  border-radius: 16px;
+  box-shadow:
+    0 22px 54px rgba(1, 4, 12, 0.88),
+    0 0 0 1.5px rgba(244, 218, 146, 0.62);
+  transition:
+    transform 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.48s,
+    border-radius 1.1s ease 0.85s,
+    box-shadow 1.1s ease 0.85s,
+    filter 1.35s ease 0.35s !important;
+  filter: brightness(0.76) contrast(1.06) saturate(1.06) !important;
+}
+
+.entrance.opening .night.hero-arch-canvas,
+.entrance.awake .night.hero-arch-canvas,
+.entrance.revealed .night.hero-arch-canvas {
+  transform: scale(1) translate3d(0, 0, 0) !important;
+  border-radius: 0;
+  box-shadow: none;
+  filter: brightness(0.98) contrast(1.05) saturate(1.08) !important;
+}
+
+/* Disable courtyard zoom breath so the painted archway border never shifts or clips after arriving */
+.awake.entrance .night.hero-arch-canvas,
+.awake .night.hero-arch-canvas {
+  animation: none !important;
+}
+
+/* Matching royal sapphire-and-gold envelope panels crafted from the EXACT same stationery art */
+.env-pocket-left-panel,
+.env-pocket-right-panel,
+.env-pocket-bottom-panel {
+  position: absolute;
+  inset: 0;
+}
+.env-pocket-left-panel {
+  clip-path: polygon(0 0, 50% 48.2%, 0 97%);
+  filter: drop-shadow(4px 0 12px rgba(2, 6, 16, 0.65));
+}
+.env-pocket-right-panel {
+  clip-path: polygon(100% 0, 50% 48.2%, 100% 97%);
+  filter: drop-shadow(-4px 0 12px rgba(2, 6, 16, 0.65));
+}
+.env-pocket-bottom-panel {
+  clip-path: polygon(0 97%, 50% 48.2%, 100% 97%, 100% 100%, 0 100%);
+  filter: drop-shadow(0 -10px 20px rgba(2, 6, 16, 0.8));
+}
+.env-silk-tex.pocket-left {
+  clip-path: none;
+  object-position: left center;
+  filter: brightness(0.76) contrast(1.08) saturate(1.04);
+}
+.env-silk-tex.pocket-right {
+  clip-path: none;
+  object-position: right center;
+  filter: brightness(0.68) contrast(1.1) saturate(1.04);
+}
+.env-silk-tex.pocket-bottom {
+  object-position: center bottom;
+  filter: brightness(0.84) contrast(1.08) saturate(1.06);
+}
+.env-silk-tex.flap-art {
+  object-position: center top;
+  filter: brightness(0.88) contrast(1.08) saturate(1.08);
+}
+
+/* Smooth physical unwrap: flap folds up in 3D & glides off top, pocket glides smoothly off bottom! */
+.env-pocket-body {
+  transition:
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.56s,
+    opacity 0.55s ease 1.3s !important;
+}
+.entrance.opening .env-pocket-body {
+  transform: translate3d(0, 108%, 0) !important;
+  opacity: 0 !important;
+}
+
+.env-flap-3d-wrap {
+  transition:
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.72s,
+    opacity 0.5s ease 1.3s !important;
+}
+.entrance.opening .env-flap-3d-wrap {
+  transform: translate3d(0, -108%, 0) !important;
+  opacity: 0 !important;
+}
+
+.env-flap-3d {
+  transition: transform 0.95s cubic-bezier(0.32, 0.72, 0, 1) 0.1s !important;
+}
+.entrance.opening .env-flap-3d {
+  transform: rotateX(176deg) !important;
+}
+
+/* Keep wax seal & copy dissolving crisply on Beat 1 before the pocket glides away */
+.entrance.opening .doors-header-block {
+  transition: opacity 0.42s ease, transform 0.5s var(--ease-out-quart) !important;
+}
+.entrance.opening .doors-prompt-box {
+  transition: opacity 0.42s ease, transform 0.5s var(--ease-out-quart) !important;
+}
+.entrance.opening .doors-seal-wrap {
+  transition: opacity 0.48s ease, transform 0.62s var(--ease-out-expo) !important;
+  transform: translate(-50%, -50%) scale(1.26) !important;
+}
+
+/* Gentler golden sheen bloom (never washes out the emerging card!) */
+.entrance.climax .palace-bloom-flash {
+  opacity: 0.24 !important;
+}
+
+/* Reduced motion: clean instant cross-reveal without 3D sliding */
+@media (prefers-reduced-motion: reduce) {
+  .entrance .night.hero-arch-canvas {
+    transform: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transition: opacity 0.35s ease !important;
+  }
+  .entrance.opening .env-pocket-body,
+  .entrance.opening .env-flap-3d-wrap,
+  .entrance.opening .env-flap-3d {
+    transform: none !important;
+    opacity: 0 !important;
+    transition: opacity 0.35s ease !important;
+  }
+}
+
+
+/* ==========================================================================
+   V2 UPGRADE: TRUE SINGLE-CARD ENVELOPE PULL-OUT + COUTURE SAVE-THE-DATES
+   ========================================================================== */
+
+/* 1. Single Physical Printed Card Tucked Inside Envelope -> Pulls Up & Expands to Full Screen */
+.hero-physical-card {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  transform: scale(0.83) translate3d(0, 11%, 0);
+  border-radius: 16px;
+  box-shadow:
+    0 24px 62px rgba(1, 4, 12, 0.92),
+    0 0 0 1.5px rgba(246, 224, 164, 0.68),
+    inset 0 1px 0 rgba(255, 248, 224, 0.35);
+  will-change: transform, border-radius;
+}
+
+/* Override older .night transform so the wrapper itself carries the physical 3D pull-out */
+.hero-physical-card .night.hero-arch-canvas {
+  transform: scale(1) translate3d(0, 0, 0) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: brightness(0.96) contrast(1.05) saturate(1.07) !important;
+  transition: none !important;
+}
+
+/* Typography is ALREADY printed on the physical card inside the envelope (never blank!) */
+.hero-physical-card .hero {
+  z-index: 3;
+  pointer-events: none;
+}
+.hero-physical-card .hero:before {
+  opacity: 1 !important;
+}
+.hero-physical-card .h-item {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+.hero-physical-card .hero-crest-svg .crest-path {
+  stroke-dashoffset: 0 !important;
+}
+.hero-physical-card .hero-crest-svg .crest-jewel {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+.hero-physical-card .hero-royal-name.family-name {
+  filter: drop-shadow(0 4px 14px rgba(4, 10, 24, 0.92)) drop-shadow(0 0 22px rgba(242, 206, 126, 0.3)) !important;
+}
+
+/* Two-stage physical pull-out animation: draw upward out of pocket -> glide smoothly to 100% full-bleed */
+@keyframes heroDrawFromEnvelope {
+  0% {
+    transform: scale(0.83) translate3d(0, 11%, 0);
+    border-radius: 16px;
+    box-shadow:
+      0 24px 62px rgba(1, 4, 12, 0.92),
+      0 0 0 1.5px rgba(246, 224, 164, 0.68);
+  }
+  38% {
+    transform: scale(0.89) translate3d(0, -4.5%, 0);
+    border-radius: 14px;
+    box-shadow:
+      0 28px 66px rgba(1, 4, 12, 0.85),
+      0 0 0 1.5px rgba(248, 228, 172, 0.78);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+.entrance.opening .hero-physical-card {
+  animation: heroDrawFromEnvelope 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.36s forwards;
+}
+
+.entrance.revealed .hero-physical-card {
+  animation: none;
+  transform: scale(1) translate3d(0, 0, 0);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Specular gold catchlight sweep across the inner brushed 24k gold foil flap lining as it unfolds */
+.env-flap-back {
+  overflow: hidden;
+}
+.env-flap-back::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(115deg, transparent 28%, rgba(255, 252, 236, 0.56) 50%, transparent 72%);
+  transform: translateX(-110%);
+  transition: transform 0.95s ease 0.22s;
+}
+.entrance.opening .env-flap-back::after {
+  transform: translateX(115%);
+}
+
+/* Synchronize envelope flap & pocket gliding cleanly away while the card pulls upward */
+.env-flap-3d {
+  transition: transform 0.86s cubic-bezier(0.28, 0.78, 0.14, 1) 0.08s !important;
+}
+.entrance.opening .env-flap-3d {
+  transform: rotateX(178deg) !important;
+}
+.env-flap-3d-wrap {
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.68s,
+    opacity 0.45s ease 1.25s !important;
+}
+.env-pocket-body {
+  transition:
+    transform 1.08s cubic-bezier(0.22, 1, 0.36, 1) 0.58s,
+    opacity 0.48s ease 1.28s !important;
+}
+.entrance.opening .doors-seal-wrap {
+  transition: opacity 0.38s ease, transform 0.52s var(--ease-out-expo) !important;
+  transform: translate(-50%, -50%) scale(1.36) rotate(12deg) !important;
+}
+.entrance.opening .doors-header-block,
+.entrance.opening .doors-prompt-box {
+  transition: opacity 0.34s ease, transform 0.44s var(--ease-out-quart) !important;
+}
+.entrance.climax .palace-bloom-flash {
+  opacity: 0.16 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-physical-card {
+    transform: scale(1) translate3d(0, 0, 0) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+}
+
+/* 2. UPGRADED SECTION 2: Sculpted Mughal Arch Pavilion + Jewel-Lit Passes + Pure Sapphire Chronometer */
+.cal-upper-stage {
+  background:
+    radial-gradient(75% 48% at 50% 18%, rgba(44, 92, 168, 0.28) 0%, transparent 72%),
+    linear-gradient(180deg, #0d2144 0%, #08152e 60%, #061024 100%) !important;
+  padding-bottom: 18px;
+}
+
+/* Sculpted Mughal Arch Pavilion Frame (replaces flat thick beige rectangle) */
+.royal-cal-stand {
+  padding: 1.5px !important;
+  border-radius: 88px 88px 22px 22px !important;
+  background: linear-gradient(160deg, rgba(255, 244, 206, 0.85) 0%, rgba(196, 148, 58, 0.32) 48%, rgba(246, 224, 164, 0.78) 100%) !important;
+  box-shadow:
+    0 24px 54px rgba(2, 6, 16, 0.78),
+    0 0 38px rgba(84, 142, 224, 0.2) !important;
+}
+.royal-cal-deck {
+  border-radius: 86px 86px 20px 20px !important;
+  background: #061024 !important;
+}
+.royal-cal-page {
+  border-radius: 86px 86px 20px 20px !important;
+  padding: 26px 13px 18px !important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23f2ddb0' stroke-opacity='.055' stroke-width='.7'%3E%3Cpath d='M28 4 L34 22 L52 28 L34 34 L28 52 L22 34 L4 28 L22 22 Z'/%3E%3Ccircle cx='28' cy='28' r='3'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(75% 44% at 50% 8%, rgba(36, 78, 148, 0.62) 0%, rgba(11, 26, 54, 0.96) 54%, rgba(6, 15, 34, 0.99) 100%) !important;
+  border: 1px solid rgba(246, 224, 164, 0.24) !important;
+  box-shadow:
+    inset 0 0 0 5px rgba(6, 15, 34, 0.55),
+    inset 0 0 0 6px rgba(242, 221, 176, 0.14) !important;
+}
+.royal-cal-page .ec-corner.tl,
+.royal-cal-page .ec-corner.tr {
+  opacity: 0;
+}
+
+/* Jewel-Lit Royal Ceremony Passes with Mini Arch Date Seals & Gold Ticket-Stub Seam */
+.date-ribbons-stack {
+  gap: 10px;
+  margin-top: 16px;
+}
+.date-pass-ribbon {
+  gap: 11px;
+  padding: 10px 11px 10px 10px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(16, 38, 76, 0.88) 0%, rgba(8, 20, 44, 0.96) 100%);
+  border: 1px solid rgba(242, 221, 176, 0.26);
+  box-shadow:
+    0 12px 26px rgba(2, 6, 16, 0.48),
+    inset 0 1px 0 rgba(255, 248, 224, 0.18);
+}
+.date-pass-ribbon[data-fn-theme='mehndi'] {
+  background:
+    radial-gradient(65% 120% at 8% 50%, rgba(42, 168, 118, 0.2) 0%, transparent 64%),
+    linear-gradient(135deg, rgba(14, 44, 42, 0.88) 0%, rgba(8, 22, 38, 0.96) 100%);
+  border-color: rgba(110, 214, 168, 0.34);
+}
+.date-pass-ribbon[data-fn-theme='baraat'] {
+  background:
+    radial-gradient(75% 125% at 10% 50%, rgba(214, 154, 62, 0.24) 0%, transparent 66%),
+    linear-gradient(135deg, rgba(44, 24, 52, 0.92) 0%, rgba(13, 25, 52, 0.97) 100%);
+  border-color: rgba(248, 224, 158, 0.64);
+  box-shadow:
+    0 14px 32px rgba(2, 6, 16, 0.58),
+    0 0 22px rgba(242, 206, 122, 0.18),
+    inset 0 1px 0 rgba(255, 248, 224, 0.32);
+}
+.date-pass-ribbon[data-fn-theme='walima'] {
+  background:
+    radial-gradient(65% 120% at 8% 50%, rgba(92, 156, 236, 0.22) 0%, transparent 64%),
+    linear-gradient(135deg, rgba(16, 40, 82, 0.9) 0%, rgba(8, 20, 46, 0.97) 100%);
+  border-color: rgba(162, 204, 250, 0.36);
+}
+.date-pass-ribbon::before {
+  display: none;
+}
+
+/* Sculpted Mini Mughal Arch Date Medallion + Dotted Gold Ticket Seam */
+.pass-date-badge {
+  position: relative;
+  min-width: 52px;
+  padding: 8px 6px 6px;
+  border-radius: 26px 26px 10px 10px;
+  background: linear-gradient(180deg, rgba(14, 34, 70, 0.94) 0%, rgba(6, 14, 32, 0.98) 100%);
+  border: 1px solid rgba(244, 220, 162, 0.5);
+  box-shadow:
+    0 4px 12px rgba(2, 6, 16, 0.5),
+    inset 0 1px 0 rgba(255, 248, 224, 0.28);
+}
+.pass-date-badge::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 3.5px;
+  height: 3.5px;
+  transform: translateX(-50%) rotate(45deg);
+  background: #f6e4b4;
+}
+.pass-info {
+  padding-inline-start: 10px;
+  border-inline-start: 1px dashed rgba(242, 221, 176, 0.28);
+  gap: 3px;
+}
+.pass-title {
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+}
+.pass-venue {
+  color: rgba(235, 228, 214, 0.9);
+}
+.pass-actions .pillar-save {
+  background: linear-gradient(135deg, rgba(246, 224, 164, 0.2) 0%, rgba(196, 148, 58, 0.22) 100%);
+  border: 1px solid rgba(246, 224, 164, 0.58);
+  color: #fff3d2;
+  padding: 4px 9px;
+  box-shadow: 0 3px 10px rgba(2, 6, 16, 0.35);
+}
+.date-pass-ribbon.is-crown .pillar-save {
+  background: linear-gradient(135deg, #fff5d4 0%, #e7be62 100%);
+  border-color: #fff7dd;
+  color: #140b02;
+}
+.cal-tap-hint {
+  margin-top: 13px;
+  color: rgba(242, 228, 198, 0.78);
+}
+
+/* Fix Leftover Reddish-Maroon Band in Countdown -> Pure Celestial Imperial Sapphire & Gold! */
+.countdown-lanterns-section.cal-integrated-countdown {
+  background:
+    radial-gradient(72% 58% at 50% 42%, rgba(44, 96, 178, 0.24) 0%, transparent 70%),
+    linear-gradient(180deg, #061024 0%, #091834 52%, #061024 100%) !important;
+  padding: 16px 16px 56px !important;
+}
+.horo-astrolabe-svg {
+  opacity: 0.55;
+  width: 260px;
+  height: 260px;
+}
+.ed-cd-band {
+  padding: 13px 10px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(16, 38, 78, 0.78) 0%, rgba(7, 17, 38, 0.94) 100%);
+  border: 1px solid rgba(246, 224, 164, 0.38);
+  box-shadow:
+    0 18px 38px rgba(2, 6, 16, 0.6),
+    0 0 28px rgba(102, 162, 240, 0.14),
+    inset 0 1px 0 rgba(255, 248, 224, 0.26);
+}
+.ed-cd-col {
+  background: linear-gradient(180deg, rgba(26, 58, 112, 0.74) 0%, rgba(8, 20, 44, 0.94) 50%, rgba(12, 30, 62, 0.96) 100%);
+  border-color: rgba(246, 224, 164, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.32),
+    0 8px 16px rgba(2, 6, 16, 0.42);
+}
+.ed-cd-col::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24%;
+  right: 24%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #fff4cc, transparent);
+}
+.ed-cd-note {
+  margin-top: 15px;
+  color: rgba(242, 228, 198, 0.86);
+}
+
+
+/* ==========================================================================
+   V3 UPGRADE: CINEMATIC 3D ENVELOPE CHOREOGRAPHY + ELEVATED "THE EVENINGS"
+   ========================================================================== */
+
+/* 1. Cinematic 3D Perspective Pull-Out, Wax-Seal Detent & Gilded Arrival Sheen */
+.entrance {
+  perspective: 1450px;
+  perspective-origin: 50% 48%;
+}
+
+/* Luminous golden candlelight leaking along the V-flap seam right as the seal breaks */
+.env-flap-light-leak {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: radial-gradient(62% 38% at 50% 94%, rgba(255, 240, 184, 0.92) 0%, rgba(232, 184, 78, 0.36) 44%, transparent 76%);
+}
+
+@keyframes seamLightIgnition {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  28% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.24);
+  }
+}
+
+.entrance.opening .env-flap-light-leak {
+  animation: seamLightIgnition 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards;
+}
+
+/* Tactile detent-press -> spring-release pop on the sculpted 3D gold wax seal */
+@keyframes waxSealUnlock {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.91) rotate(-3deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.44) rotate(14deg);
+  }
+}
+
+.entrance.opening .doors-seal-wrap {
+  animation: waxSealUnlock 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+/* True 3D Depth Pull-Out: card lifts out of velvet pocket with subtle forward tilt -> lands full-bleed */
+@keyframes heroDrawFromEnvelopeV3 {
+  0% {
+    transform: translate3d(0, 10%, -85px) rotateX(6deg) scale(0.84);
+    border-radius: 16px;
+    box-shadow:
+      0 26px 64px rgba(1, 4, 12, 0.94),
+      0 0 0 1.5px rgba(246, 224, 164, 0.68);
+  }
+  42% {
+    transform: translate3d(0, -3.5%, -24px) rotateX(2.2deg) scale(0.91);
+    border-radius: 13px;
+    box-shadow:
+      0 30px 70px rgba(1, 4, 12, 0.86),
+      0 0 0 1.5px rgba(255, 242, 196, 0.82);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+.hero-physical-card {
+  transform: translate3d(0, 10%, -85px) rotateX(6deg) scale(0.84);
+  transform-style: preserve-3d;
+}
+
+.entrance.opening .hero-physical-card {
+  animation: heroDrawFromEnvelopeV3 1.56s cubic-bezier(0.18, 0.88, 0.24, 1) 0.38s forwards !important;
+}
+
+/* Velvet pocket peels smoothly downward with subtle 3D tilt away from emerging card */
+.entrance.opening .env-pocket-body {
+  transform: translate3d(0, 110%, -45px) rotateX(-8deg) !important;
+  opacity: 0 !important;
+  transition:
+    transform 1.18s cubic-bezier(0.22, 1, 0.36, 1) 0.62s,
+    opacity 0.52s ease 1.38s !important;
+}
+
+/* Diagonal 24k Gold-Foil Arrival Sheen sweeping silently across the arrived Hero Card */
+.hero-physical-card::after {
+  content: '';
+  position: absolute;
+  inset: -15%;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    114deg,
+    transparent 34%,
+    rgba(255, 246, 214, 0.14) 47%,
+    rgba(255, 250, 232, 0.28) 50%,
+    rgba(255, 246, 214, 0.14) 53%,
+    transparent 66%
+  );
+  transform: translateX(-125%);
+}
+
+@keyframes heroArrivalSheen {
+  0% {
+    opacity: 0;
+    transform: translateX(-115%);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(125%);
+  }
+}
+
+.entrance.opening .hero-physical-card::after {
+  animation: heroArrivalSheen 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1.38s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrance.opening .doors-seal-wrap,
+  .entrance.opening .env-flap-light-leak,
+  .entrance.opening .hero-physical-card::after {
+    animation: none !important;
+  }
+  .entrance.opening .doors-seal-wrap {
+    opacity: 0 !important;
+  }
+}
+
+/* 2. ELEVATED "THE EVENINGS" PAVILION, HARMONIZED TABS & CONCIERGE SUITE */
+.three-evenings-section {
+  padding-bottom: 62px !important;
+}
+
+/* Harmonized Smoked-Glass Tab Bar (blends with emerald / ruby / sapphire!) */
+.evening-tabs {
+  background: rgba(6, 12, 16, 0.42) !important;
+  border: 1px solid rgba(242, 221, 176, 0.28) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 5px;
+  gap: 5px;
+}
+.evening-tab-pill {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(242, 221, 176, 0.14) !important;
+  color: rgba(246, 238, 222, 0.88);
+}
+.evening-tab-pill:hover {
+  background: rgba(255, 255, 255, 0.11) !important;
+  border-color: rgba(246, 224, 164, 0.48) !important;
+}
+.evening-tab-pill.active,
+.evening-tab-pill[aria-selected='true'] {
+  color: #160c03 !important;
+  background: linear-gradient(135deg, #fff8dc 0%, var(--theme-accent) 52%, var(--theme-accent-strong) 100%) !important;
+  border-color: #fff6d4 !important;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.38),
+    0 0 18px rgba(244, 212, 126, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+}
+/* Remove harsh dark stripe inside the gold pill; keep crisp gold accent dot & forced-colors border */
+.evening-tab-pill[aria-selected='true']::after {
+  border-block-end: 0 !important;
+  inset-inline: 50%;
+  inset-block-end: 3px;
+  width: 4px;
+  height: 4px;
+  transform: translateX(-50%) rotate(45deg);
+  background: rgba(28, 14, 3, 0.62);
+}
+
+/* Razor-Thin 1.5px Liquid-Gold Arch Pavilion Card + Subtle Etched Starlight Lattice */
+.evening-royal-card {
+  padding: 1.5px !important;
+  border-radius: 86px 86px 22px 22px !important;
+  background: linear-gradient(160deg, rgba(255, 246, 214, 0.86) 0%, rgba(196, 152, 66, 0.32) 48%, rgba(246, 224, 164, 0.78) 100%) !important;
+  box-shadow:
+    0 24px 52px rgba(3, 6, 10, 0.68),
+    0 0 38px var(--theme-glow) !important;
+}
+.evening-card-inner {
+  border-radius: 84px 84px 20px 20px !important;
+  padding: 28px 16px 22px !important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23f2ddb0' stroke-opacity='.055' stroke-width='.7'%3E%3Cpath d='M28 4 L34 22 L52 28 L34 34 L28 52 L22 34 L4 28 L22 22 Z'/%3E%3Ccircle cx='28' cy='28' r='3'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 50% 14%, var(--theme-card-top) 0%, var(--theme-card-mid) 56%, var(--theme-card-deep) 100%) !important;
+  border: 1px solid rgba(246, 224, 164, 0.24) !important;
+  box-shadow:
+    inset 0 0 0 5px rgba(0, 0, 0, 0.24),
+    inset 0 0 0 6px rgba(242, 221, 176, 0.12) !important;
+}
+.evening-crest-ring {
+  width: 76px;
+  height: 76px;
+  padding: 2.5px;
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.58),
+    0 0 0 5px rgba(244, 220, 162, 0.1),
+    0 0 32px var(--theme-glow) !important;
+}
+.evening-date-pill {
+  background: rgba(244, 220, 162, 0.12) !important;
+  border-color: rgba(246, 224, 164, 0.48) !important;
+  letter-spacing: 0.22em;
+}
+
+/* Sculpted Double-Chamber Venue & Timing Plaque */
+.evening-meta-list {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.42) 100%) !important;
+  border: 1px solid rgba(242, 221, 176, 0.28) !important;
+  border-radius: 14px !important;
+  padding: 12px 13px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.14);
+}
+.evening-meta-row:first-child {
+  padding-bottom: 9px;
+  border-bottom: 1px dashed rgba(242, 221, 176, 0.22) !important;
+}
+.evening-meta-row:first-child .evening-meta-val {
+  color: #fae6b4;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* Illuminated Frosted Jewel Timeline Milestones */
+.evening-step-body {
+  position: relative;
+  padding: 9px 12px !important;
+  border-radius: 13px !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
+  border: 1px solid rgba(242, 221, 176, 0.22) !important;
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 248, 224, 0.16) !important;
+}
+.evening-step-time {
+  background: linear-gradient(135deg, rgba(246, 224, 164, 0.22) 0%, rgba(196, 148, 58, 0.2) 100%) !important;
+  border-color: rgba(246, 224, 164, 0.5) !important;
+  color: #fff3d2 !important;
+}
+
+/* Symmetrical 2-Column Primary Actions + Companion Copy & Call Bar */
+.evening-actions-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px !important;
+  margin-top: 16px;
+}
+.evening-cal-btn,
+.evening-map-link {
+  width: 100%;
+  min-block-size: 36px !important;
+  padding: 8px 10px !important;
+}
+.rsvp-couture-bar {
+  margin-top: 12px !important;
+  padding-top: 12px !important;
+  gap: 10px !important;
+}
+.rsvp-wa-btn {
+  min-block-size: 38px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.rsvp-call-row {
+  gap: 8px !important;
+}
+.evening-copy-btn {
+  min-block-size: 26px !important;
+  padding: 4px 10px !important;
+  font-size: 0.48rem !important;
+  letter-spacing: 0.1em !important;
+}
+
+@media (forced-colors: active) {
+  .evening-tab-pill[aria-selected='true']::after {
+    width: auto;
+    height: auto;
+    inset-inline: 16%;
+    inset-block-end: 0;
+    transform: none;
+    background: transparent;
+    border-block-end: 3px solid Highlight !important;
+  }
+}
+
+
+/* ==========================================================================
+   V4 UNIFIED ROYAL MANUSCRIPT THEME & BUTTER-SMOOTH 60FPS GPU ENTRANCE
+   Every section shares Section 1's Imperial Sapphire & Antique Gold DNA
+   ========================================================================== */
+
+/* 1. Pure-GPU 60fps Butter-Smooth Single-Curve Envelope-to-Hero Transition */
+.entrance {
+  perspective: 1600px;
+  perspective-origin: 50% 48%;
+  background: #08142b;
+}
+
+/* Single continuous compositor transition (no repaint jank, no keyframe-to-revealed swap hitch!) */
+.hero-physical-card {
+  transform: scale(0.9) translate3d(0, 4.5%, 0) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  animation: none !important;
+  opacity: 0.92;
+  will-change: transform, opacity;
+  transition:
+    transform 1.42s cubic-bezier(0.16, 1, 0.3, 1) 0.22s,
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.14s !important;
+}
+
+.entrance.opening .hero-physical-card,
+.entrance.awake .hero-physical-card,
+.entrance.revealed .hero-physical-card {
+  animation: none !important;
+  transform: scale(1) translate3d(0, 0, 0) !important;
+  opacity: 1 !important;
+}
+
+/* Harmonized velvet shading over envelope folds so closed envelope & card feel 100% matched */
+.env-flap-3d {
+  transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1) 0.06s !important;
+  will-change: transform;
+}
+.entrance.opening .env-flap-3d {
+  transform: rotateX(176deg) !important;
+}
+.env-flap-3d-wrap {
+  will-change: transform, opacity;
+  transition:
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.56s,
+    opacity 0.52s ease 1.12s !important;
+}
+.entrance.opening .env-flap-3d-wrap {
+  transform: translate3d(0, -104%, 0) !important;
+  opacity: 0 !important;
+}
+.env-pocket-body {
+  will-change: transform, opacity;
+  transition:
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.44s,
+    opacity 0.52s ease 1.12s !important;
+}
+.entrance.opening .env-pocket-body {
+  transform: translate3d(0, 104%, 0) !important;
+  opacity: 0 !important;
+}
+
+/* Smooth detent-release wax seal & whisper-soft arrival sheen */
+@keyframes waxSealSmoothRelease {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.93);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.26);
+  }
+}
+.entrance.opening .doors-seal-wrap {
+  animation: waxSealSmoothRelease 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+.entrance.opening .hero-physical-card::after {
+  animation: heroArrivalSheen 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.08s forwards !important;
+}
+.entrance.climax .palace-bloom-flash {
+  opacity: 0.12 !important;
+}
+.entrance:after {
+  background: linear-gradient(to bottom, rgba(8, 19, 42, 0) 0%, rgba(9, 21, 45, 0.72) 56%, #0b1936 99%) !important;
+}
+.hero-to-dates-seam {
+  background: #0b1936 !important;
+}
+
+/* 2. UNIFIED DESIGN SYSTEM — ALL SECTIONS LOCKED TO SECTION 1'S SAPPHIRE & GOLD MANUSCRIPT */
+
+/* Keep outer desktop stage consistently Imperial Sapphire with subtle jewel aura accents */
+@media (width >= 760px) {
+  .demo-stage,
+  .demo-stage[data-stage-theme='mehndi'],
+  .demo-stage[data-stage-theme='baraat'],
+  .demo-stage[data-stage-theme='walima'] {
+    --stage-core: #10254a;
+    background: radial-gradient(66% 62% at 50% 42%, var(--stage-core) 0%, #081329 56%, #040914 100%) !important;
+  }
+  .demo-stage[data-stage-theme='mehndi'] {
+    --stage-aura: rgba(74, 186, 146, 0.2);
+  }
+  .demo-stage[data-stage-theme='baraat'] {
+    --stage-aura: rgba(232, 186, 102, 0.22);
+  }
+  .demo-stage[data-stage-theme='walima'] {
+    --stage-aura: rgba(114, 172, 246, 0.24);
+  }
+}
+
+/* Section 2: Save the Dates & Counting Down — Framed with Section 1's Mughal Floral Manuscript Border */
+.save-date-section,
+.save-date-section.unified-cal-countdown {
+  background: #09152d !important;
+}
+.cal-upper-stage {
+  background:
+    radial-gradient(75% 48% at 50% 22%, rgba(36, 78, 148, 0.22) 0%, transparent 72%),
+    linear-gradient(180deg, #0b1936 0%, #09152d 100%) !important;
+}
+.royal-cal-stand {
+  border-radius: 22px !important;
+  padding: 1.5px !important;
+  background: linear-gradient(160deg, rgba(246, 224, 164, 0.72) 0%, rgba(184, 139, 55, 0.28) 50%, rgba(246, 224, 164, 0.68) 100%) !important;
+}
+.royal-cal-deck,
+.royal-cal-page {
+  border-radius: 20px !important;
+}
+.royal-cal-page {
+  padding: 24px 16px 18px !important;
+  background:
+    linear-gradient(180deg, rgba(9, 21, 45, 0.78) 0%, rgba(10, 23, 49, 0.86) 52%, rgba(8, 18, 38, 0.84) 100%),
+    url('/assets/royal-sapphire-arch.webp') center / cover no-repeat !important;
+  border: 1px solid rgba(242, 221, 176, 0.34) !important;
+  box-shadow: inset 0 0 0 4px rgba(8, 18, 38, 0.55), inset 0 0 0 5px rgba(242, 221, 176, 0.2) !important;
+}
+.royal-cal-page .ec-corner.tl,
+.royal-cal-page .ec-corner.tr {
+  opacity: 1 !important;
+}
+
+/* Unified Section-1-Style Frosted Sapphire & Hairline-Gold Ceremony Passes */
+.date-pass-ribbon,
+.date-pass-ribbon[data-fn-theme='mehndi'],
+.date-pass-ribbon[data-fn-theme='baraat'],
+.date-pass-ribbon[data-fn-theme='walima'] {
+  background: linear-gradient(180deg, rgba(12, 28, 60, 0.86) 0%, rgba(7, 17, 38, 0.92) 100%) !important;
+  border: 1px solid rgba(242, 221, 176, 0.36) !important;
+  box-shadow:
+    0 10px 24px rgba(2, 6, 16, 0.5),
+    inset 0 1px 0 rgba(255, 248, 224, 0.2) !important;
+}
+.date-pass-ribbon.is-crown {
+  border-color: rgba(248, 228, 172, 0.68) !important;
+  box-shadow:
+    0 12px 28px rgba(2, 6, 16, 0.58),
+    0 0 20px rgba(242, 212, 134, 0.16),
+    inset 0 1px 0 rgba(255, 248, 224, 0.3) !important;
+}
+.pass-title {
+  font-style: italic;
+  background: linear-gradient(180deg, #fffaf0 0%, #f5df9e 64%, #d4a64a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.countdown-lanterns-section.cal-integrated-countdown {
+  background:
+    radial-gradient(72% 58% at 50% 42%, rgba(36, 78, 148, 0.2) 0%, transparent 72%),
+    linear-gradient(180deg, #09152d 0%, #0b1936 52%, #09152d 100%) !important;
+}
+.ed-cd-band {
+  background: linear-gradient(180deg, rgba(12, 28, 60, 0.8) 0%, rgba(7, 17, 38, 0.9) 100%) !important;
+  border: 1px solid rgba(242, 221, 176, 0.42) !important;
+}
+
+/* Section 3: Dear Family & Friends — Unified Illuminated Sapphire & Gold Manuscript (No jarring white!) */
+.dear-family-section.ivory-couture-letter {
+  background:
+    radial-gradient(78% 58% at 50% 46%, rgba(36, 78, 148, 0.24) 0%, transparent 72%),
+    linear-gradient(180deg, #0b1936 0%, #0d1f42 52%, #0b1936 100%) !important;
+  color: #f4ebd8 !important;
+  padding: 34px 16px 46px !important;
+}
+.dear-family-section.ivory-couture-letter .hanging-ornaments img {
+  opacity: 0.92 !important;
+  filter: drop-shadow(0 6px 14px rgba(2, 6, 16, 0.5)) !important;
+}
+.dear-family-section.ivory-couture-letter .section-title {
+  color: #fbf5e6 !important;
+  text-shadow: 0 2px 14px rgba(2, 6, 16, 0.65) !important;
+}
+.dear-family-section.ivory-couture-letter .divider {
+  filter: drop-shadow(0 2px 8px rgba(2, 6, 16, 0.5)) !important;
+}
+.dear-family-section.ivory-couture-letter .dear-letter-frame {
+  padding: 26px 20px 36px !important;
+  border-radius: 20px !important;
+  background:
+    linear-gradient(180deg, rgba(9, 21, 45, 0.8) 0%, rgba(11, 24, 52, 0.86) 54%, rgba(8, 18, 38, 0.88) 100%),
+    url('/assets/royal-sapphire-arch.webp') center / cover no-repeat !important;
+  border: 1px solid rgba(242, 221, 176, 0.44) !important;
+  box-shadow:
+    0 20px 46px rgba(2, 6, 16, 0.62),
+    inset 0 0 0 5px rgba(8, 18, 38, 0.52),
+    inset 0 0 0 6px rgba(242, 221, 176, 0.2) !important;
+}
+.dear-family-section.ivory-couture-letter .ec-corner {
+  border-color: rgba(244, 218, 146, 0.74) !important;
+}
+.dear-family-section.ivory-couture-letter .dear-bismillah {
+  color: #f7e6bc !important;
+  text-shadow: 0 2px 12px rgba(2, 6, 16, 0.8) !important;
+}
+.dear-family-section.ivory-couture-letter .body-text {
+  color: #f0e6d2 !important;
+  font-weight: 300 !important;
+}
+.dear-family-section.ivory-couture-letter .dear-couple-flourish {
+  background: linear-gradient(180deg, rgba(12, 28, 60, 0.84) 0%, rgba(6, 16, 36, 0.82) 100%) !important;
+  border: 1px solid rgba(242, 221, 176, 0.48) !important;
+  box-shadow:
+    0 10px 24px rgba(2, 6, 16, 0.5),
+    inset 0 1px 0 rgba(255, 248, 224, 0.22) !important;
+}
+.dear-family-section.ivory-couture-letter .dear-flourish-line {
+  background: linear-gradient(90deg, transparent, rgba(244, 218, 146, 0.72)) !important;
+}
+.dear-family-section.ivory-couture-letter .dear-flourish-line.right {
+  background: linear-gradient(90deg, rgba(244, 218, 146, 0.72), transparent) !important;
+}
+.dear-family-section.ivory-couture-letter .dear-couple-names {
+  background: linear-gradient(180deg, #fffaf0 0%, #f5df9e 56%, #cf9d42 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  filter: drop-shadow(0 2px 8px rgba(2, 6, 16, 0.8)) !important;
+}
+.dear-family-section.ivory-couture-letter .dear-p2 {
+  color: #dce4f4 !important;
+  opacity: 0.9 !important;
+}
+.wax-tail {
+  background: linear-gradient(180deg, #d5a94c 0%, #8f6318 100%) !important;
+}
+
+/* Section 4: The Evenings — Unified Imperial Sapphire & Gold Illuminated Manuscript (Subtle Jewel Accents!) */
+.story-evenings-band.unified-sapphire-scroll,
+.story-evenings-band.unified-sapphire-scroll[data-band-theme='mehndi'],
+.story-evenings-band.unified-sapphire-scroll[data-band-theme='baraat'],
+.story-evenings-band.unified-sapphire-scroll[data-band-theme='walima'] {
+  --story-band-top: #0b1936;
+  --story-band-mid: #09152d;
+  --story-band-bottom: #081329;
+  --story-band-glow: rgba(46, 98, 178, 0.24);
+}
+.story-evenings-band.unified-sapphire-scroll[data-band-theme='mehndi'] {
+  --story-band-glow: rgba(44, 152, 114, 0.2);
+}
+.story-evenings-band.unified-sapphire-scroll[data-band-theme='baraat'] {
+  --story-band-glow: rgba(214, 156, 74, 0.2);
+}
+.story-evenings-band.unified-sapphire-scroll[data-band-theme='walima'] {
+  --story-band-glow: rgba(84, 146, 228, 0.24);
+}
+.three-evenings-section {
+  background:
+    radial-gradient(84% 58% at 50% 42%, var(--story-band-glow) 0%, transparent 74%),
+    linear-gradient(180deg, #09152d 0%, #0b1936 52%, #081329 100%) !important;
+}
+.evening-tabs {
+  background: rgba(8, 19, 42, 0.78) !important;
+  border-color: rgba(242, 221, 176, 0.34) !important;
+}
+.evening-tab-pill {
+  background: rgba(14, 32, 66, 0.56) !important;
+  border-color: rgba(242, 221, 176, 0.22) !important;
+}
+.evening-royal-card {
+  border-radius: 22px !important;
+  padding: 1.5px !important;
+  background: linear-gradient(160deg, rgba(246, 224, 164, 0.78) 0%, rgba(184, 139, 55, 0.3) 50%, rgba(246, 224, 164, 0.72) 100%) !important;
+  box-shadow:
+    0 24px 52px rgba(2, 6, 16, 0.68),
+    0 0 34px var(--story-band-glow) !important;
+}
+.evening-card-inner {
+  border-radius: 20px !important;
+  padding: 26px 16px 22px !important;
+  background:
+    linear-gradient(180deg, rgba(9, 21, 45, 0.78) 0%, rgba(11, 24, 52, 0.88) 54%, rgba(8, 18, 38, 0.9) 100%),
+    url('/assets/royal-sapphire-arch.webp') center / cover no-repeat !important;
+  border: 1px solid rgba(242, 221, 176, 0.34) !important;
+  box-shadow:
+    inset 0 0 0 4px rgba(8, 18, 38, 0.55),
+    inset 0 0 0 5px rgba(242, 221, 176, 0.18) !important;
+}
+.evening-card-inner .ec-corner.tl,
+.evening-card-inner .ec-corner.tr {
+  opacity: 1 !important;
+}
+.evening-meta-list {
+  background: linear-gradient(180deg, rgba(12, 28, 60, 0.82) 0%, rgba(6, 16, 36, 0.88) 100%) !important;
+  border: 1px solid rgba(242, 221, 176, 0.4) !important;
+}
+.evening-step-body {
+  background: linear-gradient(180deg, rgba(12, 28, 60, 0.74) 0%, rgba(7, 17, 38, 0.84) 100%) !important;
+  border: 1px solid rgba(242, 221, 176, 0.3) !important;
+}
+.evening-cal-btn {
+  background: linear-gradient(135deg, #fff6d8 0%, #f0d084 55%, #cf9d42 100%) !important;
+  color: #140c03 !important;
+}
+.evening-map-link {
+  background: rgba(14, 32, 66, 0.74) !important;
+  border-color: rgba(242, 221, 176, 0.48) !important;
+  color: #fae8bc !important;
+}
+
+/* Section 5: Closing Dua Sanctuary — Bookend Matching Section 1's Illuminated Mughal Floral Archway! */
+.signoff-section {
+  background: #081329 !important;
+}
+.signoff-section .signoff-bg {
+  opacity: 0.92 !important;
+  object-position: center center !important;
+  filter: brightness(0.84) contrast(1.05) saturate(1.06) !important;
+}
+.signoff-sanctuary {
+  border-radius: 22px !important;
+  padding: 28px 20px 24px !important;
+  background: linear-gradient(180deg, rgba(9, 21, 45, 0.8) 0%, rgba(7, 17, 38, 0.88) 100%) !important;
+  border: 1px solid rgba(242, 221, 176, 0.44) !important;
+  box-shadow:
+    0 22px 48px rgba(2, 6, 16, 0.7),
+    inset 0 0 0 4px rgba(8, 18, 38, 0.5),
+    inset 0 0 0 5px rgba(242, 221, 176, 0.18) !important;
+}
+.signoff-sanctuary .ec-corner.tl,
+.signoff-sanctuary .ec-corner.tr {
+  opacity: 1 !important;
+}
+.signoff-sanctuary::before {
+  display: none;
+}
+
+
+/* ==========================================================================
+   V5 MASTERPIECE POLISH:
+   1. Seamless Choreographed 60fps Entrance (zero clipped glow, zero text slice)
+   2. Luminous Full-Bleed Mughal Floral Archway Framing Across ALL 5 Sections
+   3. Seamless Feathered Section Seams, Crisp Back-to-Top & Urdu Typography Polish
+   ========================================================================== */
+
+/* 1. Eliminate Mid-Transition Clipped Horizontal Seam & Diagonal Text Slicing */
+.env-flap-light-leak {
+  display: none !important;
+}
+
+.hero-physical-card {
+  transform: scale(0.92) translate3d(0, 3.8%, 0) !important;
+  opacity: 0.94;
+  transition:
+    transform 1.28s cubic-bezier(0.16, 1, 0.3, 1) 0.14s,
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.08s !important;
+}
+
+/* Tuck hero calligraphy while sealed so V-flap never slices text mid-open; bloom cleanly once arch clears! */
+.hero-physical-card .h-item {
+  opacity: 0 !important;
+  transform: translate3d(0, 13px, 0) !important;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.entrance.opening .hero-physical-card .h-item,
+.entrance.awake .hero-physical-card .h-item,
+.entrance.revealed .hero-physical-card .h-item {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) !important;
+}
+
+/* Staggered gilded calligraphy arrival right after V-flap clears central archway */
+.entrance.opening .hero-physical-card .hero-bismillah { transition-delay: 0.48s !important; }
+.entrance.opening .hero-physical-card .hero-crest-wrap { transition-delay: 0.56s !important; }
+.entrance.opening .hero-physical-card .hero-eyebrow-pill { transition-delay: 0.64s !important; }
+.entrance.opening .hero-physical-card .hero-family-kicker:not(.second-k) { transition-delay: 0.70s !important; }
+.entrance.opening .hero-physical-card .hero-royal-name.first { transition-delay: 0.74s !important; }
+.entrance.opening .hero-physical-card .hero-weds-wrap { transition-delay: 0.82s !important; }
+.entrance.opening .hero-physical-card .hero-family-kicker.second-k { transition-delay: 0.88s !important; }
+.entrance.opening .hero-physical-card .hero-royal-name.second { transition-delay: 0.92s !important; }
+.entrance.opening .hero-physical-card .hero-details-plaque { transition-delay: 1.00s !important; }
+
+/* Once revealed, keep zero-delay settled state so scroll/lang-toggle never replays */
+.entrance.revealed .hero-physical-card .h-item {
+  transition-delay: 0s !important;
+}
+
+/* Crisp synchronized 3D envelope unfold + fast clean wax seal melt */
+.env-flap-3d {
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.05s !important;
+}
+.env-flap-3d-wrap {
+  transition:
+    transform 0.92s cubic-bezier(0.22, 1, 0.36, 1) 0.44s,
+    opacity 0.46s ease 0.96s !important;
+}
+.entrance.opening .env-flap-3d-wrap {
+  transform: translate3d(0, -108%, 0) !important;
+  opacity: 0 !important;
+}
+.env-pocket-body {
+  transition:
+    transform 0.96s cubic-bezier(0.22, 1, 0.36, 1) 0.34s,
+    opacity 0.46s ease 0.96s !important;
+}
+.entrance.opening .env-pocket-body {
+  transform: translate3d(0, 108%, 0) !important;
+  opacity: 0 !important;
+}
+.entrance.opening .doors-seal-wrap {
+  animation: waxSealSmoothRelease 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+.entrance.opening .doors-header-block,
+.entrance.opening .doors-prompt-box {
+  transition: opacity 0.28s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.entrance.opening .hero-physical-card::after {
+  animation: heroArrivalSheen 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1.08s forwards !important;
+}
+.entrance.climax .palace-bloom-flash {
+  opacity: 0.14 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-physical-card .h-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* 2. FULL-BLEED LUMINOUS MUGHAL FLORAL ARCHWAY ACROSS SECTIONS 2, 3, 4 & 5
+   Matches Section 1's exact vivid antique-gold & cobalt floral richness! */
+
+/* Section 2A: Save the Dates — Full-Bleed Vivid Floral Archway + Inset Frosted Sapphire Plaque */
+.cal-upper-stage {
+  position: relative;
+  background: #08142b !important;
+  padding: 32px 14px 20px !important;
+}
+.cal-upper-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url('/assets/royal-sapphire-arch.webp') center top / 100% auto no-repeat !important;
+  opacity: 0.92 !important;
+  filter: brightness(0.92) contrast(1.06) saturate(1.08);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 90%, transparent 100%);
+}
+.cal-upper-stage > *:not(.cal-fx-canvas) {
+  position: relative;
+  z-index: 2;
+}
+.royal-cal-stand {
+  width: min(100%, 306px) !important;
+  margin-inline: auto !important;
+}
+.royal-cal-page {
+  padding: 22px 13px 16px !important;
+  background: linear-gradient(180deg, rgba(9, 21, 45, 0.84) 0%, rgba(7, 17, 38, 0.91) 100%) !important;
+  border: 1px solid rgba(242, 221, 176, 0.44) !important;
+  box-shadow:
+    0 18px 42px rgba(2, 6, 16, 0.64),
+    inset 0 0 0 4px rgba(8, 18, 38, 0.48),
+    inset 0 0 0 5px rgba(242, 221, 176, 0.18) !important;
+}
+
+/* Section 2B: Counting Down — Luminous Lower Floral Archway Framing Chronometer */
+.countdown-lanterns-section.cal-integrated-countdown {
+  position: relative;
+  background: #08142b !important;
+  padding: 20px 16px 40px !important;
+}
+.countdown-lanterns-section.cal-integrated-countdown::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url('/assets/royal-sapphire-arch.webp') center bottom / 100% auto no-repeat;
+  opacity: 0.86;
+  filter: brightness(0.88) contrast(1.06) saturate(1.08);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 88%, transparent 100%);
+}
+.countdown-lanterns-section.cal-integrated-countdown .ed-cd-stage {
+  position: relative;
+  z-index: 2;
+  max-width: 304px;
+  margin-inline: auto;
+}
+
+/* Section 3: Dear Family & Friends — Full-Bleed Vivid Mughal Floral Archway + Frosted Plaque */
+.dear-family-section.ivory-couture-letter {
+  position: relative;
+  background: #08142b !important;
+  padding: 36px 14px 44px !important;
+}
+.dear-family-section.ivory-couture-letter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url('/assets/royal-sapphire-arch.webp') center top / 100% auto no-repeat;
+  opacity: 0.92;
+  filter: brightness(0.9) contrast(1.06) saturate(1.08);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 92%, transparent 100%);
+}
+.dear-family-section.ivory-couture-letter > * {
+  position: relative;
+  z-index: 2;
+}
+.dear-family-section.ivory-couture-letter .hanging-ornaments {
+  position: absolute !important;
+  z-index: 2 !important;
+}
+.dear-family-section.ivory-couture-letter .dear-letter-frame {
+  width: min(100%, 304px) !important;
+  margin-inline: auto !important;
+  padding: 24px 18px 34px !important;
+  background: linear-gradient(180deg, rgba(9, 21, 45, 0.84) 0%, rgba(7, 17, 38, 0.91) 100%) !important;
+  border: 1px solid rgba(242, 221, 176, 0.46) !important;
+  box-shadow:
+    0 20px 46px rgba(2, 6, 16, 0.66),
+    inset 0 0 0 4px rgba(8, 18, 38, 0.5),
+    inset 0 0 0 5px rgba(242, 221, 176, 0.2) !important;
+}
+
+/* Section 4: The Evenings — Dual-Feathered Luminous Top + Bottom Mughal Archway Framing */
+.three-evenings-section {
+  position: relative;
+  background: #08142b !important;
+  padding: 36px 14px 24px !important;
+}
+.three-evenings-section::before,
+.three-evenings-section::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 640px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.92;
+  filter: brightness(0.9) contrast(1.06) saturate(1.08);
+}
+.three-evenings-section::before {
+  top: 0;
+  background: url('/assets/royal-sapphire-arch.webp') center top / 100% auto no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 70%, transparent 100%);
+}
+.three-evenings-section::after {
+  bottom: 0;
+  background: url('/assets/royal-sapphire-arch.webp') center bottom / 100% auto no-repeat;
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 6%, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 6%, #000 70%, transparent 100%);
+}
+.three-evenings-section > * {
+  position: relative;
+  z-index: 2;
+}
+.three-evenings-section .hanging-ornaments {
+  position: absolute !important;
+  z-index: 2 !important;
+}
+.evening-tabs,
+.evening-royal-card {
+  width: min(100%, 306px) !important;
+  margin-inline: auto !important;
+}
+.evening-card-inner {
+  padding: 24px 14px 20px !important;
+  background:
+    radial-gradient(76% 28% at 50% 8%, var(--story-band-glow) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(9, 21, 45, 0.85) 0%, rgba(7, 17, 38, 0.93) 100%) !important;
+  border: 1px solid rgba(242, 221, 176, 0.44) !important;
+  box-shadow:
+    inset 0 0 0 4px rgba(8, 18, 38, 0.5),
+    inset 0 0 0 5px rgba(242, 221, 176, 0.18) !important;
+}
+
+/* Section 5: Closing Dua Sanctuary — Seamless Top Feather + Crisp High-Contrast Back-to-Top */
+.couture-section-seam {
+  padding: 8px 0 !important;
+  background: #08142b !important;
+}
+.signoff-section {
+  background: #08142b !important;
+  padding: 28px 14px 96px !important;
+}
+.signoff-section .signoff-bg {
+  opacity: 0.94 !important;
+  filter: brightness(0.9) contrast(1.06) saturate(1.08) !important;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 100%);
+}
+.signoff-sanctuary {
+  width: min(100%, 304px) !important;
+  margin-inline: auto !important;
+}
+.back-top-btn {
+  margin-top: 16px !important;
+  padding: 8px 18px !important;
+  background: rgba(10, 23, 50, 0.88) !important;
+  border: 1px solid rgba(242, 221, 176, 0.56) !important;
+  color: #fae6b4 !important;
+  box-shadow: 0 8px 20px rgba(2, 6, 16, 0.55), inset 0 1px 0 rgba(255, 248, 224, 0.22) !important;
+  opacity: 1;
+}
+.back-top-btn:hover {
+  background: rgba(18, 38, 78, 0.94) !important;
+  border-color: #fff2c6 !important;
+  color: #fff6dc !important;
+}
+
+/* Urdu Typography Comfort Polish */
+.card.lang-ur .evening-step-time {
+  padding: 4px 10px !important;
+  line-height: 1.55 !important;
+}
+.card.lang-ur .back-top-btn {
+  letter-spacing: 0.02em !important;
+  font-size: 0.72rem !important;
+}
+
+/* Prevent Chromium nested-scroller content-visibility blanking & ensure exact offset geometry on lang toggle */
+.save-date-section,
+.dear-family-section,
+.three-evenings-section,
+.signoff-section {
+  content-visibility: visible !important;
+  contain-intrinsic-size: auto !important;
+  contain: none !important;
+}
+
+/* Archway Crown Breathing Room — Keep Section Titles & Notes Crisp Inside the Open Sapphire Arch Cavity */
+.cal-upper-stage {
+  padding-top: 86px !important;
+}
+.save-date-eyebrow {
+  text-shadow: 0 2px 10px rgba(4, 10, 24, 0.95);
+}
+.save-date-section .section-title,
+.three-evenings-section .section-title {
+  font-size: clamp(1.55rem, 6.2vw, 2.05rem) !important;
+  max-width: 230px;
+  margin-inline: auto;
+}
+.dear-family-section.ivory-couture-letter {
+  padding-top: 86px !important;
+}
+.dear-family-section.ivory-couture-letter .section-title {
+  font-size: clamp(1.52rem, 5.8vw, 1.98rem) !important;
+  max-width: 220px;
+  margin-inline: auto;
+}
+.three-evenings-section {
+  padding-top: 86px !important;
+}
+.countdown-lanterns-section.cal-integrated-countdown {
+  padding-bottom: 62px !important;
+}
+.countdown-lanterns-section.cal-integrated-countdown .ed-cd-note {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(8, 19, 42, 0.88);
+  border: 1px solid rgba(242, 221, 176, 0.36);
+  box-shadow: 0 4px 14px rgba(2, 6, 16, 0.45);
+}
+.signoff-section .brand {
+  letter-spacing: 0.16em !important;
+  max-width: 224px;
+  margin-inline: auto;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   V9: UNIFIED RESPONSIVE ARCHITECTURE, 9-SLICE MUGHAL ARCH FRAME & UX POLISH
+   Container-query driven across 320px phones, landscape, tablets & desktops
+   ========================================================================== */
+
+:root {
+  --target-size: 36px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+/* High-contrast accessible focus ring on every interactive control */
+:where(button, a, [role='button'], [role='tab'], input, [tabindex='0']):focus-visible {
+  outline: 2px solid #f6e4b4 !important;
+  outline-offset: 2px !important;
+}
+
+/* Visually hidden utility for screen-reader text */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* 1. Responsive Showcase Frame (Full-bleed < 520px; Bespoke Gold-Framed Card >= 520px) */
+.demo-viewport {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.demo-viewport::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@media (min-width: 520px) and (min-height: 500px) {
+  .demo-stage {
+    --stage-aura: rgba(102, 162, 240, 0.24);
+    --stage-core: #10254a;
+    isolation: isolate;
+    gap: 12px;
+    padding: 14px 16px;
+    background: radial-gradient(66% 62% at 50% 42%, var(--stage-core) 0%, #081329 56%, #040914 100%) !important;
+    overflow: hidden;
+  }
+  .demo-stage:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e4ce9e' stroke-opacity='.09' stroke-width='.7'%3E%3Cpath d='M36 4 L44 28 L68 36 L44 44 L36 68 L28 44 L4 36 L28 28 Z'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3Cpath d='M0 0 L72 72 M72 0 L0 72' stroke-opacity='.04'/%3E%3C/g%3E%3C/svg%3E");
+    mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 18%, transparent 82%);
+    -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 18%, transparent 82%);
+  }
+  .demo-stage:after {
+    content: '';
+    position: absolute;
+    width: min(760px, 88dvw);
+    height: min(760px, 88dvh);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--stage-aura) 0%, rgba(228, 206, 158, 0.06) 38%, transparent 70%);
+  }
+  .demo-device {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 2;
+    width: min(432px, calc(100dvw - 32px)) !important;
+    height: min(820px, calc(100dvh - 64px)) !important;
+    aspect-ratio: auto !important;
+    flex-shrink: 0;
+    border-radius: 28px;
+    padding: 2px;
+    background: linear-gradient(155deg, rgba(248, 228, 172, 0.72) 0%, rgba(184, 139, 55, 0.28) 46%, rgba(246, 224, 164, 0.65) 100%);
+    box-shadow:
+      0 28px 68px rgba(2, 6, 16, 0.88),
+      0 0 42px rgba(102, 162, 240, 0.16),
+      0 0 0 1px rgba(242, 221, 176, 0.18);
+    filter: none !important;
+  }
+  .demo-screen {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 26px !important;
+    background: var(--dark);
+    overflow: hidden;
+  }
+  .demo-hint {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 16px;
+    border-radius: 999px;
+    background: rgba(8, 18, 38, 0.82);
+    border: 1px solid rgba(242, 221, 176, 0.34);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #dbe5f6;
+    font-size: 0.62rem;
+    flex-shrink: 0;
+  }
+  .demo-hint b {
+    color: #fae7b8;
+    font-weight: 700;
+  }
+  .demo-hint .hint-star {
+    color: #e4bd67;
+    font-size: 0.5rem;
+  }
+}
+
+/* Short laptops (height 500px-660px): maximize card height, keep hint compact */
+@media (min-width: 520px) and (min-height: 500px) and (max-height: 670px) {
+  .demo-stage {
+    gap: 8px;
+    padding: 8px 16px;
+  }
+  .demo-device {
+    height: calc(100dvh - 48px) !important;
+  }
+  .demo-hint {
+    padding: 4px 14px;
+    font-size: 0.56rem;
+  }
+}
+
+/* Mobile landscape & very short viewports (height < 500px): full-height centered card, no hint */
+@media (max-height: 499.98px) {
+  .demo-stage {
+    background: #050c1b !important;
+    padding: 0;
+  }
+  .demo-device {
+    position: relative !important;
+    inset: auto !important;
+    width: min(460px, 100dvw) !important;
+    height: 100dvh !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  .demo-screen {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 0 !important;
+  }
+  .demo-hint {
+    display: none !important;
+  }
+}
+
+/* 2. Responsive 9-Slice Mughal Floral Arch Frame (Zero Mid-Section Seams, Zero Pillar Overlap!) */
+.card {
+  --arch-lr: clamp(20px, 7.2cqi, 32px);
+  --arch-tb: clamp(78px, 28cqi, 128px);
+  --arch-pad-x: calc(var(--arch-lr) + clamp(12px, 3.6cqi, 20px));
+  --arch-pad-top: calc(var(--arch-tb) * 0.54 + 14px);
+  --arch-pad-bottom: calc(var(--arch-tb) * 0.56 + 18px);
+  background: #08142b;
+  display: block;
+}
+
+@supports not (width: 1cqi) {
+  .card {
+    --arch-lr: clamp(20px, 7.2vw, 32px);
+    --arch-tb: clamp(78px, 28vw, 128px);
+    --arch-pad-x: calc(var(--arch-lr) + clamp(12px, 3.6vw, 20px));
+  }
+}
+
+@media (max-height: 499.98px) {
+  .card {
+    --arch-lr: clamp(16px, 5cqi, 26px);
+    --arch-tb: clamp(52px, 16dvh, 84px);
+    --arch-pad-x: calc(var(--arch-lr) + clamp(12px, 3.2cqi, 18px));
+    --arch-pad-top: calc(var(--arch-tb) * 0.46 + 10px);
+    --arch-pad-bottom: calc(var(--arch-tb) * 0.46 + 14px);
+  }
+}
+
+/* Shared seamless 9-slice frame applied to Hero, Save the Dates+Countdown, Letter, Evenings, and Dua */
+.hero-physical-card::before,
+.save-date-section.unified-cal-countdown::before,
+.dear-family-section.ivory-couture-letter::before,
+.three-evenings-section::before,
+.signoff-section::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  height: auto !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  opacity: 0.94 !important;
+  filter: brightness(0.92) contrast(1.05) saturate(1.06) !important;
+  border-style: solid !important;
+  border-color: transparent !important;
+  border-width: var(--arch-tb) var(--arch-lr) !important;
+  border-image-source: url('/assets/royal-sapphire-arch.webp') !important;
+  border-image-slice: 472 116 472 116 fill !important;
+  border-image-width: var(--arch-tb) var(--arch-lr) !important;
+  border-image-repeat: stretch round !important;
+}
+
+/* Remove old broken duplicate/split section arch layers */
+.cal-upper-stage::before,
+.countdown-lanterns-section.cal-integrated-countdown::before,
+.three-evenings-section::after,
+.signoff-section .signoff-bg,
+.hero-physical-card .night.hero-arch-canvas {
+  display: none !important;
+}
+
+/* 3. Closed Envelope Stage (Flex Layout: Zero Overlap on 320px, Landscape 667x375, and Desktop) */
+.entrance {
+  min-height: 100dvh;
+  min-height: 100cqh;
+  height: auto !important;
+  display: grid;
+  grid-template-areas: 'stack';
+  background: #08142b;
+}
+
+.entrance > * {
+  grid-area: stack;
+}
+
+.entrance:not(.revealed) {
+  height: 100dvh !important;
+  height: 100cqh !important;
+  min-height: 100dvh;
+  min-height: 100cqh;
+}
+
+.doors-overlay-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(clamp(20px, 6.5dvh, 66px) + env(safe-area-inset-top, 0px)) clamp(22px, 7cqi, 36px)
+    calc(clamp(20px, 5.5dvh, 52px) + env(safe-area-inset-bottom, 0px));
+  gap: clamp(8px, 2dvh, 18px);
+}
+
+.doors-header-block {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  width: 100% !important;
+  padding: 6px 8px !important;
+  background: none !important;
+  gap: 5px !important;
+}
+
+.doors-bismillah {
+  font-size: clamp(0.92rem, 0.6rem + 1.8cqi, 1.24rem) !important;
+}
+
+.doors-brand-top {
+  font-size: clamp(1.38rem, 0.8rem + 2.6cqi, 1.95rem) !important;
+  letter-spacing: 0.1em !important;
+  padding-left: 0.1em !important;
+}
+
+.doors-brand-sub {
+  font-size: clamp(0.54rem, 0.4rem + 0.48cqi, 0.66rem) !important;
+  letter-spacing: 0.16em !important;
+  padding-inline: 8px;
+  line-height: 1.45;
+  text-wrap: balance;
+  max-width: min(82%, 280px);
+  margin-inline: auto;
+}
+
+.doors-seal-wrap {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  flex-shrink: 0;
+}
+
+.doors-seal-medallion {
+  width: clamp(78px, 21cqi, 96px) !important;
+  height: clamp(78px, 21cqi, 96px) !important;
+}
+
+.seal-wave {
+  width: clamp(78px, 21cqi, 96px) !important;
+  height: clamp(78px, 21cqi, 96px) !important;
+}
+
+.seal-letter {
+  font-size: clamp(1.3rem, 0.9rem + 1.6cqi, 1.62rem) !important;
+}
+
+.seal-amp {
+  font-size: clamp(0.86rem, 0.65rem + 0.8cqi, 1.05rem) !important;
+}
+
+.seal-caption {
+  font-size: clamp(0.46rem, 0.36rem + 0.35cqi, 0.54rem) !important;
+}
+
+@keyframes waxSealSmoothRelease {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(0.93);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.26);
+  }
+}
+
+.doors-prompt-box {
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  width: 100% !important;
+  padding: 0 8px !important;
+  gap: 0.5rem !important;
+}
+
+.doors-prompt-line {
+  font-size: clamp(1rem, 0.72rem + 1.4cqi, 1.38rem) !important;
+}
+
+.doors-prompt-cta {
+  min-block-size: var(--target-size, 44px) !important;
+  font-size: clamp(0.58rem, 0.44rem + 0.5cqi, 0.68rem) !important;
+  padding: 10px 22px !important;
+  letter-spacing: 0.2em !important;
+}
+
+@media (max-height: 499.98px) {
+  .doors-overlay-copy {
+    padding-block: 14px !important;
+    gap: 6px !important;
+  }
+  .doors-bismillah {
+    font-size: 0.85rem !important;
+    margin-bottom: 0 !important;
+  }
+  .doors-brand-top {
+    font-size: 1.2rem !important;
+  }
+  .doors-brand-sub {
+    font-size: 0.52rem !important;
+    letter-spacing: 0.14em !important;
+  }
+  .doors-seal-medallion,
+  .seal-wave {
+    width: 68px !important;
+    height: 68px !important;
+  }
+  .seal-letter {
+    font-size: 1.15rem !important;
+  }
+  .doors-prompt-orn {
+    display: none;
+  }
+  .doors-prompt-line {
+    font-size: 0.94rem !important;
+  }
+  .doors-prompt-cta {
+    min-block-size: 38px !important;
+    padding: 7px 18px !important;
+  }
+}
+
+/* 4. Hero Section (Natural Flow Inside 9-Slice Arch: Never Clipped on Short/Landscape Screens!) */
+.hero-physical-card {
+  position: relative !important;
+  inset: auto !important;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #08142b;
+}
+
+.entrance .hero {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  width: 100% !important;
+  min-height: 100% !important;
+  height: auto !important;
+  flex: 1 0 auto;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(4px, 1.1dvh, 10px);
+  padding: calc(var(--arch-pad-top) + env(safe-area-inset-top, 0px)) var(--arch-pad-x)
+    calc(var(--arch-pad-bottom) + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+.hero-bismillah {
+  font-size: clamp(0.95rem, 0.65rem + 1.4cqi, 1.28rem) !important;
+  margin-bottom: 0.15rem !important;
+}
+
+.hero-crest-wrap {
+  margin-bottom: 0.2rem !important;
+}
+
+.hero-crest-svg {
+  width: clamp(120px, 38cqi, 176px) !important;
+}
+
+.hero-eyebrow-pill {
+  padding: 5px 14px !important;
+  margin-bottom: 0.3rem !important;
+  max-width: 100%;
+}
+
+.entrance .hero-subtitle,
+.entrance .hero .eyebrow {
+  font-size: clamp(0.54rem, 0.42rem + 0.45cqi, 0.66rem) !important;
+  letter-spacing: 0.24em !important;
+  padding-left: 0.24em !important;
+}
+
+.hero-family-kicker {
+  font-size: clamp(0.52rem, 0.42rem + 0.4cqi, 0.62rem) !important;
+  letter-spacing: 0.24em !important;
+}
+
+.entrance .hero-royal-name.family-name {
+  font-size: clamp(1.32rem, 0.65rem + 3.4cqi, 2.08rem) !important;
+  line-height: 1.14 !important;
+  letter-spacing: 0.02em !important;
+  max-width: 100% !important;
+  text-wrap: balance;
+}
+
+.hero-weds-wrap {
+  margin: 4px 0 !important;
+  gap: 10px !important;
+}
+
+.weds-wing {
+  width: clamp(28px, 9cqi, 46px) !important;
+}
+
+.hero-weds-medallion {
+  width: clamp(30px, 8cqi, 36px) !important;
+  height: clamp(30px, 8cqi, 36px) !important;
+}
+
+.entrance .hero-weds {
+  font-size: clamp(1.08rem, 0.85rem + 0.8cqi, 1.32rem) !important;
+}
+
+.hero-details-plaque {
+  margin-top: clamp(0.55rem, 1.8dvh, 1rem) !important;
+  padding: clamp(9px, 2.4cqi, 13px) clamp(12px, 3.6cqi, 18px) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.entrance .hero-date,
+.entrance .hero .date {
+  font-size: clamp(0.66rem, 0.5rem + 0.7cqi, 0.8rem) !important;
+  letter-spacing: 0.14em !important;
+  line-height: 1.45 !important;
+}
+
+.entrance .hero-city,
+.entrance .hero .place {
+  font-size: clamp(0.6rem, 0.46rem + 0.6cqi, 0.72rem) !important;
+  letter-spacing: 0.16em !important;
+  line-height: 1.45 !important;
+}
+
+.entrance .scrollcue {
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  margin-top: clamp(10px, 2.4dvh, 22px);
+  min-block-size: var(--target-size, 44px);
+  min-inline-size: 96px;
+  padding: 6px 18px;
+  transition: opacity 0.65s var(--ease-out-quart) 0.3s, transform 0.3s ease !important;
+}
+
+.entrance.revealed .scrollcue {
+  opacity: 0.96 !important;
+  pointer-events: auto !important;
+}
+
+.entrance .scrollcue:hover {
+  transform: translateY(2px) !important;
+}
+
+.scrollcue-label {
+  font-size: clamp(0.56rem, 0.46rem + 0.4cqi, 0.66rem) !important;
+  letter-spacing: 0.24em !important;
+}
+
+.card.lang-ur .scrollcue-label,
+.card.lang-ur .hero-eyebrow-pill .eyebrow,
+.card.lang-ur .hero-family-kicker,
+.card.lang-ur .doors-brand-sub,
+.card.lang-ur .hero-date,
+.card.lang-ur .hero-city {
+  letter-spacing: 0 !important;
+  padding-left: 0 !important;
+  font-family: var(--font-urdu, 'Amiri', serif);
+  line-height: 1.7 !important;
+}
+
+/* 5. Section Typography, Safe Inset Padding & Unified Arch Containers */
+.save-date-section.unified-cal-countdown {
+  position: relative;
+  background: #08142b !important;
+  padding: var(--arch-pad-top) var(--arch-pad-x) var(--arch-pad-bottom) !important;
+}
+
+.save-date-section.unified-cal-countdown > * {
+  position: relative;
+  z-index: 2;
+}
+
+.cal-upper-stage {
+  background: transparent !important;
+  padding: 0 0 18px !important;
+  overflow: visible !important;
+}
+
+.countdown-lanterns-section.cal-integrated-countdown {
+  background: transparent !important;
+  padding: 18px 0 6px !important;
+  border-top: 1px solid rgba(242, 221, 176, 0.18);
+  overflow: visible !important;
+}
+
+.dear-family-section.ivory-couture-letter {
+  position: relative;
+  background: #08142b !important;
+  padding: var(--arch-pad-top) var(--arch-pad-x) var(--arch-pad-bottom) !important;
+}
+
+.three-evenings-section {
+  position: relative;
+  background: #08142b !important;
+  padding: var(--arch-pad-top) var(--arch-pad-x) calc(var(--arch-pad-bottom) + 12px) !important;
+}
+
+.signoff-section {
+  position: relative;
+  min-height: 0 !important;
+  background: #08142b !important;
+  padding: var(--arch-pad-top) var(--arch-pad-x) calc(var(--arch-pad-bottom) + 74px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+.signoff-section > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Keep hanging lanterns neatly nestled inside the upper corners */
+.dear-family-section .hanging-ornaments,
+.evenings-hanging-ornaments {
+  top: calc(var(--arch-tb) * 0.24) !important;
+  padding-inline: calc(var(--arch-lr) + 4px) !important;
+  height: auto !important;
+}
+
+.dear-family-section .hanging-ornaments img,
+.evenings-hanging-left,
+.evenings-hanging-right {
+  width: clamp(32px, 10cqi, 46px) !important;
+  height: auto !important;
+}
+
+/* Remove cramped arbitrary max-widths; let sections fill 100% of the safe arch cavity */
+.royal-calendar-stage,
+.royal-cal-stand,
+.countdown-lanterns-section.cal-integrated-countdown .ed-cd-stage,
+.ed-cd-band,
+.dear-family-section.ivory-couture-letter .dear-letter-frame,
+.dear-family-section.ivory-couture-letter .body-text,
+.dear-family-section.ivory-couture-letter .dear-couple-flourish,
+.evening-tabs-wrap,
+.evening-tabs,
+.evening-royal-card,
+.evening-meta-list,
+.evening-itinerary,
+.evening-actions-row,
+.rsvp-couture-bar,
+.signoff-section .signoff-content,
+.signoff-sanctuary,
+.signoff-section .signoff-trans {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+}
+
+.royal-cal-page,
+.evening-card-inner,
+.signoff-sanctuary {
+  padding: 16px clamp(10px, 3cqi, 14px) 14px !important;
+}
+
+.dear-family-section.ivory-couture-letter .dear-letter-frame {
+  padding: 18px clamp(12px, 3.6cqi, 18px) 14px !important;
+  margin-bottom: 0 !important;
+}
+
+.card.lang-ur .three-evenings-section {
+  padding-top: calc(var(--arch-pad-top) + 12px) !important;
+}
+
+.card.lang-ur .signoff-section {
+  padding-bottom: calc(var(--arch-pad-bottom) + 92px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Balanced Fluid Section Headings (WCAG 1.4.4 zoom safe: max <= 2.5x min) */
+.save-date-eyebrow,
+.ed-cd-eyebrow {
+  font-size: clamp(0.54rem, 0.42rem + 0.45cqi, 0.64rem) !important;
+  letter-spacing: 0.22em !important;
+}
+
+.save-date-section .section-title,
+.dear-family-section.ivory-couture-letter .section-title,
+.three-evenings-section .evenings-title,
+.cal-integrated-countdown .countdown-script-title {
+  font-size: clamp(1.5rem, 0.85rem + 2.8cqi, 2.2rem) !important;
+  max-width: 100% !important;
+  line-height: 1.18 !important;
+  text-wrap: balance;
+}
+
+.evenings-header {
+  padding: 0 24px !important;
+  margin-bottom: 14px !important;
+}
+
+.divider,
+.evenings-divider,
+.save-date-section .divider,
+.dear-family-section .divider {
+  width: clamp(120px, 40cqi, 175px) !important;
+  max-width: 175px !important;
+  margin: 6px auto 14px !important;
+}
+
+/* 6. Save the Dates Ribbons — Zero Truncation, Accessible Native Button + Sibling Save Link */
+.date-pass-ribbon {
+  display: flex !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  padding: 8px !important;
+  cursor: default !important;
+}
+
+.pass-main-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-block-size: var(--target-size, 44px);
+  background: transparent;
+  border: 0;
+  padding: 2px;
+  text-align: start;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.pass-date-badge {
+  min-width: clamp(44px, 13cqi, 52px) !important;
+  padding: 7px 5px 5px !important;
+  flex-shrink: 0;
+}
+
+.pass-weekday,
+.pass-month {
+  font-size: clamp(0.48rem, 0.4rem + 0.3cqi, 0.56rem) !important;
+}
+
+.pass-day-num {
+  font-size: clamp(1.24rem, 0.85rem + 1.5cqi, 1.52rem) !important;
+}
+
+.pass-info {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  padding-inline-start: 9px !important;
+  gap: 2px !important;
+}
+
+.pass-title {
+  font-size: clamp(0.88rem, 0.65rem + 0.9cqi, 1.04rem) !important;
+  line-height: 1.22 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+.pass-venue {
+  font-size: clamp(0.68rem, 0.55rem + 0.5cqi, 0.76rem) !important;
+  line-height: 1.3 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+.pass-time {
+  font-size: clamp(0.56rem, 0.46rem + 0.35cqi, 0.64rem) !important;
+}
+
+.pass-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-shrink: 0 !important;
+}
+
+.pass-actions .pillar-save {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--target-size, 36px) !important;
+  min-inline-size: 56px;
+  padding: 6px 10px !important;
+  font-size: clamp(0.52rem, 0.44rem + 0.35cqi, 0.6rem) !important;
+  white-space: nowrap;
+}
+
+.cal-tap-hint {
+  font-size: clamp(0.74rem, 0.6rem + 0.5cqi, 0.84rem) !important;
+  margin-top: 12px !important;
+}
+
+@container card-frame (max-width: 340px) {
+  .date-pass-ribbon {
+    flex-wrap: wrap;
+    gap: 6px !important;
+    padding: 8px 7px !important;
+  }
+  .pass-actions {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(242, 221, 176, 0.2);
+  }
+  .pass-actions .pillar-save {
+    flex: 1;
+  }
+}
+
+/* 7. Countdown Chronometer */
+.ed-cd-band {
+  padding: clamp(10px, 2.8cqi, 14px) clamp(6px, 2cqi, 10px) !important;
+  gap: 4px !important;
+}
+
+.ed-cd-col {
+  padding: 9px 3px !important;
+}
+
+.ed-cd-num {
+  font-size: clamp(1.38rem, 0.8rem + 2.4cqi, 1.95rem) !important;
+}
+
+.ed-cd-lbl {
+  font-size: clamp(0.48rem, 0.38rem + 0.35cqi, 0.58rem) !important;
+  letter-spacing: 0.14em !important;
+}
+
+.ed-cd-note {
+  font-size: clamp(0.74rem, 0.6rem + 0.5cqi, 0.86rem) !important;
+  line-height: 1.45;
+}
+
+/* 8. Dear Family Letter — Crisp Body, Zero Clipped Wax Seal */
+.dear-bismillah {
+  font-size: clamp(1.06rem, 0.72rem + 1.4cqi, 1.32rem) !important;
+}
+
+.dear-family-section.ivory-couture-letter .body-text {
+  font-size: clamp(0.84rem, 0.68rem + 0.65cqi, 0.96rem) !important;
+  line-height: 1.7 !important;
+}
+
+.dear-family-section.ivory-couture-letter .dear-couple-flourish {
+  padding: 12px 14px !important;
+  margin: 14px auto !important;
+}
+
+.dear-family-section.ivory-couture-letter .dear-couple-names {
+  font-size: clamp(1.05rem, 0.72rem + 1.4cqi, 1.32rem) !important;
+  line-height: 1.38 !important;
+}
+
+.dear-family-section.ivory-couture-letter .dear-p2 {
+  font-size: clamp(0.84rem, 0.68rem + 0.65cqi, 0.96rem) !important;
+}
+
+.letter-wax-seal-ribbon {
+  margin: 18px auto 8px !important;
+  padding-bottom: 14px;
+}
+
+/* 9. The Evenings — Accessible Tabs, Comfortable Actions & Touch Targets */
+.evening-tabs-hint {
+  font-size: clamp(0.62rem, 0.5rem + 0.45cqi, 0.72rem) !important;
+  margin-bottom: 8px !important;
+}
+
+.evening-tab-pill {
+  min-block-size: var(--target-size, 44px) !important;
+  padding: 7px 5px !important;
+}
+
+.tab-date-txt {
+  font-size: clamp(0.52rem, 0.42rem + 0.35cqi, 0.62rem) !important;
+}
+
+.tab-sub-txt {
+  font-size: clamp(0.6rem, 0.48rem + 0.45cqi, 0.72rem) !important;
+}
+
+.evening-crest-ring {
+  width: clamp(60px, 18cqi, 74px) !important;
+  height: clamp(60px, 18cqi, 74px) !important;
+}
+
+.evening-date-pill {
+  font-size: clamp(0.54rem, 0.44rem + 0.35cqi, 0.64rem) !important;
+  padding: 5px 13px !important;
+}
+
+.evening-royal-name {
+  font-size: clamp(1.5rem, 0.85rem + 2.4cqi, 2.05rem) !important;
+}
+
+.evening-royal-tagline {
+  font-size: clamp(0.82rem, 0.66rem + 0.65cqi, 0.94rem) !important;
+}
+
+.evening-meta-list {
+  padding: 12px !important;
+}
+
+.evening-meta-lbl {
+  font-size: clamp(0.54rem, 0.44rem + 0.35cqi, 0.62rem) !important;
+}
+
+.evening-meta-val {
+  font-size: clamp(0.78rem, 0.62rem + 0.6cqi, 0.88rem) !important;
+}
+
+.evening-meta-addr {
+  font-size: clamp(0.66rem, 0.54rem + 0.45cqi, 0.74rem) !important;
+}
+
+.evening-step-body {
+  padding: 10px 12px !important;
+}
+
+.evening-step-title {
+  font-size: clamp(0.92rem, 0.7rem + 0.85cqi, 1.06rem) !important;
+}
+
+.evening-step-time {
+  font-size: clamp(0.58rem, 0.46rem + 0.4cqi, 0.66rem) !important;
+  padding: 3px 9px !important;
+}
+
+.evening-step-detail {
+  font-size: clamp(0.72rem, 0.58rem + 0.55cqi, 0.82rem) !important;
+}
+
+.evening-actions-row {
+  gap: 8px !important;
+}
+
+@container card-frame (max-width: 320px) {
+  .evening-actions-row {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.evening-cal-btn,
+.evening-map-link {
+  min-block-size: var(--target-size, 42px) !important;
+  font-size: clamp(0.58rem, 0.48rem + 0.4cqi, 0.68rem) !important;
+  padding: 9px 12px !important;
+}
+
+.rsvp-wa-btn {
+  min-block-size: var(--target-size, 44px) !important;
+  font-size: clamp(0.6rem, 0.5rem + 0.4cqi, 0.7rem) !important;
+  padding: 10px 16px !important;
+}
+
+.rsvp-call-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px !important;
+  width: 100%;
+}
+
+.rsvp-dot {
+  display: none;
+}
+
+.evening-copy-btn,
+.rsvp-call-link {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--target-size, 38px) !important;
+  padding: 7px 14px !important;
+  border-radius: 999px;
+  font-family: var(--font-manrope);
+  font-size: clamp(0.56rem, 0.46rem + 0.4cqi, 0.66rem) !important;
+  font-weight: 700;
+  letter-spacing: 0.08em !important;
+  background: rgba(14, 32, 66, 0.72);
+  border: 1px solid rgba(242, 221, 176, 0.42);
+  color: #f6e4b4 !important;
+  text-decoration: none;
+  opacity: 1 !important;
+}
+
+.rsvp-call-link:hover,
+.evening-copy-btn:hover {
+  background: rgba(26, 56, 108, 0.88);
+  border-color: #fff3cb;
+}
+
+/* 10. Closing Dua Sanctuary */
+.signoff-section .signoff-verse-arabic {
+  font-size: clamp(1.24rem, 0.8rem + 1.8cqi, 1.56rem) !important;
+}
+
+.signoff-section .signoff-dua-arabic {
+  font-size: clamp(1rem, 0.7rem + 1.2cqi, 1.24rem) !important;
+}
+
+.signoff-section .signoff-trans {
+  font-size: clamp(0.84rem, 0.66rem + 0.7cqi, 0.98rem) !important;
+}
+
+.signoff-section .signoff-ref {
+  font-size: clamp(0.64rem, 0.52rem + 0.4cqi, 0.74rem) !important;
+}
+
+.bless-btn {
+  min-block-size: var(--target-size, 44px) !important;
+  padding: 10px 20px !important;
+  font-size: clamp(0.6rem, 0.5rem + 0.4cqi, 0.7rem) !important;
+}
+
+.signoff-section .closing-text {
+  font-size: clamp(0.96rem, 0.72rem + 0.9cqi, 1.12rem) !important;
+}
+
+.signoff-section .brand {
+  font-size: clamp(0.56rem, 0.46rem + 0.35cqi, 0.66rem) !important;
+  max-width: 100% !important;
+}
+
+/* 11. Journey Dock & Royal Toast (Zero Top-Overlap, Comfortable Targets, Clean RTL) */
+.journey-dock {
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 5px 6px !important;
+  gap: 3px !important;
+  max-width: calc(100% - 16px) !important;
+}
+
+.journey-dock-btn {
+  min-block-size: var(--target-size, 36px) !important;
+  padding: 6px clamp(7px, 2.4cqi, 12px) !important;
+  font-size: clamp(0.52rem, 0.42rem + 0.4cqi, 0.62rem) !important;
+  letter-spacing: 0.08em !important;
+  gap: 5px !important;
+}
+
+.card.lang-ur ~ .journey-dock .journey-dock-btn,
+[dir='rtl'] .journey-dock-btn {
+  letter-spacing: 0 !important;
+  font-family: var(--font-urdu, 'Amiri', serif);
+  font-size: clamp(0.68rem, 0.56rem + 0.45cqi, 0.78rem) !important;
+}
+
+.dock-icon {
+  width: 12px !important;
+  height: 12px !important;
+}
+
+@container card-frame (max-width: 340px) {
+  .journey-dock-btn {
+    padding-inline: 7px !important;
+    gap: 3px !important;
+  }
+  .dock-icon {
+    width: 11px !important;
+    height: 11px !important;
+  }
+}
+
+/* Move Toast cleanly to bottom-center above Journey Dock so it NEVER collides with top buttons/headers */
+.royal-toast {
+  top: auto !important;
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+  left: 50% !important;
+  transform: translate(-50%, 10px) scale(0.96) !important;
+  font-size: clamp(0.6rem, 0.5rem + 0.4cqi, 0.7rem) !important;
+  padding: 8px 16px !important;
+  max-width: calc(100% - 24px) !important;
+  white-space: normal !important;
+  text-align: center;
+}
+
+.royal-toast.show {
+  transform: translate(-50%, 0) scale(1) !important;
+}
+
+/* Ensure Urdu RTL text flows naturally inside Evening meta & cards */
+[dir='rtl'] .evening-meta-row {
+  text-align: right;
+}
+[dir='rtl'] .evening-meta-val {
+  text-align: left;
+}
+[dir='rtl'] .pass-title-row {
+  flex-direction: row;
+}
+[dir='rtl'] .card .evening-tab-pill .tab-date-txt,
+[dir='rtl'] .card .evening-tab-pill .tab-sub-txt,
+[dir='rtl'] .card .evening-date-pill,
+[dir='rtl'] .card .evening-cal-btn,
+[dir='rtl'] .card .evening-map-link,
+[dir='rtl'] .card .rsvp-wa-btn,
+[dir='rtl'] .card .evening-copy-btn,
+[dir='rtl'] .card .bless-btn,
+[dir='rtl'] .card .save-date-eyebrow,
+[dir='rtl'] .card .ed-cd-eyebrow,
+[dir='rtl'] .card .ed-cd-lbl {
+  letter-spacing: 0 !important;
+}
+
+/* ==========================================================================
+   V10: COUTURE LUXURY UI/UX SUITE
+   Editorial Desktop Atelier · Interactive RSVP Modal · Jewel-Tone Craft
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+}
+
+/* 1. Pre-Open Language Toggle + Share Floating Controls */
+.floating-controls.sealed-lang-only {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: none !important;
+}
+.floating-controls.sealed-lang-only .share-ctrl-btn,
+.floating-controls.sealed-lang-only .audio-btn {
+  display: none !important;
+}
+.floating-controls .share-icon {
+  width: 15px;
+  height: 15px;
+  stroke: var(--candle);
+}
+.floating-controls .share-ctrl-btn {
+  padding: 0;
+}
+
+/* Subtle sound guidance beneath closed envelope CTA */
+.doors-sound-hint {
+  font-family: var(--font-manrope);
+  font-size: clamp(0.5rem, 0.42rem + 0.3cqi, 0.58rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(242, 221, 176, 0.72);
+  margin-top: 2px;
+}
+[dir='rtl'] .doors-sound-hint {
+  letter-spacing: 0;
+  font-family: var(--font-urdu, 'Amiri', serif);
+  font-size: 0.72rem;
+}
+
+/* 2. Editorial Desktop Couture Atelier (>= 1060px & >= 580px height) */
+.atelier-shell {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.atelier-companion {
+  display: none;
+}
+
+@media (min-width: 1060px) and (min-height: 580px) {
+  .atelier-shell {
+    width: auto;
+    height: auto;
+    gap: clamp(32px, 4.8vw, 68px);
+    padding-inline: 24px;
+  }
+  .demo-hint {
+    display: none !important;
+  }
+  .demo-device {
+    height: min(840px, calc(100dvh - 48px)) !important;
+    width: min(440px, calc(100dvw - 440px)) !important;
+  }
+  .atelier-companion {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: min(352px, 34vw);
+    padding: 28px 26px 24px;
+    border-radius: 24px;
+    background: linear-gradient(165deg, rgba(13, 29, 60, 0.78) 0%, rgba(7, 16, 36, 0.88) 100%);
+    border: 1px solid rgba(242, 221, 176, 0.28);
+    box-shadow:
+      0 26px 64px rgba(2, 6, 16, 0.68),
+      inset 0 1px 0 rgba(255, 248, 224, 0.16);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    text-align: start;
+  }
+  .atelier-crest-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 32% 28%, #f8e4a8 0%, #cf9d42 58%, #8d6118 100%);
+    border: 1.5px solid rgba(255, 248, 224, 0.78);
+    box-shadow: 0 8px 22px rgba(2, 6, 16, 0.55), 0 0 24px rgba(242, 208, 128, 0.25);
+    margin-bottom: 14px;
+  }
+  .atelier-crest-badge span {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #191002;
+    letter-spacing: 0.04em;
+  }
+  .atelier-kicker {
+    font-family: var(--font-manrope);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(244, 222, 168, 0.85);
+    margin-bottom: 6px;
+  }
+  .atelier-heading {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(1.65rem, 2vw, 2.05rem);
+    line-height: 1.15;
+    background: linear-gradient(180deg, #fffbf0 0%, #f5df9e 58%, #cf9d42 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 6px;
+    text-wrap: balance;
+  }
+  .atelier-subline {
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    color: rgba(226, 234, 248, 0.84);
+    letter-spacing: 0.04em;
+    margin-bottom: 18px;
+  }
+  .atelier-chapters {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    margin-bottom: 18px;
+    padding-block: 14px;
+    border-top: 1px solid rgba(242, 221, 176, 0.16);
+    border-bottom: 1px solid rgba(242, 221, 176, 0.16);
+  }
+  .atelier-chapter-btn {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-block-size: 46px;
+    padding: 8px 11px;
+    border-radius: 13px;
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.025);
+    color: #e8eef9;
+    cursor: pointer;
+    text-align: start;
+    transition: background 0.22s ease, border-color 0.22s ease, transform 0.28s var(--ease-spring-phys);
+  }
+  .atelier-chapter-btn:hover {
+    background: rgba(242, 221, 176, 0.09);
+    border-color: rgba(242, 221, 176, 0.28);
+    transform: translateX(3px);
+  }
+  [dir='rtl'] .atelier-chapter-btn:hover {
+    transform: translateX(-3px);
+  }
+  .atelier-chapter-btn.active {
+    background: linear-gradient(135deg, rgba(246, 224, 164, 0.18) 0%, rgba(196, 148, 58, 0.12) 100%);
+    border-color: rgba(246, 224, 164, 0.54);
+    box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.18);
+  }
+  .atelier-ch-num {
+    font-family: var(--font-manrope);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(244, 220, 162, 0.72);
+    font-variant-numeric: tabular-nums;
+  }
+  .atelier-chapter-btn.active .atelier-ch-num {
+    color: #fff3c8;
+  }
+  .atelier-ch-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .atelier-ch-title {
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #fff8eb;
+  }
+  .atelier-ch-sub {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    color: rgba(220, 228, 244, 0.72);
+  }
+  .atelier-ch-arrow {
+    font-size: 1rem;
+    color: rgba(244, 220, 162, 0.58);
+  }
+  .atelier-chapter-btn.active .atelier-ch-arrow {
+    color: #fff3c8;
+  }
+  .atelier-primary-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .atelier-cta-gold,
+  .atelier-cta-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 40px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-family: var(--font-manrope);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.3s var(--ease-spring-phys), box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+  }
+  .atelier-cta-gold {
+    background: linear-gradient(135deg, #fff6d8 0%, #f0d084 55%, #cf9d42 100%);
+    border: 1px solid #fff6d4;
+    color: #160c03;
+    box-shadow: 0 6px 18px rgba(232, 188, 96, 0.28);
+  }
+  .atelier-cta-gold:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 10px 24px rgba(232, 188, 96, 0.42);
+  }
+  .atelier-cta-ghost {
+    background: rgba(16, 36, 74, 0.74);
+    border: 1px solid rgba(242, 221, 176, 0.44);
+    color: #fae8bc;
+  }
+  .atelier-cta-ghost:hover {
+    background: rgba(24, 52, 102, 0.88);
+    border-color: #fff3cb;
+    transform: translateY(-1.5px);
+  }
+  .atelier-util-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+  }
+  .atelier-util-btn {
+    flex: 1 1 auto;
+    min-block-size: 36px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(242, 221, 176, 0.22);
+    color: rgba(242, 232, 214, 0.88);
+    font-family: var(--font-manrope);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .atelier-util-btn:hover {
+    background: rgba(242, 221, 176, 0.14);
+    border-color: rgba(242, 221, 176, 0.52);
+    color: #fff6dc;
+  }
+  [dir='rtl'] .atelier-heading {
+    font-style: normal;
+    font-family: var(--font-urdu, 'Amiri', serif);
+    line-height: 1.55;
+  }
+  [dir='rtl'] .atelier-kicker,
+  [dir='rtl'] .atelier-cta-gold,
+  [dir='rtl'] .atelier-cta-ghost,
+  [dir='rtl'] .atelier-util-btn {
+    letter-spacing: 0;
+  }
+}
+
+@container card-frame (max-width: 350px) {
+  .doors-brand-sub {
+    max-width: 68% !important;
+    font-size: 0.5rem !important;
+    letter-spacing: 0.12em !important;
+  }
+}
+
+/* 3. Hero Moonlit Halo & Gilded Cartouche Polish */
+.entrance .hero:before {
+  background: radial-gradient(66% 48% at 50% 44%, rgba(36, 78, 152, 0.28) 0%, rgba(10, 24, 54, 0.46) 52%, transparent 88%) !important;
+}
+.hero-details-plaque {
+  background: linear-gradient(180deg, rgba(14, 34, 72, 0.86) 0%, rgba(7, 17, 38, 0.82) 100%) !important;
+  border: 1px solid rgba(246, 224, 164, 0.52) !important;
+  box-shadow:
+    0 16px 38px rgba(2, 6, 16, 0.65),
+    0 0 28px rgba(102, 162, 240, 0.14),
+    inset 0 0 0 3px rgba(242, 221, 176, 0.08),
+    inset 0 1px 0 rgba(255, 248, 224, 0.34) !important;
+}
+
+/* 4. Jewel-Toned Ceremony Passes + Crown Badge + Download All (.ics) */
+.date-pass-ribbon {
+  transition: transform 0.35s var(--ease-spring-phys), border-color 0.24s ease, box-shadow 0.24s ease !important;
+}
+.date-pass-ribbon[data-fn-theme='mehndi'] {
+  background:
+    radial-gradient(60% 120% at 6% 50%, rgba(52, 186, 130, 0.18) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(12, 30, 60, 0.9) 0%, rgba(7, 18, 38, 0.95) 100%) !important;
+  border-color: rgba(114, 218, 172, 0.38) !important;
+}
+.date-pass-ribbon[data-fn-theme='baraat'] {
+  background:
+    radial-gradient(65% 125% at 8% 50%, rgba(232, 176, 74, 0.22) 0%, transparent 66%),
+    linear-gradient(180deg, rgba(24, 30, 64, 0.94) 0%, rgba(9, 19, 42, 0.97) 100%) !important;
+  border-color: rgba(248, 226, 162, 0.68) !important;
+  box-shadow:
+    0 14px 30px rgba(2, 6, 16, 0.56),
+    0 0 22px rgba(242, 206, 122, 0.18),
+    inset 0 1px 0 rgba(255, 248, 224, 0.32) !important;
+}
+.date-pass-ribbon[data-fn-theme='walima'] {
+  background:
+    radial-gradient(60% 120% at 6% 50%, rgba(104, 168, 246, 0.2) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(14, 34, 72, 0.9) 0%, rgba(7, 18, 40, 0.95) 100%) !important;
+  border-color: rgba(162, 204, 250, 0.4) !important;
+}
+.pass-main-btn:active {
+  transform: scale(0.985);
+}
+.pass-crown-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(248, 224, 154, 0.18);
+  border: 1px solid rgba(248, 224, 154, 0.52);
+  font-family: var(--font-manrope);
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff2c6;
+  flex-shrink: 0;
+}
+.cal-download-all-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 10px;
+  min-block-size: var(--target-size, 38px);
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(14, 32, 66, 0.72);
+  border: 1px solid rgba(242, 221, 176, 0.42);
+  color: #fae8bc;
+  font-family: var(--font-manrope);
+  font-size: clamp(0.56rem, 0.46rem + 0.35cqi, 0.64rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-spring-phys), background 0.22s ease, border-color 0.22s ease;
+}
+.cal-download-all-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+.cal-download-all-btn:hover {
+  background: rgba(24, 52, 102, 0.9);
+  border-color: #fff3cb;
+  transform: translateY(-1px);
+}
+[dir='rtl'] .cal-download-all-btn {
+  letter-spacing: 0;
+}
+
+/* Live seconds column subtle rim illumination */
+.ed-cd-col.is-sec {
+  border-color: rgba(248, 228, 172, 0.54) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 232, 0.4),
+    0 0 18px rgba(242, 206, 122, 0.16) !important;
+}
+
+/* 5. Dear Family Illuminated Keepsake & Interactive Wax Seal Button */
+.dear-family-section.ivory-couture-letter .dear-letter-frame {
+  background:
+    radial-gradient(72% 48% at 50% 42%, rgba(44, 92, 168, 0.18) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(11, 26, 56, 0.86) 0%, rgba(7, 17, 38, 0.94) 100%) !important;
+  border: 1px solid rgba(246, 224, 164, 0.42) !important;
+  box-shadow:
+    0 20px 44px rgba(2, 6, 16, 0.62),
+    inset 0 0 0 4px rgba(8, 18, 38, 0.5),
+    inset 0 0 0 5px rgba(242, 221, 176, 0.18) !important;
+}
+.letter-wax-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 6px 14px 4px;
+  border-radius: 16px;
+  transition: transform 0.35s var(--ease-spring-phys);
+}
+.letter-wax-btn:hover {
+  transform: translateY(-2px);
+}
+.letter-wax-btn:hover .letter-wax-stamp {
+  box-shadow: 0 10px 24px rgba(2, 6, 16, 0.55), 0 0 22px rgba(246, 220, 146, 0.45), inset 0 0 0 3px rgba(72, 46, 8, 0.25);
+}
+.letter-wax-btn:active {
+  transform: scale(0.96);
+}
+.letter-wax-btn .wax-tail {
+  top: 28px;
+}
+.wax-share-hint {
+  margin-top: 12px;
+  font-family: var(--font-manrope);
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(242, 221, 176, 0.72);
+}
+[dir='rtl'] .wax-share-hint {
+  letter-spacing: 0;
+  font-family: var(--font-urdu, 'Amiri', serif);
+  font-size: 0.74rem;
+}
+
+/* 6. The Evenings — Dynamic Jewel Atmosphere, Accessible Tab Underline & Concierge Actions */
+.evening-tab-pill[aria-selected='true']::after {
+  width: 28px !important;
+  height: 0 !important;
+  inset-inline: 50% !important;
+  inset-block-end: 3px !important;
+  transform: translateX(-50%) !important;
+  background: transparent !important;
+  border-block-end: 2.5px solid #160c03 !important;
+  border-radius: 999px;
+}
+
+.evening-royal-card[data-fn-theme='mehndi'] .evening-card-inner {
+  background:
+    radial-gradient(78% 32% at 50% 6%, rgba(44, 168, 118, 0.26) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(10, 26, 52, 0.88) 0%, rgba(6, 16, 36, 0.95) 100%) !important;
+}
+.evening-royal-card[data-fn-theme='baraat'] .evening-card-inner {
+  background:
+    radial-gradient(78% 32% at 50% 6%, rgba(214, 132, 74, 0.24) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(18, 22, 52, 0.9) 0%, rgba(8, 16, 36, 0.96) 100%) !important;
+}
+.evening-royal-card[data-fn-theme='walima'] .evening-card-inner {
+  background:
+    radial-gradient(78% 32% at 50% 6%, rgba(92, 156, 236, 0.28) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(11, 26, 56, 0.88) 0%, rgba(6, 16, 36, 0.95) 100%) !important;
+}
+
+.evening-step-body {
+  transition: border-color 0.22s ease, background 0.22s ease, transform 0.28s var(--ease-out-quart);
+}
+.evening-step-body:hover {
+  border-color: rgba(246, 224, 164, 0.48) !important;
+}
+
+.rsvp-wa-btn {
+  background: linear-gradient(135deg, rgba(36, 148, 98, 0.42) 0%, rgba(16, 86, 56, 0.62) 100%) !important;
+  border: 1px solid rgba(110, 232, 174, 0.62) !important;
+  color: #f0fff8 !important;
+  cursor: pointer;
+}
+.rsvp-wa-btn:hover {
+  background: linear-gradient(135deg, rgba(44, 168, 112, 0.56) 0%, rgba(22, 102, 68, 0.76) 100%) !important;
+  border-color: #96f8ca !important;
+}
+
+.evening-ics-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--target-size, 38px);
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-family: var(--font-manrope);
+  font-size: clamp(0.56rem, 0.46rem + 0.4cqi, 0.66rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: rgba(14, 32, 66, 0.72);
+  border: 1px solid rgba(242, 221, 176, 0.42);
+  color: #f6e4b4;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-spring-phys), background 0.2s ease, border-color 0.2s ease;
+}
+.evening-ics-btn:hover {
+  background: rgba(26, 56, 108, 0.88);
+  border-color: #fff3cb;
+  transform: translateY(-1px);
+}
+.evening-copy-btn.is-copied {
+  background: rgba(32, 134, 88, 0.42) !important;
+  border-color: rgba(114, 234, 178, 0.72) !important;
+  color: #ecfff6 !important;
+}
+
+/* 7. Native <dialog closedby="any"> Royal RSVP Composer Modal */
+.rsvp-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  width: min(92dvw, 410px);
+  max-height: 90dvh;
+  overflow: visible;
+  color: #f6ecd8;
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  transition:
+    opacity 0.24s ease-out,
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    display 0.24s allow-discrete,
+    overlay 0.24s allow-discrete;
+}
+.rsvp-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .rsvp-dialog[open] {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+}
+.rsvp-dialog::backdrop {
+  background: rgba(4, 10, 24, 0.78);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.rsvp-dialog-card {
+  border-radius: 22px;
+  padding: 22px 20px 20px;
+  background:
+    radial-gradient(80% 42% at 50% 0%, rgba(44, 96, 178, 0.28) 0%, transparent 72%),
+    linear-gradient(170deg, #0d2144 0%, #071329 100%);
+  border: 1px solid rgba(246, 224, 164, 0.48);
+  box-shadow:
+    0 28px 68px rgba(1, 4, 12, 0.85),
+    inset 0 1px 0 rgba(255, 248, 224, 0.22);
+  max-height: 88dvh;
+  overflow-y: auto;
+}
+.rsvp-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.rsvp-dialog-kicker {
+  font-family: var(--font-manrope);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(244, 220, 162, 0.84);
+  margin-bottom: 3px;
+}
+.rsvp-dialog-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #fff8ea;
+}
+.rsvp-dialog-close {
+  flex-shrink: 0;
+  min-inline-size: var(--target-size, 40px);
+  min-block-size: var(--target-size, 40px);
+  border-radius: 50%;
+  border: 1px solid rgba(242, 221, 176, 0.42);
+  background: rgba(14, 32, 66, 0.8);
+  color: #fae8bc;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.rsvp-dialog-close:hover {
+  background: rgba(28, 56, 108, 0.92);
+  border-color: #fff3cb;
+}
+.rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.rsvp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rsvp-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rsvp-label {
+  font-family: var(--font-manrope);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f4dea8;
+}
+[dir='rtl'] .rsvp-label,
+[dir='rtl'] .rsvp-dialog-kicker {
+  letter-spacing: 0;
+}
+.rsvp-input {
+  width: 100%;
+  min-block-size: 44px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(242, 221, 176, 0.34);
+  background: rgba(5, 13, 30, 0.78);
+  color: #fff9ee;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.rsvp-input::placeholder {
+  color: rgba(220, 228, 244, 0.45);
+}
+.rsvp-input:focus {
+  border-color: #f6e4b4;
+  box-shadow: 0 0 0 3px rgba(246, 228, 180, 0.16);
+}
+.rsvp-textarea {
+  resize: vertical;
+  min-block-size: 68px;
+}
+.rsvp-ev-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.rsvp-ev-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-block-size: 40px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(10, 24, 52, 0.74);
+  border: 1px solid rgba(242, 221, 176, 0.28);
+  color: rgba(235, 240, 250, 0.82);
+  font-family: var(--font-manrope);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.rsvp-ev-chip input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.rsvp-ev-chip:has(input:checked) {
+  background: linear-gradient(135deg, rgba(246, 224, 164, 0.22) 0%, rgba(196, 148, 58, 0.18) 100%);
+  border-color: #f6e4b4;
+  color: #fff8e6;
+}
+.rsvp-ev-chip:has(input:focus-visible) {
+  outline: 2px solid #f6e4b4;
+  outline-offset: 2px;
+}
+.rsvp-ev-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f5cf72;
+}
+.rsvp-ev-chip[data-fn-theme='mehndi'] .rsvp-ev-dot {
+  background: #42d99a;
+}
+.rsvp-ev-chip[data-fn-theme='baraat'] .rsvp-ev-dot {
+  background: #f5cf72;
+}
+.rsvp-ev-chip[data-fn-theme='walima'] .rsvp-ev-dot {
+  background: #82c0f8;
+}
+.rsvp-stepper-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 13px;
+  background: rgba(5, 13, 30, 0.62);
+  border: 1px solid rgba(242, 221, 176, 0.22);
+}
+.rsvp-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.rsvp-step-btn {
+  min-inline-size: 40px;
+  min-block-size: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 221, 176, 0.44);
+  background: rgba(16, 36, 74, 0.85);
+  color: #fff6dc;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.rsvp-step-btn:hover {
+  background: rgba(28, 60, 114, 0.95);
+  border-color: #fff3cb;
+}
+.rsvp-step-btn:active {
+  transform: scale(0.92);
+}
+.rsvp-count-val {
+  min-width: 24px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #fff6dc;
+  font-variant-numeric: tabular-nums;
+}
+.rsvp-submit-wa {
+  min-block-size: 46px;
+  width: 100%;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid #a2f8d0;
+  background: linear-gradient(135deg, #259e68 0%, #166c45 100%);
+  color: #f6fffb;
+  font-family: var(--font-manrope);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(10, 56, 34, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: transform 0.3s var(--ease-spring-phys), filter 0.2s ease;
+}
+.rsvp-submit-wa:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.rsvp-submit-wa:active {
+  transform: scale(0.97);
+}
+[dir='rtl'] .rsvp-submit-wa {
+  letter-spacing: 0;
+  font-size: 0.88rem;
+}
+
+/* 8. Closing Dua Sanctuary Footer Actions Bar */
+.signoff-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.signoff-action-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-block-size: var(--target-size, 38px);
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(12, 28, 60, 0.84);
+  border: 1px solid rgba(242, 221, 176, 0.44);
+  color: #fae8bc;
+  font-family: var(--font-manrope);
+  font-size: clamp(0.56rem, 0.46rem + 0.35cqi, 0.64rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-spring-phys), background 0.2s ease, border-color 0.2s ease;
+}
+.signoff-action-pill svg {
+  width: 13px;
+  height: 13px;
+}
+.signoff-action-pill:hover {
+  background: rgba(24, 52, 102, 0.92);
+  border-color: #fff3cb;
+  transform: translateY(-1px);
+}
+[dir='rtl'] .signoff-action-pill {
+  letter-spacing: 0;
+}
+
+/* 9. Forced Colors Mode (High Contrast) & Reduced Motion Compliance */
+@media (forced-colors: active) {
+  .demo-device,
+  .atelier-companion,
+  .date-pass-ribbon,
+  .evening-meta-list,
+  .evening-step-body,
+  .rsvp-dialog-card,
+  .hero-details-plaque {
+    border: 1px solid CanvasText !important;
+  }
+  .evening-tab-pill[aria-selected='true']::after {
+    border-block-end: 3px solid Highlight !important;
+  }
+  .atelier-chapter-btn.active,
+  .journey-dock-btn.active,
+  .rsvp-ev-chip:has(input:checked) {
+    border: 2px solid Highlight !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rsvp-dialog {
+    transition: opacity 0.15s ease-out, display 0.15s allow-discrete, overlay 0.15s allow-discrete !important;
+    transform: none !important;
+  }
 }

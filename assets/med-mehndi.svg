@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <radialGradient id="emBg" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#1d6a4f"/>
+      <stop offset="58%" stop-color="#0d3b2b"/>
+      <stop offset="100%" stop-color="#061d15"/>
+    </radialGradient>
+    <linearGradient id="emGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff8d6"/>
+      <stop offset="48%" stop-color="#f0c458"/>
+      <stop offset="100%" stop-color="#9e6d16"/>
+    </linearGradient>
+    <radialGradient id="marigold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff0a6"/>
+      <stop offset="55%" stop-color="#f2a92c"/>
+      <stop offset="100%" stop-color="#c96b12"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="url(#emBg)" stroke="url(#emGold)" stroke-width="4"/>
+  <circle cx="100" cy="100" r="86" stroke="url(#emGold)" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <circle cx="100" cy="100" r="76" stroke="rgba(247,214,122,0.45)" stroke-width="1"/>
+  <!-- 8-Petal Marigold & Henna Paisley Mandala -->
+  <g stroke="url(#emGold)" stroke-width="1.4" fill="rgba(242,175,54,0.22)">
+    <path d="M100 28 C114 48, 114 70, 100 84 C86 70, 86 48, 100 28 Z"/>
+    <path d="M100 172 C114 152, 114 130, 100 116 C86 130, 86 152, 100 172 Z"/>
+    <path d="M28 100 C48 86, 70 86, 84 100 C70 114, 48 114, 28 100 Z"/>
+    <path d="M172 100 C152 86, 130 86, 116 100 C130 114, 152 114, 172 100 Z"/>
+    <path d="M49 49 C72 54, 86 68, 88 88 C68 86, 54 72, 49 49 Z"/>
+    <path d="M151 49 C146 72, 132 86, 112 88 C114 68, 128 54, 151 49 Z"/>
+    <path d="M49 151 C54 128, 68 114, 88 112 C86 132, 72 146, 49 151 Z"/>
+    <path d="M151 151 C128 146, 114 132, 112 112 C132 114, 146 128, 151 151 Z"/>
+  </g>
+  <!-- Center Glowing Marigold Bloom -->
+  <circle cx="100" cy="100" r="26" fill="url(#marigold)" stroke="#fff7d4" stroke-width="2"/>
+  <polygon points="100,82 108,95 118,100 108,105 100,118 92,105 82,100 92,95" fill="#0d3b2b" stroke="#fff4c4" stroke-width="1"/>
+  <circle cx="100" cy="100" r="5" fill="#fff7d4"/>
+  <!-- Outer Gold Pearls -->
+  <g fill="#fff2be">
+    <circle cx="100" cy="20" r="3"/><circle cx="100" cy="180" r="3"/>
+    <circle cx="20" cy="100" r="3"/><circle cx="180" cy="100" r="3"/>
+    <circle cx="43" cy="43" r="2.4"/><circle cx="157" cy="43" r="2.4"/>
+    <circle cx="43" cy="157" r="2.4"/><circle cx="157" cy="157" r="2.4"/>
+  </g>
+</svg>
