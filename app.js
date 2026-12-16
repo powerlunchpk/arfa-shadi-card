@@ -291,7 +291,7 @@
       calendarEvent: {
         summary: 'Mehndi Ceremony - H & J',
         description:
-          'Mr & Mrs. Hafiz Tanveer Hussain invite you to the Mehndi Ceremony of their beloved Daughter weds Son of Mr. Muhammad Javed at Crystal Marriage Hall, Lahore.\n\nDate: Saturday, 30 January 2027\nTiming: 6:00 PM – 9:00 PM\n\nVenue: Crystal Marriage Hall, Naya Pul, Canal Rd, Tajpura, Lahore',
+          'Mr & Mrs. Hafiz Tanveer Hussain invite you to the Mehndi Ceremony of their beloved Daughter weds Son of Mr & Mrs. Muhammad Javed at Crystal Marriage Hall, Lahore.\n\nDate: Saturday, 30 January 2027\nTiming: 6:00 PM – 9:00 PM\n\nVenue: Crystal Marriage Hall, Naya Pul, Canal Rd, Tajpura, Lahore',
         location: 'Crystal Marriage Hall, Naya Pul, Canal Rd, Tajpura, Lahore',
         filename: 'mehndi-ceremony.ics',
         uid: 'tanveer-hussain-mehndi-20270130',
@@ -335,7 +335,7 @@
       calendarEvent: {
         summary: 'Baraat Ceremony - H & J',
         description:
-          'Mr & Mrs. Hafiz Tanveer Hussain invite you to the Baraat Ceremony of their beloved Daughter weds Son of Mr. Muhammad Javed at Rehmat Banquet Hall, Lahore.\n\nDate: Sunday, 31 January 2027\nTiming: 6:00 PM – 9:00 PM\n\nVenue: Rehmat Banquet Hall, Service, 324 Grand Trunk Rd, Shalamar Town, Lahore',
+          'Mr & Mrs. Hafiz Tanveer Hussain invite you to the Baraat Ceremony of their beloved Daughter weds Son of Mr & Mrs. Muhammad Javed at Rehmat Banquet Hall, Lahore.\n\nDate: Sunday, 31 January 2027\nTiming: 6:00 PM – 9:00 PM\n\nVenue: Rehmat Banquet Hall, Service, 324 Grand Trunk Rd, Shalamar Town, Lahore',
         location: 'Rehmat Banquet Hall, Service, 324 Grand Trunk Rd, Shalamar Town, Lahore',
         filename: 'baraat-ceremony.ics',
         uid: 'tanveer-hussain-baraat-20270131',
@@ -491,7 +491,7 @@
     const coupleName1 = 'HAFIZ TANVEER HUSSAIN';
     const coupleName2 = 'MUHAMMAD JAVED';
     const coupleDoorsBrand = 'H & J';
-    const coupleHighlightText = 'Daughter weds Son of Mr. Muhammad Javed';
+    const coupleHighlightText = 'Daughter weds Son of Mr & Mrs. Muhammad Javed';
     const coupleBigDayText = 'H & J';
     const coupleTitleText = 'Hafiz Tanveer Hussain Family';
 
@@ -3390,7 +3390,7 @@
                 el('span', { className: 'hero-weds-medallion' }, [
                   el('span', { className: 'hero-weds', textContent: isUr ? 'ہمراہ' : 'weds' })
                 ]),
-                el('span', { className: 'union-side-txt', textContent: isUr ? 'فرزندِ جناب' : 'Son of Mr.' })
+                el('span', { className: 'union-side-txt', textContent: isUr ? 'فرزندِ جناب' : 'Son of Mr & Mrs.' })
               ]),
               el('p', {
                 className: 'hero-royal-name family-name second h-item',
