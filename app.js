@@ -478,8 +478,8 @@
     const hintLabel = isSingle ? first.title : isAll ? 'Wedding Celebrations' : `${labelList[0]} & ${labelList[1]}`;
     const primaryTheme = isSingle ? (first.themeKey || first.key) : 'royal';
 
-    const coupleName1 = 'H';
-    const coupleName2 = 'J';
+    const coupleName1 = 'HAFIZ TANVEER HUSSAIN';
+    const coupleName2 = 'MUHAMMAD JAVED';
     const coupleDoorsBrand = 'H & J';
     const coupleHighlightText = 'Daughter weds Son of Mr. Muhammad Javed';
     const coupleBigDayText = 'H & J';
