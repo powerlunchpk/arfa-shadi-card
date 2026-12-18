@@ -324,12 +324,12 @@
       medallion: ASSETS.medNikah,
       itinerary: [
         { time: '6:00 PM', title: 'Arrival of Baraat', detail: 'Grand royal welcome of the groom & family' },
-        { time: '7:00 PM', title: 'Welcome & Blessings', detail: 'Heartfelt prayers & joyful celebrations' },
+        { time: '7:00 PM', title: 'Welcome & Nikkah', detail: 'Heartfelt prayers & joyful celebrations' },
         { time: '8:00 PM', title: 'Dinner & Rukhsati', detail: 'Royal banquet followed by warm farewell' }
       ],
       schedule: [
         { time: '6:00 PM', label: 'Arrival of Baraat' },
-        { time: '7:00 PM', label: 'Welcome & Blessings' },
+        { time: '7:00 PM', label: 'Welcome & Nikkah' },
         { time: '8:00 PM', label: 'Dinner & Rukhsati' }
       ],
       calendarEvent: {
